@@ -111,7 +111,7 @@ main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .bento { perspective: 1400px; }
   /* desktop fits one screen; don't let a lifted edge tile spawn a scrollbar */
-  @media (min-width: 1025px) { body { overflow: hidden; } }
+  @media (min-width: 1025px) { body:has(.bento) { overflow: hidden; } }
   .tile {
     transform: translateZ(0);
     transform-origin: center;
@@ -170,7 +170,7 @@ main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
 /* Lead-in: smaller serif, muted, sits just above the headline */
 .hero-lead {
   font-size: max(var(--text-min), calc(clamp(0.95rem, 0.7vw + 0.7vh, 1.4rem) * var(--text-scale)));
-  font-style: italic; color: var(--muted); max-width: 30em; margin-bottom: 0.9em; line-height: 1.4;
+  font-style: italic; color: var(--muted); max-width: 34em; margin-bottom: 0.9em; line-height: 1.4;
 }
 .hero-lead em { font-style: normal; color: var(--purple); }
 

@@ -1,11 +1,11 @@
 /* ==================================================================
-   Blog pages — loaded after style.css so it inherits :root tokens
+   Writing pages — loaded after style.css so it inherits :root tokens
    (colours, fonts) and the header, then switches the body from the
    fixed-height bento grid to a normal scrolling article layout.
 ================================================================== */
 
 html, body { height: auto; }
-body { min-height: 100dvh; }
+body { min-height: 100dvh; overflow: visible; }
 main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 
 .masthead-meta { display: none; }
@@ -75,9 +75,102 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 .post-nav .next .label::after { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--text); vertical-align: middle; margin-left: 8px; }
 .post-nav h3 { font-size: max(var(--text-min), 1.05rem); line-height: 1.25; }
 
-/* ---------- Blog index ---------- */
+/* ---------- Writing index & tabs ---------- */
 .section-title { display: block; margin: 3em 0 0; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.1; }
 .section-title .label { display: block; font-family: var(--font-text); margin: 0 0 0.5em; }
+
+.writing-tabs {
+  display: flex;
+  gap: clamp(14px, 3vw, 32px);
+  margin-top: 2em;
+  border-bottom: 1px solid var(--text);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.writing-tabs::-webkit-scrollbar { display: none; }
+
+.writing-tab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.7em 0.15em 0.85em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+.writing-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--purple);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.writing-tab:hover { color: var(--text); }
+.writing-tab[aria-selected="true"] {
+  color: var(--purple);
+  font-weight: 500;
+}
+.writing-tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+.writing-tab .tab-count {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.78em;
+  color: var(--muted);
+  padding: 0.08em 0.48em;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.writing-tab[aria-selected="true"] .tab-count {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.tab-panel {
+  padding-top: 0.4em;
+  animation: tab-fade 0.2s ease both;
+}
+.tab-panel[hidden] { display: none; }
+@keyframes tab-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel { animation: none; }
+  .writing-tab::after { transition: none; }
+}
+
+.tab-desc {
+  margin: 0.9em 0 0.4em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: max(var(--text-min), 1.02rem);
+  color: var(--muted);
+}
+.tab-empty {
+  margin: 1.6em 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+.tab-panel .post-index { margin-top: 0.6em; border-top: 1px solid var(--line); }
+.tab-panel .book-toc { margin-top: 0.6em; border-top: 1px solid var(--line); }
+
 .post-index-snippets .num { color: var(--yellow-ink); }
 .post-index-snippets h2 { font-size: clamp(1.1rem, 2.2vw, 1.45rem); font-style: italic; }
 .post-index { list-style: none; margin: 1.5em 0 0; padding: 0; border-top: 1px solid var(--text); }

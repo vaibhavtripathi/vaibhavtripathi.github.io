@@ -32,7 +32,8 @@ import site_build as sb
 
 ROOT = sb.ROOT
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-FIELDS = ("title", "title_html", "status", "date", "pinned", "featured", "lede")
+CHAPTER_FIELDS = ("chapter", "chapter_num", "section", "subsection", "book_title")
+FIELDS = ("title", "title_html", "status", "date", "pinned", "featured", "lede") + CHAPTER_FIELDS
 
 
 class ApiError(Exception):
@@ -48,14 +49,32 @@ def find(m, slug):
     return None
 
 
-def apply_fields(post, data):
+def apply_fields(post, data, allow_empty_title=False):
     for k in FIELDS:
         if k in data:
             post[k] = data[k]
     if post.get("type") not in sb.TYPES:
-        raise ApiError(400, "type must be 'essay' or 'snippet'")
-    if not str(post.get("title", "")).strip():
-        raise ApiError(400, "title is required")
+        allowed = ", ".join(f"'{k}'" for k in sb.TYPES)
+        raise ApiError(400, f"type must be one of {allowed}")
+    if post["type"] == "chapter":
+        for k in CHAPTER_FIELDS:
+            post[k] = str(post.get(k) or "").strip()
+        parts = [p for p in (post["chapter"], post["section"], post["subsection"]) if p]
+        if parts:
+            post["title"] = " · ".join(parts)
+        elif not str(post.get("title", "")).strip():
+            if allow_empty_title:
+                post["title"] = "Untitled"
+            else:
+                raise ApiError(400, "chapter, section, or subsection is required")
+    else:
+        for k in CHAPTER_FIELDS:
+            post.pop(k, None)
+        if not str(post.get("title", "")).strip():
+            if allow_empty_title:
+                post["title"] = "Untitled"
+            else:
+                raise ApiError(400, "title is required")
     post["status"] = "published" if post.get("status") == "published" else "draft"
     post["pinned"] = bool(post.get("pinned"))
     post["featured"] = bool(post.get("featured"))
@@ -163,12 +182,17 @@ class Handler(SimpleHTTPRequestHandler):
         if parts == ["posts"]:
             data = self.read_json()
             m = sb.load_manifest()
-            slug = (data.get("slug") or sb.slugify(data.get("title", ""))).strip()
+            post_type = data.get("type", "essay")
+            slug_seed = data.get("title", "")
+            if post_type == "chapter":
+                ch_parts = [str(data.get(k) or "").strip() for k in ("chapter", "section", "subsection")]
+                slug_seed = " ".join(p for p in ch_parts if p) or slug_seed
+            slug = (data.get("slug") or sb.slugify(slug_seed)).strip()
             if not SLUG_RE.match(slug):
                 raise ApiError(400, "slug may contain only a-z, 0-9 and single hyphens")
             if find(m, slug):
                 raise ApiError(409, f"a post with slug '{slug}' already exists")
-            post = {"slug": slug, "type": data.get("type", "essay")}
+            post = {"slug": slug, "type": post_type}
             apply_fields(post, data)
             if post["featured"]:
                 for other in m["posts"]:
@@ -182,7 +206,7 @@ class Handler(SimpleHTTPRequestHandler):
         if parts == ["preview"]:
             data = self.read_json()
             post = {"slug": data.get("slug") or "preview", "type": data.get("type", "essay")}
-            apply_fields(post, data)
+            apply_fields(post, data, allow_empty_title=True)
             m = sb.load_manifest()
             siblings = sb.by_type(m, post["type"])
             idx = next((i for i, p in enumerate(siblings) if p["slug"] == post["slug"]), len(siblings))

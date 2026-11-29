@@ -18,7 +18,7 @@ Tile placement is controlled by the `.t-*` classes in `style.css`; everything
 else (colours, fonts, type scale, gap, radius) is in `:root` variables at the
 top of the file.
 
-## Blog
+## Writing
 
 Posts live as Markdown in `content/` and are compiled to static HTML — the
 public site stays plain HTML with no JavaScript dependency.
@@ -26,11 +26,12 @@ public site stays plain HTML with no JavaScript dependency.
 ```
 content/posts.json          manifest: type, title, status, date, pinned…
 content/essays/<slug>.md    essay bodies
+content/book/<slug>.md      book chapter bodies (chapter → section → subsection)
 content/snippets/<slug>.md  snippet bodies
 ```
 
 Generated (do not hand-edit — they are overwritten on every build):
-`blog/<slug>.html`, `blog/snippets/<slug>.html`, `blog/index.html`, and the
+`writing/<slug>.html`, `writing/book/<slug>.html`, `writing/snippets/<slug>.html`, `writing/index.html`, and the
 region between `<!-- writings:start -->` / `<!-- writings:end -->` in
 `index.html` (the Writings tile).
 
@@ -41,8 +42,9 @@ python3 admin_server.py          # instead of http.server
 # open http://localhost:8000/admin.html#write
 ```
 
-The **Write** tab in the admin panel lists every essay and snippet, with a
-Markdown editor and a live preview rendered in the real site theme. Saving
+The **Write** tab in the admin panel lists every essay, book chapter, and snippet, with a
+Markdown editor and a live preview rendered in the real site theme (including hardbound
+printed book pages for book chapters and Instagram-style 1–2 sentence carousels for snippets). Saving
 (⌘S) writes the Markdown, updates the manifest and rebuilds the affected
 pages on disk immediately, so the local site reflects changes at once.
 Publish with `git push`.

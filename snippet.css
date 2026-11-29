@@ -1,0 +1,710 @@
+/* ==================================================================
+   snippet.css — Editorial Instagram-style carousel UI for snippets.
+   Loaded after style.css and post.css on <body class="is-snippet">.
+   Delivers max 1-2 sentences per frame in a tactile 4:5 card deck
+   with click / swipe / keyboard progression and progressive loading.
+================================================================== */
+
+body.is-snippet {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow: auto;
+}
+
+body.is-snippet .site-header {
+  padding: 11px 0 9px;
+}
+
+body.is-snippet main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vh, 34px) var(--pad) clamp(20px, 4vh, 40px);
+}
+
+/* ---------- Carousel Stage ---------- */
+.sn-stage {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Frame wrapper holds the floating prev/next arrows + card viewport */
+.sn-deck-wrap {
+  position: relative;
+  width: min(460px, 100%);
+}
+
+/* Top Instagram-style thin segmented story/carousel progress bars */
+.sn-progress {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+.sn-seg {
+  flex: 1 1 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 16%, transparent);
+  overflow: hidden;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.sn-seg:hover {
+  background: color-mix(in srgb, var(--purple) 36%, transparent);
+}
+.sn-seg.is-seen {
+  background: color-mix(in srgb, var(--purple) 45%, transparent);
+}
+.sn-seg.is-active {
+  background: var(--purple);
+}
+
+/* Scroll-snap horizontal viewport */
+.sn-viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 var(--line),
+    0 12px 30px -12px rgba(29, 23, 38, 0.22),
+    0 24px 52px -20px rgba(75, 31, 130, 0.16);
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
+
+.sn-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.sn-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top-right Instagram-style frame pill (e.g. 1 / 5) */
+.sn-counter-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  background: rgba(29, 23, 38, 0.72);
+  color: #f6f2ea;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Floating circular Instagram-style left/right arrows */
+.sn-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 7;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  background: rgba(251, 249, 244, 0.92);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(29, 23, 38, 0.18);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0;
+  transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease, color 0.18s ease;
+}
+.sn-arrow:hover:not(:disabled) {
+  background: #ffffff;
+  color: var(--purple);
+  transform: translateY(-50%) scale(1.06);
+}
+.sn-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.96);
+}
+.sn-arrow-prev { left: -19px; }
+.sn-arrow-next { right: -19px; }
+.sn-arrow[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Individual Carousel Frame (4:5 Editorial Card) ---------- */
+.sn-card {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  aspect-ratio: 4 / 5;
+  min-height: 440px;
+  max-height: min(600px, calc(100dvh - 200px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 5vw, 34px);
+  position: relative;
+  background: var(--tile);
+  color: var(--text);
+  user-select: text;
+  cursor: pointer;
+}
+
+/* Subtle entrance animation as newly loaded frames appear */
+.sn-card.is-fresh .sn-card-center {
+  animation: sn-reveal 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sn-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-card.is-fresh .sn-card-center { animation: none; }
+  .sn-track { scroll-behavior: auto; }
+}
+
+.sn-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 54px; /* leave room for counter pill */
+  min-height: 22px;
+}
+
+.sn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sn-eyebrow .sn-sec-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--purple);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sn-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.22em 0.58em;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.sn-card-center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8em;
+  padding: 16px 0;
+}
+
+.sn-card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.sn-sig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+.sn-sig-kind {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text);
+}
+.sn-sig-url {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sn-card-cover .sn-sig-kind {
+  color: var(--yellow);
+}
+.sn-card-cover .sn-sig-url {
+  color: color-mix(in srgb, var(--on-purple) 78%, transparent);
+}
+.sn-card-quote .sn-sig-kind {
+  color: var(--purple);
+}
+
+.sn-source-sig {
+  margin: 2em 0 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+
+.sn-swipe-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--purple);
+}
+.sn-swipe-cue .sn-cue-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+.sn-card:hover .sn-swipe-cue .sn-cue-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Card Variant 1: Cover Card (Royal Purple) ---------- */
+.sn-card-cover {
+  background: var(--purple);
+  color: var(--on-purple);
+  background-image: radial-gradient(circle at 88% 14%, rgba(242, 197, 61, 0.14) 0%, transparent 46%);
+}
+.sn-card-cover .sn-eyebrow {
+  color: color-mix(in srgb, var(--on-purple) 72%, transparent);
+}
+.sn-card-cover .sn-eyebrow .sn-sec-mark {
+  color: var(--yellow);
+}
+.sn-card-cover .sn-cover-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2rem, 5.5vw, 3.05rem);
+  line-height: 1.06;
+  letter-spacing: var(--display-tracking);
+  color: var(--on-purple);
+  margin: 0;
+  text-wrap: balance;
+}
+.sn-card-cover .sn-cover-title em {
+  font-style: italic;
+  color: var(--yellow);
+}
+.sn-card-cover .sn-cover-lede {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--on-purple) 80%, transparent);
+  margin: 0;
+}
+.sn-card-cover .sn-cover-empty {
+  margin-top: 0.6em;
+  padding: 0.75em 1em;
+  border-left: 2px solid var(--yellow);
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: color-mix(in srgb, var(--on-purple) 88%, transparent);
+}
+.sn-card-cover .sn-card-foot {
+  border-top-color: color-mix(in srgb, var(--on-purple) 20%, transparent);
+  color: color-mix(in srgb, var(--on-purple) 72%, transparent);
+}
+.sn-card-cover .sn-swipe-cue {
+  color: var(--yellow);
+}
+.sn-card-cover .sn-swipe-cue .sn-cue-arrow {
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+
+/* ---------- Card Variant 2: Prose Frame (1-2 Sentences) ---------- */
+.sn-card-prose {
+  background: var(--tile);
+}
+.sn-card-prose::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--yellow) 100%);
+  opacity: 0.85;
+}
+.sn-card-prose .sn-frame-body {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.28rem, 3.1vw, 1.68rem);
+  line-height: 1.48;
+  color: var(--text);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.sn-card-prose .sn-frame-body p {
+  margin: 0;
+}
+.sn-card-prose .sn-frame-body p + p {
+  margin-top: 1.15em;
+}
+.sn-card-prose .sn-frame-body p.sn-blank {
+  margin-top: 0;
+  height: 1.15em;
+  line-height: 1.15em;
+  user-select: none;
+}
+.sn-card-prose .sn-frame-body blockquote {
+  margin: 0.9em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--yellow);
+  font-style: italic;
+  color: var(--muted);
+}
+.sn-card-prose .sn-frame-body em {
+  color: var(--purple);
+  font-style: italic;
+}
+.sn-card-prose .sn-frame-body strong {
+  font-weight: 600;
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-size: 100% 0.34em;
+  background-position: 0 88%;
+  padding: 0 0.08em;
+}
+.sn-card-prose .sn-frame-body a {
+  border-bottom: 1.5px solid var(--purple);
+  color: var(--purple);
+}
+.sn-card-prose .sn-frame-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78em;
+  background: var(--purple-soft);
+  color: var(--purple);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.sn-card-prose .sn-frame-body h2,
+.sn-card-prose .sn-frame-body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin: 0 0 0.55em;
+}
+.sn-card-prose .sn-frame-body ul,
+.sn-card-prose .sn-frame-body ol {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+.sn-card-prose .sn-frame-body ul { list-style: disc; }
+.sn-card-prose .sn-frame-body ol { list-style: decimal; }
+.sn-card-prose .sn-frame-body li + li { margin-top: 0.45em; }
+.sn-card-prose .sn-frame-body li::marker { color: var(--purple); }
+.sn-card-prose .sn-frame-body pre {
+  margin: 0;
+  padding: 0.9em 1em;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.56em;
+  line-height: 1.5;
+  overflow-x: auto;
+  border-radius: 6px;
+}
+.sn-card-prose .sn-frame-body pre code { background: none; color: inherit; padding: 0; }
+
+/* ---------- Card Variant 3: Quote Frame (Soft Lavender) ---------- */
+.sn-card-quote {
+  background: var(--purple-soft);
+  color: var(--text);
+}
+.sn-quote-mark {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 0.6;
+  color: var(--purple);
+  opacity: 0.35;
+  user-select: none;
+  margin-bottom: -0.15em;
+}
+.sn-card-quote .sn-frame-body {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.46;
+  color: var(--purple);
+}
+.sn-card-quote .sn-frame-body blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---------- Card Variant 4: Media / Image Frame ---------- */
+.sn-card-media .sn-card-center {
+  align-items: center;
+  text-align: center;
+}
+.sn-card-media img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.sn-media-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Card Variant 5: Outro / Up Next Card (Warm Yellow) ---------- */
+.sn-card-outro {
+  background: var(--yellow);
+  color: var(--on-yellow);
+  cursor: default;
+}
+.sn-card-outro .sn-eyebrow {
+  color: var(--yellow-ink);
+}
+.sn-card-outro .sn-eyebrow .sn-sec-mark {
+  color: var(--on-yellow);
+}
+.sn-outro-heading {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.12;
+  color: var(--on-yellow);
+  margin: 0 0 0.25em;
+}
+.sn-outro-heading em {
+  font-style: italic;
+  color: var(--purple);
+}
+.sn-outro-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 0.6em;
+}
+.sn-outro-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(29, 23, 38, 0.12);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.sn-outro-link:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
+}
+.sn-outro-link small {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow-ink);
+}
+.sn-outro-link strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+  color: var(--on-yellow);
+}
+.sn-card-outro .sn-card-foot {
+  border-top-color: rgba(29, 23, 38, 0.16);
+  color: var(--yellow-ink);
+}
+.sn-replay-btn {
+  appearance: none;
+  border: 1px solid rgba(29, 23, 38, 0.24);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--on-yellow);
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sn-replay-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Instagram Dot Indicators & Footer Bar ---------- */
+.sn-dots-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 18px;
+}
+.sn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, width 0.2s ease;
+}
+.sn-dot:hover {
+  background: color-mix(in srgb, var(--purple) 55%, transparent);
+}
+.sn-dot.is-active {
+  width: 20px;
+  border-radius: 999px;
+  background: var(--purple);
+}
+
+.sn-meta-bar {
+  width: min(460px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-top: 4px;
+}
+.sn-meta-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sn-meta-bar a {
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.sn-meta-bar a:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.sn-mode-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sn-mode-btn:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+/* ---------- "Read all" Flat Mode & No-JS Fallback ---------- */
+.sn-source {
+  width: min(42rem, 100%);
+}
+body.is-snippet.sn-ready .sn-source {
+  display: none;
+}
+body.is-snippet:not(.sn-ready) .sn-deck-wrap,
+body.is-snippet:not(.sn-ready) .sn-dots-bar,
+body.is-snippet:not(.sn-ready) .sn-meta-bar {
+  display: none;
+}
+
+body.is-snippet.sn-read-all .sn-stage {
+  max-width: 42rem;
+}
+body.is-snippet.sn-read-all .sn-deck-wrap,
+body.is-snippet.sn-read-all .sn-dots-bar {
+  display: none;
+}
+body.is-snippet.sn-read-all .sn-source {
+  display: block;
+}
+body.is-snippet.sn-read-all .sn-meta-bar {
+  width: 100%;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  body.is-snippet main {
+    padding: 12px 10px 22px;
+  }
+  .sn-arrow-prev { left: 8px; }
+  .sn-arrow-next { right: 8px; }
+  .sn-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.05rem;
+    background: rgba(251, 249, 244, 0.82);
+  }
+  .sn-card {
+    min-height: 410px;
+    max-height: min(560px, calc(100dvh - 175px));
+  }
+}

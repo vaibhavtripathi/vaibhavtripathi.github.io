@@ -133,6 +133,47 @@
       "date": "2026-11-22",
       "lede": "",
       "updated": "2026-11-22"
+    },
+    {
+      "slug": "other-players-players-on-your-team-new-recruitments",
+      "type": "chapter",
+      "chapter": "Other Players",
+      "chapter_num": "",
+      "section": "Players on your team",
+      "subsection": "New recruitments",
+      "book_title": "",
+      "title": "Other Players · Players on your team · New recruitments",
+      "title_html": "",
+      "status": "draft",
+      "pinned": false,
+      "featured": false,
+      "date": "2026-11-27",
+      "lede": "",
+      "updated": "2026-11-27"
+    },
+    {
+      "slug": "purpose-of-life",
+      "type": "snippet",
+      "title": "Purpose of life",
+      "title_html": "Purpose of <em>life</em>",
+      "status": "draft",
+      "pinned": false,
+      "featured": false,
+      "date": "2026-11-27",
+      "lede": "",
+      "updated": "2026-11-29"
+    },
+    {
+      "slug": "why-do-we-crave-meaning",
+      "type": "snippet",
+      "title": "Why do we crave meaning?",
+      "title_html": "Why do we crave <em>meaning</em>?",
+      "status": "draft",
+      "pinned": false,
+      "featured": false,
+      "date": "2026-11-29",
+      "lede": "",
+      "updated": "2026-11-29"
     }
   ]
 }

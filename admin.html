@@ -27,8 +27,8 @@
     <div class="a-top-actions" data-for="write" hidden>
       <span class="w-status" id="wStatus"></span>
       <a class="a-btn" id="wOpen" href="#" target="_blank" rel="noopener" hidden>Open page ↗</a>
-      <button class="a-btn" id="wDelete" hidden>Delete</button>
-      <button class="a-btn a-btn-primary" id="wSave" disabled>Save</button>
+      <button type="button" class="a-btn" id="wDelete" hidden>Delete</button>
+      <button type="button" class="a-btn a-btn-primary" id="wSave" disabled>Save</button>
     </div>
   </header>
 
@@ -124,41 +124,81 @@
       <div class="w-list-head">
         <button class="a-btn a-btn-sm" id="wNewEssay">+ Essay</button>
         <button class="a-btn a-btn-sm" id="wNewSnippet">+ Snippet</button>
+        <button class="a-btn a-btn-sm w-btn-book" id="wNewChapter">+ Chapter</button>
         <input type="search" id="wFilter" placeholder="Filter…" />
       </div>
       <div class="w-group"><h4>Essays</h4><ul id="wEssays"></ul></div>
+      <div class="w-group"><h4>Book Chapters</h4><ul id="wChapters"></ul></div>
       <div class="w-group"><h4>Snippets</h4><ul id="wSnippets"></ul></div>
     </aside>
 
     <section class="w-editor" id="wEditor">
       <div class="w-empty" id="wEmpty">
-        <p>Pick a post on the left, or start a new <b>Essay</b> / <b>Snippet</b>.</p>
-        <p class="a-help">Markdown: <code># heading</code> · <code>**bold**</code> · <code>*italic*</code> · <code>[link](url)</code> · <code>&gt; quote</code> · <code>- list</code> · <code>--</code> becomes an em dash.</p>
+        <p>Pick a piece on the left, or start a new <b>Essay</b>, <b>Book Chapter</b>, or <b>Snippet</b>.</p>
+        <p class="a-help">Markdown: <code># heading</code> · <code>**bold**</code> · <code>*italic*</code> · <code>[link](url)</code> · <code>&gt; quote</code> · <code>- list</code> · <code>---</code> scene break · <code>--</code> em dash.</p>
       </div>
       <form class="w-form" id="wForm" hidden autocomplete="off">
         <div class="w-meta">
-          <label class="a-field w-grow"><span>Title</span><input id="fTitle" required placeholder="Title as it appears everywhere" /></label>
-          <label class="a-field"><span>Type</span>
-            <select id="fType"><option value="essay">Essay</option><option value="snippet">Snippet</option></select></label>
+          <label class="a-field w-grow" id="fTitleWrap"><span>Title</span><input id="fTitle" required placeholder="Title as it appears everywhere" /></label>
+          <label class="a-field"><span>Category</span>
+            <select id="fType">
+              <option value="essay">Essay</option>
+              <option value="chapter">Book chapter</option>
+              <option value="snippet">Snippet</option>
+            </select></label>
           <label class="a-field"><span>Status</span>
             <select id="fStatus"><option value="draft">Draft</option><option value="published">Published</option></select></label>
           <label class="a-field"><span>Date</span><input id="fDate" type="date" /></label>
         </div>
+
+        <div class="w-book-box" id="wBookFields" hidden>
+          <div class="w-book-crumb" id="wBookCrumb"></div>
+          <div class="w-meta">
+            <label class="a-field w-grow"><span>Chapter <i>(paste "Chapter * Section * Subsection" to auto-split)</i></span><input id="fChapter" placeholder="e.g. Other Players" /></label>
+            <label class="a-field w-chnum"><span>Ch. No. <i>(opt.)</i></span><input id="fChapterNum" placeholder="I / 1" /></label>
+            <label class="a-field w-booktitle"><span>Book title <i>(opt., running head)</i></span><input id="fBookTitle" placeholder="Running head" /></label>
+          </div>
+          <div class="w-meta">
+            <label class="a-field w-grow"><span>Section</span><input id="fSection" placeholder="e.g. Players on your team" /></label>
+            <label class="a-field w-grow"><span>Subsection</span><input id="fSubsection" placeholder="e.g. New recruitments" /></label>
+          </div>
+        </div>
+
         <div class="w-meta">
-          <label class="a-field w-grow"><span>Title with emphasis <i>(optional — use &lt;em&gt;…&lt;/em&gt; for the purple italic)</i></span><input id="fTitleHtml" placeholder="e.g. Life and &lt;em&gt;Laughter&lt;/em&gt;" /></label>
+          <label class="a-field w-grow"><span id="fTitleHtmlLabel">Title with emphasis <i>(optional — use &lt;em&gt;…&lt;/em&gt; for the purple italic)</i></span><input id="fTitleHtml" placeholder="e.g. Life and &lt;em&gt;Laughter&lt;/em&gt;" /></label>
           <label class="a-field w-slug"><span>Slug <i>(URL)</i></span><input id="fSlug" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="auto-from-title" /></label>
           <label class="a-check"><input type="checkbox" id="fPinned" /><span>Pin to home tile</span></label>
           <label class="a-check"><input type="checkbox" id="fFeatured" /><span>Feature on home</span></label>
         </div>
-        <label class="a-field"><span>Lede <i>(optional one-liner under the title)</i></span><input id="fLede" /></label>
-        <label class="a-field w-body"><span>Body <i>(Markdown)</i></span>
-          <textarea id="fBody" spellcheck="true" placeholder="Start writing…"></textarea></label>
+        <label class="a-field"><span id="fLedeLabel">Lede <i>(optional one-liner under the title)</i></span><input id="fLede" /></label>
+        <div class="a-field w-body">
+          <div class="w-body-head">
+            <span>Body <i>(Markdown)</i></span>
+            <div class="w-md-bar" id="wMdBar">
+              <button type="button" class="a-btn a-btn-sm" data-md="h2" title="Insert section heading">Heading</button>
+              <button type="button" class="a-btn a-btn-sm" data-md="italic" title="Wrap selection in italic"><i>Italic</i></button>
+              <button type="button" class="a-btn a-btn-sm" data-md="quote" title="Insert blockquote">Quote</button>
+              <button type="button" class="a-btn a-btn-sm" data-md="break" title="Insert printed scene break (✦ ✦ ✦)">✦ Break</button>
+              <button type="button" class="a-btn a-btn-sm" data-md="mdash" title="Insert em dash">&mdash;</button>
+            </div>
+          </div>
+          <p class="w-snippet-hint" id="wSnippetHint" hidden>
+            <b>Same panel:</b> newlines &amp; blank lines render as-is &nbsp;·&nbsp; <b>Next panel:</b> put <code>---</code> on its own line (or press <code>⌘Enter</code> / <b>▢ Next card</b>)
+          </p>
+          <textarea id="fBody" spellcheck="true" placeholder="Start writing…"></textarea>
+        </div>
         <div class="w-foot"><span id="wCount" class="a-zoom"></span><span class="a-help">⌘S / Ctrl+S saves · changes rebuild the site on disk · <code>git push</code> publishes</span></div>
       </form>
     </section>
 
     <section class="w-preview">
-      <div class="w-preview-bar"><span>Preview</span><span class="a-zoom" id="wPreviewState"></span></div>
+      <div class="w-preview-bar">
+        <span>Preview</span>
+        <div class="w-preview-actions">
+          <span class="a-zoom" id="wPreviewState"></span>
+          <button type="button" class="a-btn a-btn-sm" id="wPreviewExpand" title="Toggle full-width book spread preview">Spread ⤢</button>
+        </div>
+      </div>
       <iframe id="wFrame" title="Post preview"></iframe>
     </section>
   </div>
