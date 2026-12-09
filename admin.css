@@ -228,6 +228,7 @@ body[data-view="write"] #activePreset { display: none; }
 .w-meta { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .w-grow { flex: 1 1 200px; }
 .w-slug { flex: 0 1 220px; }
+.w-tags { flex: 0 1 220px; }
 .w-chnum { flex: 0 0 88px; }
 .w-booktitle { flex: 0 1 165px; }
 .w-form input:not([type="checkbox"]), .w-form select, .w-form textarea {

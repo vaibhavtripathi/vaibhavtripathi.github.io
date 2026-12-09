@@ -27,6 +27,7 @@
     chapterNum: stage.dataset.chapterNum || '',
     section: stage.dataset.section || '',
     subsection: stage.dataset.subsection || '',
+    topic: stage.dataset.topic || '',
     bookTitle: stage.dataset.bookTitle || '',
     status: stage.dataset.status || 'draft',
     dateNice: stage.dataset.dateNice || '',
@@ -509,7 +510,9 @@
   }
 
   function rectoHeadText() {
-    const parts = [meta.section, meta.subsection].filter(Boolean);
+    const parts = meta.topic
+      ? [meta.subsection || meta.section, meta.topic].filter(Boolean)
+      : [meta.section, meta.subsection].filter(Boolean);
     if (parts.length) return parts.join('  ·  ');
     return meta.chapter || '';
   }
@@ -525,7 +528,11 @@
       tiers.push(`<div class="bp-tier"><span class="bp-tier-label">Section</span><span class="bp-tier-section">${esc(meta.section)}</span></div>`);
     }
     if (meta.subsection) {
-      tiers.push(`<div class="bp-tier"><span class="bp-tier-label">Subsection</span><span class="bp-tier-sub">${esc(meta.subsection)}</span></div>`);
+      const cls = meta.topic ? 'bp-tier-section' : 'bp-tier-sub';
+      tiers.push(`<div class="bp-tier"><span class="bp-tier-label">Subsection</span><span class="${cls}">${esc(meta.subsection)}</span></div>`);
+    }
+    if (meta.topic) {
+      tiers.push(`<div class="bp-tier"><span class="bp-tier-label">Topic</span><span class="bp-tier-sub">${esc(meta.topic)}</span></div>`);
     }
 
     const totalPages = pages.length;

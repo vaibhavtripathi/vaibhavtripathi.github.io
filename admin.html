@@ -154,13 +154,14 @@
         <div class="w-book-box" id="wBookFields" hidden>
           <div class="w-book-crumb" id="wBookCrumb"></div>
           <div class="w-meta">
-            <label class="a-field w-grow"><span>Chapter <i>(paste "Chapter * Section * Subsection" to auto-split)</i></span><input id="fChapter" placeholder="e.g. Other Players" /></label>
+            <label class="a-field w-grow"><span>Chapter <i>(paste "Chapter -> Section -> Subsection -> Topic" to auto-split)</i></span><input id="fChapter" placeholder="e.g. Other players" /></label>
             <label class="a-field w-chnum"><span>Ch. No. <i>(opt.)</i></span><input id="fChapterNum" placeholder="I / 1" /></label>
             <label class="a-field w-booktitle"><span>Book title <i>(opt., running head)</i></span><input id="fBookTitle" placeholder="Running head" /></label>
           </div>
           <div class="w-meta">
-            <label class="a-field w-grow"><span>Section</span><input id="fSection" placeholder="e.g. Players on your team" /></label>
-            <label class="a-field w-grow"><span>Subsection</span><input id="fSubsection" placeholder="e.g. New recruitments" /></label>
+            <label class="a-field w-grow"><span>Section</span><input id="fSection" placeholder="e.g. Players in your circle" /></label>
+            <label class="a-field w-grow"><span>Subsection</span><input id="fSubsection" placeholder="e.g. Growing your circle" /></label>
+            <label class="a-field w-grow"><span>Topic <i>(opt.)</i></span><input id="fTopic" placeholder="e.g. Special recruits" /></label>
           </div>
         </div>
 
@@ -170,7 +171,11 @@
           <label class="a-check"><input type="checkbox" id="fPinned" /><span>Pin to home tile</span></label>
           <label class="a-check"><input type="checkbox" id="fFeatured" /><span>Feature on home</span></label>
         </div>
-        <label class="a-field"><span id="fLedeLabel">Lede <i>(optional one-liner under the title)</i></span><input id="fLede" /></label>
+        <div class="w-meta">
+          <label class="a-field w-grow"><span id="fLedeLabel">Lede <i>(optional one-liner under the title)</i></span><input id="fLede" /></label>
+          <label class="a-field w-tags"><span>Tags <i>(comma-separated)</i></span><input id="fTags" placeholder="e.g. AI, technology" /></label>
+        </div>
+        <label class="a-field" id="fExternalWrap"><span>External URL <i>(optional — e.g. Substack link, opens in new tab)</i></span><input id="fExternalUrl" type="url" placeholder="https://vaibhavtripathi.substack.com/p/…" /></label>
         <div class="a-field w-body">
           <div class="w-body-head">
             <span>Body <i>(Markdown)</i></span>

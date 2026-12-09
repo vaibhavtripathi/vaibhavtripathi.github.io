@@ -1,0 +1,5 @@
+Suppose you were a 19 year old. Skip this step if you are actually 19 years old.
+
+You went to see an inter-collegiate basketball league. You are cheering for you college, and are not particularly cheerful because your team is losing. You guys are down 0-3. The final bell is about to go. You start checking your phone for available Ubers. You might as well save yourself from the rush. Suddenly, in the swamp of the game, a basket from nowhere shoots up--and lands write inside the basket--doesn't even touch the rims. The crowd gets excited--like lightening. Then one more goes, then another. Suddenly you phone is down and nails are between the teeth. The final one comes in your favour. The hero of the moment--turns out be quite good looking as well. Everyone's drooling over. Most of all you.
+
+You cannot sleep that night thinking. 

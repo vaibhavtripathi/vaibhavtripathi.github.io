@@ -32,8 +32,8 @@ import site_build as sb
 
 ROOT = sb.ROOT
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-CHAPTER_FIELDS = ("chapter", "chapter_num", "section", "subsection", "book_title")
-FIELDS = ("title", "title_html", "status", "date", "pinned", "featured", "lede") + CHAPTER_FIELDS
+CHAPTER_FIELDS = ("chapter", "chapter_num", "section", "subsection", "topic", "book_title")
+FIELDS = ("title", "title_html", "status", "date", "pinned", "featured", "lede", "tags", "external_url", "external_label") + CHAPTER_FIELDS
 
 
 class ApiError(Exception):
@@ -59,14 +59,14 @@ def apply_fields(post, data, allow_empty_title=False):
     if post["type"] == "chapter":
         for k in CHAPTER_FIELDS:
             post[k] = str(post.get(k) or "").strip()
-        parts = [p for p in (post["chapter"], post["section"], post["subsection"]) if p]
+        parts = [p for p in (post["chapter"], post["section"], post["subsection"], post["topic"]) if p]
         if parts:
             post["title"] = " · ".join(parts)
         elif not str(post.get("title", "")).strip():
             if allow_empty_title:
                 post["title"] = "Untitled"
             else:
-                raise ApiError(400, "chapter, section, or subsection is required")
+                raise ApiError(400, "chapter, section, subsection, or topic is required")
     else:
         for k in CHAPTER_FIELDS:
             post.pop(k, None)
@@ -81,6 +81,28 @@ def apply_fields(post, data, allow_empty_title=False):
     post["date"] = post.get("date") or date.today().isoformat()
     post["title_html"] = post.get("title_html") or ""
     post["lede"] = post.get("lede") or ""
+    raw_tags = post.get("tags")
+    if isinstance(raw_tags, str):
+        tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+    elif isinstance(raw_tags, list):
+        tags = [str(t).strip() for t in raw_tags if str(t).strip()]
+    else:
+        tags = []
+    if tags:
+        post["tags"] = tags
+    else:
+        post.pop("tags", None)
+    ext_url = str(post.get("external_url") or "").strip()
+    ext_lbl = str(post.get("external_label") or "").strip()
+    if ext_url:
+        post["external_url"] = ext_url
+        if ext_lbl:
+            post["external_label"] = ext_lbl
+        else:
+            post.pop("external_label", None)
+    else:
+        post.pop("external_url", None)
+        post.pop("external_label", None)
     post["updated"] = date.today().isoformat()
 
 
@@ -185,7 +207,7 @@ class Handler(SimpleHTTPRequestHandler):
             post_type = data.get("type", "essay")
             slug_seed = data.get("title", "")
             if post_type == "chapter":
-                ch_parts = [str(data.get(k) or "").strip() for k in ("chapter", "section", "subsection")]
+                ch_parts = [str(data.get(k) or "").strip() for k in ("chapter", "section", "subsection", "topic")]
                 slug_seed = " ".join(p for p in ch_parts if p) or slug_seed
             slug = (data.get("slug") or sb.slugify(slug_seed)).strip()
             if not SLUG_RE.match(slug):

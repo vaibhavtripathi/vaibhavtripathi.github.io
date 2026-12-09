@@ -692,7 +692,20 @@ body.is-book main {
   font-size: 1.08rem;
   font-weight: 400;
   color: var(--bk-ink-soft);
-  margin: 0 0 0.35em;
+  margin: 0 0 0.25em;
+  line-height: 1.3;
+  text-align: center !important;
+  text-indent: 0 !important;
+}
+
+.co-subsection {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--bk-ornament);
+  margin: 0 0 0.45em;
   line-height: 1.3;
   text-align: center !important;
   text-indent: 0 !important;
@@ -1151,6 +1164,18 @@ body.is-book:not(.book-ready) .book-controls {
   color: var(--muted);
   margin: 0 0 0.25em;
 }
+.book-toc-subsection {
+  margin: 0.35em 0 0.25em 1.2em;
+}
+.book-toc-sub-title {
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--purple);
+  margin: 0 0 0.15em;
+}
 .book-toc-items {
   list-style: none;
   margin: 0;
@@ -1200,13 +1225,11 @@ body.is-book:not(.book-ready) .book-controls {
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
   body.is-book .site-header { margin: 0 12px; }
-  body.is-book .brand { font-size: 0.98rem; }
-  body.is-book .nav-links { gap: 12px; }
-  body.is-book .nav-links a { font-size: 0.72rem; letter-spacing: 0.1em; }
   body.is-book main { padding: 10px 8px 16px; gap: 10px; }
   .book-controls { padding: 7px 10px; gap: 6px; }
   .bk-scrubber { display: none; }
   .book-toc-section { margin-left: 0.8em; }
+  .book-toc-subsection { margin-left: 0.6em; }
   .book-toc-items { padding-left: 0.6em; }
 }
 

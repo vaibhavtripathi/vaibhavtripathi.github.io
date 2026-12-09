@@ -18,6 +18,14 @@ Tile placement is controlled by the `.t-*` classes in `style.css`; everything
 else (colours, fonts, type scale, gap, radius) is in `:root` variables at the
 top of the file.
 
+## Projects & Personal Magazine
+
+Linked A4 magazine-style pages live in `projects/` (e.g.
+`projects/why-am-i-writing-a-book.html`) and `personal/index.html`, styled
+through `magazine.css` on top of `style.css` so every issue shares the site's
+Editorial palette, Newsreader typography, and hairline geometry while combining
+wrapped imagery, text, and infographics tailored to each topic.
+
 ## Writing
 
 Posts live as Markdown in `content/` and are compiled to static HTML — the
@@ -26,7 +34,7 @@ public site stays plain HTML with no JavaScript dependency.
 ```
 content/posts.json          manifest: type, title, status, date, pinned…
 content/essays/<slug>.md    essay bodies
-content/book/<slug>.md      book chapter bodies (chapter → section → subsection)
+content/book/<slug>.md      book chapter bodies (chapter → section → subsection → topic)
 content/snippets/<slug>.md  snippet bodies
 ```
 

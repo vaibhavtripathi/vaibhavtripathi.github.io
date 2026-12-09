@@ -16,9 +16,10 @@
     slug: $('fSlug'), type: $('fType'),
     status: $('fStatus'), date: $('fDate'), pinned: $('fPinned'), featured: $('fFeatured'),
     lede: $('fLede'), ledeLabel: $('fLedeLabel'),
+    tags: $('fTags'), externalUrl: $('fExternalUrl'), externalWrap: $('fExternalWrap'),
     bookFields: $('wBookFields'), bookCrumb: $('wBookCrumb'),
     chapter: $('fChapter'), chapterNum: $('fChapterNum'),
-    section: $('fSection'), subsection: $('fSubsection'), bookTitle: $('fBookTitle'),
+    section: $('fSection'), subsection: $('fSubsection'), topic: $('fTopic'), bookTitle: $('fBookTitle'),
     mdBar: $('wMdBar'), snippetHint: $('wSnippetHint'), body: $('fBody'),
     count: $('wCount'), save: $('wSave'), del: $('wDelete'), open: $('wOpen'), statusText: $('wStatus'),
     frame: $('wFrame'), previewState: $('wPreviewState'), previewExpand: $('wPreviewExpand'),
@@ -96,8 +97,10 @@
     const ch = (p.chapter || '').trim();
     const sec = (p.section || '').trim();
     const sub = (p.subsection || '').trim();
-    const primary = sub || sec || ch || p.title;
-    const lineage = sub ? [ch, sec].filter(Boolean).join(' › ') : sec ? ch : '';
+    const top = (p.topic || '').trim();
+    const parts = [ch, sec, sub, top].filter(Boolean);
+    const primary = parts[parts.length - 1] || p.title;
+    const lineage = parts.slice(0, -1).join(' › ');
     return { primary, lineage };
   }
 
@@ -112,7 +115,7 @@
         li.innerHTML = `<span class="dot"></span><span class="t-wrap"><span class="t"></span>${lineage ? '<span class="t-sub"></span>' : ''}</span><span class="pin">${pin}</span>`;
         li.querySelector('.t').textContent = primary;
         if (lineage) li.querySelector('.t-sub').textContent = lineage;
-        li.title = [p.chapter, p.section, p.subsection].filter(Boolean).join(' › ') || p.slug;
+        li.title = [p.chapter, p.section, p.subsection, p.topic].filter(Boolean).join(' › ') || p.slug;
       } else {
         li.innerHTML = `<span class="dot"></span><span class="t"></span><span class="pin">${pin}</span>`;
         li.querySelector('.t').textContent = p.title;
@@ -123,7 +126,7 @@
     };
     const matches = (p) => {
       if (!q) return true;
-      const hay = [p.title, p.slug, p.chapter, p.section, p.subsection].filter(Boolean).join(' ').toLowerCase();
+      const hay = [p.title, p.slug, p.chapter, p.section, p.subsection, p.topic].filter(Boolean).join(' ').toLowerCase();
       return hay.includes(q);
     };
     for (const [type, ul] of [['essay', el.essays], ['chapter', el.chapters], ['snippet', el.snippets]]) {
@@ -136,7 +139,7 @@
   function isChapter() { return el.type.value === 'chapter'; }
 
   function composedChapterTitle() {
-    return [el.chapter.value.trim(), el.section.value.trim(), el.subsection.value.trim()].filter(Boolean).join(' · ');
+    return [el.chapter.value.trim(), el.section.value.trim(), el.subsection.value.trim(), el.topic.value.trim()].filter(Boolean).join(' · ');
   }
 
   function updateBookCrumb() {
@@ -144,6 +147,7 @@
     const chNum = el.chapterNum.value.trim();
     const sec = el.section.value.trim();
     const sub = el.subsection.value.trim();
+    const top = el.topic.value.trim();
     const parts = [];
     if (ch || chNum) {
       const label = [chNum ? `Ch. ${chNum}` : '', ch].filter(Boolean).join(' · ');
@@ -152,17 +156,20 @@
     }
     if (sec) parts.push(`<span class="bc-sec"></span>`);
     if (sub) parts.push(`<span class="bc-sub"></span>`);
+    if (top) parts.push(`<span class="bc-top"></span>`);
     if (!parts.length) {
-      el.bookCrumb.innerHTML = '<span>Chapter › Section › Subsection preview</span>';
+      el.bookCrumb.innerHTML = '<span>Chapter › Section › Subsection › Topic preview</span>';
       return;
     }
     el.bookCrumb.innerHTML = parts.join('<span class="bc-sep">›</span>');
     const nCh = el.bookCrumb.querySelector('.bc-ch');
     const nSec = el.bookCrumb.querySelector('.bc-sec');
     const nSub = el.bookCrumb.querySelector('.bc-sub');
+    const nTop = el.bookCrumb.querySelector('.bc-top');
     if (nCh) nCh.textContent = el.bookCrumb.dataset.ch;
     if (nSec) nSec.textContent = sec;
     if (nSub) nSub.textContent = sub;
+    if (nTop) nTop.textContent = top;
   }
 
   function syncTypeUI() {
@@ -175,8 +182,8 @@
     el.chapter.required = chap;
     const breakBtn = el.mdBar.querySelector('[data-md="break"]');
     if (chap) {
-      el.titleHtmlLabel.innerHTML = 'Heading emphasis <i>(optional — use &lt;em&gt;…&lt;/em&gt; on the subsection/main title)</i>';
-      el.titleHtml.placeholder = 'e.g. New <em>recruitments</em>';
+      el.titleHtmlLabel.innerHTML = 'Heading emphasis <i>(optional — use &lt;em&gt;…&lt;/em&gt; on the main chapter/topic title)</i>';
+      el.titleHtml.placeholder = 'e.g. Special <em>recruits</em>';
       el.ledeLabel.innerHTML = 'Epigraph <i>(optional italicized quote or note beneath the chapter heading)</i>';
       el.lede.placeholder = 'Optional epigraph or opening note…';
       el.body.placeholder = 'Begin writing the chapter… Use blank lines between paragraphs and --- for printed scene breaks.';
@@ -201,15 +208,16 @@
   }
 
   function maybeSplitHierarchyInput() {
-    // Convenience: if user pastes "Other Players * Players on your team * New recruitments"
-    // into Chapter field, auto-split into Chapter / Section / Subsection.
+    // Convenience: if user pastes "Other players -> Players in your circle -> Growing your circle -> Special recruits"
+    // into Chapter field, auto-split into Chapter / Section / Subsection / Topic.
     const raw = el.chapter.value;
     if (!/\s*[*›>]\s*|\s*->\s*/.test(raw)) return;
     const parts = raw.split(/\s*(?:\*|->|›)\s*/).map(s => s.trim()).filter(Boolean);
     if (parts.length >= 2) {
       el.chapter.value = parts[0] || '';
       el.section.value = parts[1] || '';
-      if (parts[2]) el.subsection.value = parts.slice(2).join(' · ');
+      if (parts[2]) el.subsection.value = parts[2];
+      if (parts[3]) el.topic.value = parts.slice(3).join(' · ');
     }
   }
 
@@ -225,6 +233,7 @@
     el.chapterNum.value = p.chapter_num || '';
     el.section.value = p.section || '';
     el.subsection.value = p.subsection || '';
+    el.topic.value = p.topic || '';
     el.bookTitle.value = p.book_title || '';
     el.titleHtml.value = p.title_html || '';
     el.slug.value = p.slug || '';
@@ -233,6 +242,8 @@
     el.pinned.checked = !!p.pinned;
     el.featured.checked = !!p.featured;
     el.lede.value = p.lede || '';
+    el.tags.value = Array.isArray(p.tags) ? p.tags.join(', ') : (p.tags || '');
+    el.externalUrl.value = p.external_url || '';
     el.body.value = body || '';
     el.slug.readOnly = !current.isNew;
     el.slug.title = current.isNew ? '' : 'Slug is fixed once created (it is the public URL)';
@@ -247,7 +258,7 @@
       slugTouched = true;
       fill(p, p.body);
       showForm(true);
-      el.open.href = '/' + p.href;
+      el.open.href = p.href.startsWith('http') ? p.href : '/' + p.href;
       el.open.hidden = false;
       el.del.hidden = false;
       setDirty(false);
@@ -348,11 +359,11 @@
 
   function onFormEdit(e) {
     if (e.target === el.chapter) maybeSplitHierarchyInput();
-    if (e.target === el.chapter || e.target === el.chapterNum || e.target === el.section || e.target === el.subsection) {
+    if (e.target === el.chapter || e.target === el.chapterNum || e.target === el.section || e.target === el.subsection || e.target === el.topic) {
       el.title.value = composedChapterTitle();
       updateBookCrumb();
       if (current && current.isNew && !slugTouched) {
-        el.slug.value = slugify([el.chapter.value, el.section.value, el.subsection.value].filter(Boolean).join(' '));
+        el.slug.value = slugify([el.chapter.value, el.section.value, el.subsection.value, el.topic.value].filter(Boolean).join(' '));
       }
     }
     if (e.target === el.title && current && current.isNew && !slugTouched) el.slug.value = slugify(el.title.value);
@@ -450,6 +461,8 @@
       pinned: el.pinned.checked,
       featured: el.featured.checked,
       lede: el.lede.value.trim(),
+      tags: el.tags.value.split(',').map(s => s.trim()).filter(Boolean),
+      external_url: el.externalUrl.value.trim(),
       body: el.body.value,
     };
     if (chap) {
@@ -457,6 +470,7 @@
       out.chapter_num = el.chapterNum.value.trim();
       out.section = el.section.value.trim();
       out.subsection = el.subsection.value.trim();
+      out.topic = el.topic.value.trim();
       out.book_title = el.bookTitle.value.trim();
     }
     return out;
@@ -465,7 +479,7 @@
   // ---------------------------------------------------------------- save / delete
   function validateBeforeSave(data) {
     if (data.type === 'chapter') {
-      if (!data.chapter && !data.section && !data.subsection) {
+      if (!data.chapter && !data.section && !data.subsection && !data.topic) {
         setStatus('Enter a chapter title before saving', 'bad');
         el.chapter.focus();
         return false;
@@ -505,7 +519,7 @@
       } else {
         res = await api('PUT', 'posts/' + current.slug, data);
       }
-      el.open.href = '/' + res.href;
+      el.open.href = res.href.startsWith('http') ? res.href : '/' + res.href;
       el.open.hidden = false;
       el.del.hidden = false;
       saving = false;

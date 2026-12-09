@@ -1,13 +1,69 @@
 {
   "posts": [
     {
+      "slug": "place-of-humans-in-the-world-of-ai",
+      "type": "essay",
+      "title": "Place of humans in the world of AI",
+      "title_html": "Place of humans in the world of <em>AI</em>",
+      "external_url": "https://vaibhavtripathi.substack.com/p/this-intelligence-that-intelligence",
+      "external_label": "Substack",
+      "tags": [
+        "AI",
+        "technology"
+      ],
+      "status": "published",
+      "date": "2025-02-22",
+      "pinned": true,
+      "lede": "Once upon a time, human was smart and machine was dumb.",
+      "featured": false
+    },
+    {
+      "slug": "humans-of-the-software-industry",
+      "type": "essay",
+      "title": "Humans of the software industry",
+      "title_html": "Humans of the <em>software industry</em>",
+      "external_url": "https://vaibhavtripathi.substack.com/p/humans-of-the-software-industry",
+      "external_label": "Substack",
+      "tags": [
+        "technology",
+        "personal"
+      ],
+      "status": "published",
+      "date": "2025-05-17",
+      "pinned": true,
+      "lede": "A few months ago, I promised myself that I won't write anything unless it's something profound.",
+      "featured": false
+    },
+    {
+      "slug": "how-a-book-forged-my-worldview",
+      "type": "essay",
+      "title": "How a book forged my worldview",
+      "title_html": "How a book forged my <em>worldview</em>",
+      "external_url": "https://vbvtrp.medium.com/how-a-book-forged-my-worldview-6946ec280a39",
+      "external_label": "Medium",
+      "tags": [
+        "personal",
+        "reading",
+        "books"
+      ],
+      "status": "published",
+      "date": "",
+      "pinned": false,
+      "lede": "",
+      "featured": false
+    },
+    {
       "slug": "i-like-to-get-sick-sometimes",
       "type": "essay",
       "title": "I like to get sick, sometimes",
       "title_html": "I like to get sick, <em>sometimes</em>",
+      "tags": [
+        "personal",
+        "reflection"
+      ],
       "status": "draft",
       "date": "2026-11-22",
-      "pinned": true,
+      "pinned": false,
       "lede": "",
       "featured": false
     },
@@ -16,9 +72,25 @@
       "type": "essay",
       "title": "Money ceases to matter, except in our heads",
       "title_html": "Money ceases to matter, <em>except in our heads</em>",
+      "tags": [
+        "philosophy",
+        "personal"
+      ],
       "status": "draft",
       "date": "2026-11-22",
-      "pinned": true,
+      "pinned": false,
+      "lede": "",
+      "featured": false
+    },
+    {
+      "slug": "there-is-something-more-important-than-winning",
+      "type": "essay",
+      "title": "There is something more important than winning",
+      "title_html": "There is something more important than <em>winning</em>",
+      "tags": [],
+      "status": "draft",
+      "date": "2026-12-09",
+      "pinned": false,
       "lede": "",
       "featured": false
     },
@@ -45,111 +117,22 @@
       "featured": false
     },
     {
-      "slug": "life-and-laughter",
-      "type": "snippet",
-      "title": "Life and Laughter",
-      "title_html": "Life and <em>Laughter</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": true,
-      "lede": "",
-      "updated": "2026-11-22",
-      "featured": true
-    },
-    {
-      "slug": "writing-my-first-book",
-      "type": "snippet",
-      "title": "Writing my first book",
-      "title_html": "Writing my first <em>book</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "learning-to-make-ai-films",
-      "type": "snippet",
-      "title": "Learning to make AI films (not slop!)",
-      "title_html": "Learning to make AI films <em>(not slop!)</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "catching-up-with-generative-ai",
-      "type": "snippet",
-      "title": "Playing catch-up with the awesomeness of genAI",
-      "title_html": "Playing catch-up with the <em>awesomeness</em> of genAI",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "as-a-software-engineer",
-      "type": "snippet",
-      "title": "As a software engineer",
-      "title_html": "As a <em>software engineer</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "as-a-thinker",
-      "type": "snippet",
-      "title": "As a thinker",
-      "title_html": "As a <em>thinker</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "as-an-aspiring-writer",
-      "type": "snippet",
-      "title": "As an aspiring writer",
-      "title_html": "As an <em>aspiring writer</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "my-first-ai-film",
-      "type": "snippet",
-      "title": "Here's my first AI film (attempt)",
-      "title_html": "Here's my first AI film <em>(attempt)</em>",
-      "status": "draft",
-      "pinned": false,
-      "featured": false,
-      "date": "2026-11-22",
-      "lede": "",
-      "updated": "2026-11-22"
-    },
-    {
-      "slug": "other-players-players-on-your-team-new-recruitments",
+      "slug": "other-players-players-in-your-circle-growing-your-circle-special-recruits",
       "type": "chapter",
-      "chapter": "Other Players",
+      "chapter": "Other players",
       "chapter_num": "",
-      "section": "Players on your team",
-      "subsection": "New recruitments",
+      "section": "Players in your circle",
+      "subsection": "Growing your circle",
+      "topic": "Special recruits",
       "book_title": "",
-      "title": "Other Players · Players on your team · New recruitments",
+      "title": "Other players · Players in your circle · Growing your circle · Special recruits",
       "title_html": "",
       "status": "draft",
       "pinned": false,
       "featured": false,
       "date": "2026-11-27",
       "lede": "",
-      "updated": "2026-11-27"
+      "updated": "2026-12-02"
     },
     {
       "slug": "purpose-of-life",
@@ -157,10 +140,10 @@
       "title": "Purpose of life",
       "title_html": "Purpose of <em>life</em>",
       "status": "draft",
-      "pinned": false,
-      "featured": false,
       "date": "2026-11-27",
+      "pinned": true,
       "lede": "",
+      "featured": true,
       "updated": "2026-11-29"
     },
     {
@@ -169,10 +152,10 @@
       "title": "Why do we crave meaning?",
       "title_html": "Why do we crave <em>meaning</em>?",
       "status": "draft",
-      "pinned": false,
-      "featured": false,
       "date": "2026-11-29",
+      "pinned": false,
       "lede": "",
+      "featured": false,
       "updated": "2026-11-29"
     }
   ]

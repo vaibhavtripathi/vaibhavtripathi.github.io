@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Vaibhav Tripathi</title>
+  <meta name="description" content="Projects by Vaibhav Tripathi — this page is being built." />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../post.css" />
+  <style>
+    .nav-links a[aria-current="page"] { color: var(--purple); }
+
+    main.projects-wip-wrap {
+      flex: 1 1 auto;
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 6vh, 60px) var(--pad) clamp(36px, 7vh, 72px);
+    }
+
+    .projects-wip {
+      width: min(540px, 100%);
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--purple);
+      border-radius: var(--radius);
+      padding: clamp(26px, 4.5vw, 44px) clamp(22px, 5vw, 48px) clamp(28px, 4.5vw, 42px);
+      text-align: center;
+      box-shadow:
+        0 1px 0 var(--line),
+        0 12px 28px -14px rgba(29, 23, 38, 0.18),
+        0 26px 50px -22px rgba(75, 31, 130, 0.14);
+    }
+
+    .projects-wip .label {
+      margin-bottom: 0;
+    }
+
+    .wip-mascot {
+      margin: clamp(16px, 2.8vh, 24px) auto clamp(18px, 3vh, 26px);
+      width: min(300px, 80%);
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .wip-mascot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .projects-wip h1 {
+      font-size: clamp(1.9rem, 4.2vw, 2.95rem);
+      line-height: 1.1;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .wip-back {
+      margin-top: clamp(20px, 3.2vh, 28px);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer {
+      display: block;
+      text-align: center;
+      padding: 6px var(--pad) 24px;
+      font-size: var(--text-min);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="../" class="brand">Vaibhav Tripathi</a>
+      <ul class="nav-links">
+        <li><a href="../personal/">Personal</a></li>
+        <li><a href="../writing/">Writing</a></li>
+        <li><a href="./" aria-current="page">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="projects-wip-wrap">
+    <section class="projects-wip" aria-labelledby="wip-title">
+      <p class="label">Projects</p>
+      <figure class="wip-mascot">
+        <img
+          src="../assets/lego-mascot.jpg"
+          alt="A half-completed yellow and purple Lego minifigure holding a brick while its remaining arm, leg, and spare bricks rest nearby"
+          width="740"
+          height="680"
+        />
+      </figure>
+      <h1 id="wip-title" class="serif">This page is being built.</h1>
+      <div class="wip-back">
+        <a class="btn btn-text" href="../">&larr; Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Vaibhav Tripathi.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -67,7 +67,52 @@ def html_path(post):
 
 
 def href_from_home(post):
+    ext = str(post.get("external_url") or "").strip()
+    if ext:
+        return ext
+    custom = str(post.get("url") or "").strip()
+    if custom:
+        return custom
     return f'{TYPES[post["type"]]["out"]}/{post["slug"]}.html'
+
+
+def external_info(post):
+    """Return (url, label) if post points to an external URL, else (None, None)."""
+    url = str(post.get("external_url") or "").strip()
+    if not url:
+        return None, None
+    label = str(post.get("external_label") or "").strip()
+    if not label:
+        low = url.lower()
+        if "substack.com" in low:
+            label = "Substack"
+        elif "medium.com" in low:
+            label = "Medium"
+        else:
+            m = re.match(r"^https?://(?:www\.)?([^/]+)", low)
+            label = m.group(1) if m else "external link"
+    return url, label
+
+
+def post_tags(post):
+    raw = post.get("tags") or []
+    if isinstance(raw, str):
+        raw = [t.strip() for t in raw.split(",")]
+    return [str(t).strip() for t in raw if str(t).strip()]
+
+
+def link_attrs(post, local_href):
+    url, _ = external_info(post)
+    if url:
+        return f'href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer"'
+    return f'href="{html.escape(local_href, quote=True)}"'
+
+
+def ext_note_html(post):
+    url, label = external_info(post)
+    if not url:
+        return ""
+    return f' <span class="ext-note">(opens in {html.escape(label)} &#x2197;)</span>'
 
 
 def read_body(post):
@@ -212,10 +257,9 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
     <nav class="nav">
       <a href="{root}" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
-        <li><a href="{root}#personal">Personal</a></li>
+        <li><a href="{root}personal/">Personal</a></li>
         <li><a href="{root}writing/">Writing</a></li>
-        <li><a href="{root}#projects">Projects</a></li>
-        <li><a href="{root}#contact">Contact</a></li>
+        <li><a href="{root}projects/">Projects</a></li>
       </ul>
     </nav>
   </header>
@@ -241,6 +285,7 @@ def chapter_parts(post):
         str(post.get("chapter") or "").strip(),
         str(post.get("section") or "").strip(),
         str(post.get("subsection") or "").strip(),
+        str(post.get("topic") or "").strip(),
     )
 
 
@@ -250,8 +295,8 @@ def chapter_full_title(post):
 
 
 def chapter_primary_title(post):
-    ch, sec, sub = chapter_parts(post)
-    return sub or sec or ch or str(post.get("title") or "Untitled").strip()
+    ch, sec, sub, topic = chapter_parts(post)
+    return topic or sub or sec or ch or str(post.get("title") or "Untitled").strip()
 
 
 def title_html(post):
@@ -270,18 +315,21 @@ def nice_date(iso):
         return ""
 
 
-def nav_cell(post, cls, label):
+def nav_cell(post, cls, label, root=""):
     if post is None:
         return (f'<span class="{cls}">\n          <p class="label">{label}</p>\n'
                 f'          <h3 class="serif" style="color: var(--muted)">&mdash;</h3>\n        </span>')
-    return (f'<a class="{cls}" href="{post["slug"]}.html">\n          <p class="label">{label}</p>\n'
-            f'          <h3 class="serif">{html.escape(post["title"])}</h3>\n        </a>')
+    custom = str(post.get("url") or "").strip()
+    local_href = (root + custom) if custom else f'{post["slug"]}.html'
+    attrs = link_attrs(post, local_href)
+    return (f'<a class="{cls}" {attrs}>\n          <p class="label">{label}</p>\n'
+            f'          <h3 class="serif">{html.escape(post["title"])}{ext_note_html(post)}</h3>\n        </a>')
 
 
 def render_chapter(post, num, prev_post, next_post, body_md, root=None):
     t = TYPES["chapter"]
     root = t["root"] if root is None else root
-    ch, sec, sub = chapter_parts(post)
+    ch, sec, sub, topic = chapter_parts(post)
     ch_num = str(post.get("chapter_num") or "").strip()
     book_title = str(post.get("book_title") or "").strip()
     draft = post.get("status", "draft") != "published"
@@ -290,15 +338,17 @@ def render_chapter(post, num, prev_post, next_post, body_md, root=None):
     primary_plain = chapter_primary_title(post)
     primary_html = post.get("title_html") or html.escape(primary_plain)
 
-    # Build chapter -> section -> subsection opener block
+    # Build chapter -> section -> subsection -> topic opener block
     opener_parts = []
     eyebrow = f"Chapter {html.escape(ch_num)}" if ch_num else "Chapter"
     opener_parts.append(f'          <p class="co-eyebrow">{eyebrow}</p>')
-    if ch and (sec or sub):
+    if ch and (sec or sub or topic):
         opener_parts.append(f'          <p class="co-chapter">{html.escape(ch)}</p>')
         opener_parts.append('          <div class="co-divider" aria-hidden="true"><span>❖</span></div>')
-    if sec and sub:
+    if sec and (sub or topic):
         opener_parts.append(f'          <p class="co-section">{html.escape(sec)}</p>')
+    if sub and topic:
+        opener_parts.append(f'          <p class="co-subsection">{html.escape(sub)}</p>')
     opener_parts.append(f'          <h1 class="co-title">{primary_html}</h1>')
     opener_parts.append('          <div class="co-fleuron" aria-hidden="true"><span>✦</span></div>')
     if post.get("lede"):
@@ -321,6 +371,7 @@ def render_chapter(post, num, prev_post, next_post, body_md, root=None):
         f'data-chapter-num="{html.escape(ch_num, quote=True)}"',
         f'data-section="{html.escape(sec, quote=True)}"',
         f'data-subsection="{html.escape(sub, quote=True)}"',
+        f'data-topic="{html.escape(topic, quote=True)}"',
         f'data-book-title="{html.escape(book_title, quote=True)}"',
         f'data-status="{"draft" if draft else "published"}"',
         f'data-date-nice="{html.escape(date_nice, quote=True)}"',
@@ -393,9 +444,21 @@ def render_snippet(post, num, prev_post, next_post, body_md, root=None):
 
     lede = f'\n        <p class="lede sn-src-lede">{md_inline(post["lede"])}</p>' if post.get("lede") else ""
     back_href = "../#snippets" if root == t["root"] else f"{root}writing/#snippets"
-    prev_href = f'{prev_post["slug"]}.html' if prev_post else ""
+
+    def sibling_href(sib):
+        if not sib:
+            return ""
+        ext = str(sib.get("external_url") or "").strip()
+        if ext:
+            return ext
+        custom = str(sib.get("url") or "").strip()
+        if custom:
+            return root + custom
+        return f'{sib["slug"]}.html'
+
+    prev_href = sibling_href(prev_post)
     prev_title = prev_post["title"] if prev_post else ""
-    next_href = f'{next_post["slug"]}.html' if next_post else ""
+    next_href = sibling_href(next_post)
     next_title = next_post["title"] if next_post else ""
 
     attrs = " ".join([
@@ -446,8 +509,8 @@ def render_snippet(post, num, prev_post, next_post, body_md, root=None):
         </div>
 
         <nav class="post-nav" aria-label="More snippets">
-          {nav_cell(prev_post, "", "Previous")}
-          {nav_cell(next_post, "next", "Next")}
+          {nav_cell(prev_post, "", "Previous", root)}
+          {nav_cell(next_post, "next", "Next", root)}
         </nav>
         <p class="post-back"><a class="btn btn-text" href="{back_href}">All snippets</a></p>
       </article>
@@ -484,13 +547,21 @@ def render_post(post, num, prev_post, next_post, body_md, root=None):
         body = f'<p class="placeholder">This {kind} is still being written. Check back soon.</p>'
 
     lede = f'\n      <p class="lede">{md_inline(post["lede"])}</p>' if post.get("lede") else ""
+    tags = post_tags(post)
+    tags_html = (
+        '\n      <div class="post-tags">'
+        + "".join(f'<span class="post-tag">{html.escape(tg)}</span>' for tg in tags)
+        + "</div>"
+        if tags
+        else ""
+    )
     back_label = "All snippets" if is_snippet else "All writing"
     back_href = ("../" if is_snippet else "./") if root == t["root"] else f'{root}writing/'
     back_href += t["index_anchor"]
 
     article = f'''    <article class="post{' post-snippet' if is_snippet else ''}">
       <p class="post-meta">{"".join(meta)}</p>
-      <h1 class="serif">{title_html(post)}</h1>{lede}
+      <h1 class="serif">{title_html(post)}</h1>{lede}{tags_html}
       <hr />
       <div class="post-body">
 {body}
@@ -508,13 +579,13 @@ def render_post(post, num, prev_post, next_post, body_md, root=None):
 
 
 def render_book_toc(chapters):
-    """Group book chapters into Chapter -> Section -> Subsection printed TOC."""
+    """Group book chapters into Chapter -> Section -> Subsection -> Topic printed TOC."""
     if not chapters:
         return ""
     grouped = []
     ch_map = {}
     for p in chapters:
-        ch, sec, sub = chapter_parts(p)
+        ch, sec, sub, topic = chapter_parts(p)
         ch_key = ch or p["title"]
         ch_num = str(p.get("chapter_num") or "").strip()
         if ch_key not in ch_map:
@@ -525,41 +596,63 @@ def render_book_toc(chapters):
         if ch_num and not entry["chapter_num"]:
             entry["chapter_num"] = ch_num
         if sec not in entry["sec_map"]:
-            s_entry = {"section": sec, "items": []}
+            s_entry = {"section": sec, "subgroups": [], "sub_map": {}}
             entry["sec_map"][sec] = s_entry
             entry["sections"].append(s_entry)
-        entry["sec_map"][sec]["items"].append(p)
+        s_entry = entry["sec_map"][sec]
+        # Only create a nested Subsection heading when a 4th level (topic) is present
+        sub_key = sub if topic else ""
+        if sub_key not in s_entry["sub_map"]:
+            sub_entry = {"subsection": sub_key, "items": []}
+            s_entry["sub_map"][sub_key] = sub_entry
+            s_entry["subgroups"].append(sub_entry)
+        s_entry["sub_map"][sub_key]["items"].append(p)
 
     blocks = []
     for ci, ch_grp in enumerate(grouped, 1):
         num_label = html.escape(ch_grp["chapter_num"]) if ch_grp["chapter_num"] else f"{ci:02d}"
         sec_blocks = []
         for s_grp in ch_grp["sections"]:
-            items_html = []
-            for p in s_grp["items"]:
-                _, sec, sub = chapter_parts(p)
-                label = sub or sec or chapter_primary_title(p)
-                href = "book/" + p["slug"] + ".html"
-                if p.get("status") != "published":
-                    tail = '<span class="draft">Draft</span>'
+            sub_blocks = []
+            for sub_grp in s_grp["subgroups"]:
+                items_html = []
+                for p in sub_grp["items"]:
+                    _, sec, sub, topic = chapter_parts(p)
+                    label = topic or sub or sec or chapter_primary_title(p)
+                    href = "book/" + p["slug"] + ".html"
+                    if p.get("status") != "published":
+                        tail = '<span class="draft">Draft</span>'
+                    else:
+                        d = nice_date(p.get("date", ""))
+                        tail = f'<span class="toc-date">{d}</span>' if d else ""
+                    items_html.append(
+                        f'''                <li>
+                  <a href="{href}">
+                    <span class="toc-sub">{html.escape(label)}</span>
+                    <span class="toc-dots" aria-hidden="true"></span>
+                    {tail}
+                  </a>
+                </li>'''
+                    )
+                if sub_grp["subsection"]:
+                    sub_blocks.append(
+                        f'''            <div class="book-toc-subsection">
+              <h5 class="book-toc-sub-title">{html.escape(sub_grp["subsection"])}</h5>
+              <ol class="book-toc-items">
+{chr(10).join(items_html)}
+              </ol>
+            </div>'''
+                    )
                 else:
-                    d = nice_date(p.get("date", ""))
-                    tail = f'<span class="toc-date">{d}</span>' if d else ""
-                items_html.append(
-                    f'''              <li>
-                <a href="{href}">
-                  <span class="toc-sub">{html.escape(label)}</span>
-                  <span class="toc-dots" aria-hidden="true"></span>
-                  {tail}
-                </a>
-              </li>'''
-                )
+                    sub_blocks.append(
+                        f'''            <ol class="book-toc-items">
+{chr(10).join(items_html)}
+            </ol>'''
+                    )
             sec_heading = f'\n            <h4 class="book-toc-sec-title">{html.escape(s_grp["section"])}</h4>' if s_grp["section"] else ""
             sec_blocks.append(
                 f'''          <div class="book-toc-section">{sec_heading}
-            <ol class="book-toc-items">
-{chr(10).join(items_html)}
-            </ol>
+{chr(10).join(sub_blocks)}
           </div>'''
             )
         blocks.append(
@@ -582,12 +675,35 @@ def render_index(m):
         out = []
         for i, p in enumerate(posts, 1):
             num = "&sect;" if snippet else f"{i:02d}"
-            href = ("snippets/" if snippet else "") + p["slug"] + ".html"
-            badge = '\n            <span class="draft">Draft</span>' if (not snippet and p.get("status") != "published") else ""
+            custom = str(p.get("url") or "").strip()
+            local_href = ("../" + custom) if custom else (("snippets/" if snippet else "") + p["slug"] + ".html")
+            attrs = link_attrs(p, local_href)
+            if snippet:
+                tail = ""
+            elif p.get("status") != "published":
+                tail = '\n            <span class="draft">Draft</span>'
+            else:
+                d = nice_date(p.get("date", ""))
+                tail = f'\n            <span class="row-date">{d}</span>' if d else ""
+            tags = post_tags(p) if not snippet else []
+            tags_html = (
+                '\n              <span class="post-tags">'
+                + "".join(f'<span class="post-tag">{html.escape(tg)}</span>' for tg in tags)
+                + "</span>"
+                if tags
+                else ""
+            )
+            title_block = (
+                f'''<span class="post-row-main">
+              <h2 class="serif">{html.escape(p["title"])}{ext_note_html(p)}</h2>{tags_html}
+            </span>'''
+                if not snippet
+                else f'<h2 class="serif">{html.escape(p["title"])}{ext_note_html(p)}</h2>'
+            )
             out.append(f'''        <li>
-          <a href="{href}">
+          <a {attrs}>
             <span class="num">{num}</span>
-            <h2 class="serif">{html.escape(p["title"])}</h2>{badge}
+            {title_block}{tail}
           </a>
         </li>''')
         return "\n".join(out)
@@ -707,13 +823,26 @@ def render_home_lists(m):
     snippets = home_picks(by_type(m, "snippet"), HOME_SNIPPETS)
     pinned_chapters = [p for p in by_type(m, "chapter") if p.get("pinned")][:HOME_CHAPTERS]
     all_essays = by_type(m, "essay")
-    e_rows = "\n".join(
-        f'''          <li>
-            <a href="{href_from_home(p)}">
+    def essay_home_row(p):
+        attrs = link_attrs(p, href_from_home(p))
+        tags = post_tags(p)
+        tags_html = (
+            '\n                <span class="blog-tags">'
+            + "".join(f"<span>{html.escape(tg)}</span>" for tg in tags)
+            + "</span>"
+            if tags
+            else ""
+        )
+        return f'''          <li>
+            <a {attrs}>
               <span class="num">{all_essays.index(p) + 1:02d}</span>
-              <h3 class="serif">{html.escape(p["title"])}</h3>
+              <span class="blog-item-body">
+                <h3 class="serif">{html.escape(p["title"])}{ext_note_html(p)}</h3>{tags_html}
+              </span>
             </a>
-          </li>''' for p in essays)
+          </li>'''
+
+    e_rows = "\n".join(essay_home_row(p) for p in essays)
     s_rows = "\n".join(
         f'          <li><a href="{href_from_home(p)}"><span class="num">&sect;</span>'
         f'<h3 class="serif">{html.escape(p["title"])}</h3></a></li>' for p in snippets)
@@ -762,7 +891,7 @@ def render_featured(m):
     num = by_type(m, post["type"]).index(post) + 1
     blurb = excerpt(post, read_body(post)) or f"A {t['label'].lower()} about to be written."
     if post["type"] == "chapter":
-        ch, sec, _ = chapter_parts(post)
+        ch, sec, _, _ = chapter_parts(post)
         meta = f'<span>Book</span>'
         if ch:
             meta += f'<span>{html.escape(ch)}</span>'
@@ -777,10 +906,10 @@ def render_featured(m):
     if post.get("status") == "published" and post.get("date"):
         meta += f'<span>{nice_date(post["date"])}</span>'
     symbol = "&#10022;" if post["type"] == "chapter" else "&sect;"
-    return f'''      <a class="tile proj t-p1 t-featured" href="{href_from_home(post)}">
+    return f'''      <a class="tile proj t-p1 t-featured" {link_attrs(post, href_from_home(post))}>
         <span class="num">{symbol}</span>
         <p class="label">Featured</p>
-        <h3 class="serif">{title_html(post)}</h3>
+        <h3 class="serif">{title_html(post)}{ext_note_html(post)}</h3>
         <p>{html.escape(blurb)}</p>
         <div class="tags">{meta}</div>
       </a>'''
@@ -809,6 +938,21 @@ def build(m=None, verbose=False):
     for t in TYPES:
         posts = by_type(m, t)
         for i, p in enumerate(posts):
+            if p.get("external_url"):
+                continue
+            if p.get("url"):
+                # Keep a lightweight redirect stub at the old URL so old links still land cleanly
+                target = TYPES[t]["root"] + p["url"]
+                redirect_html = (
+                    f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />'
+                    f'<meta http-equiv="refresh" content="0; url={html.escape(target, quote=True)}" />'
+                    f'<title>{html.escape(p["title"])} — Vaibhav Tripathi</title>'
+                    f'<script>location.replace({json.dumps(target)});</script></head>'
+                    f'<body><p>Redirecting to <a href="{html.escape(target, quote=True)}">{html.escape(p["title"])}</a>…</p></body></html>\n'
+                )
+                write(html_path(p), redirect_html)
+                written.append(html_path(p))
+                continue
             prev_p = posts[i - 1] if i > 0 else None
             next_p = posts[i + 1] if i + 1 < len(posts) else None
             write(html_path(p), render_post(p, i + 1, prev_p, next_p, read_body(p)))

@@ -177,15 +177,30 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 .post-index li { border-bottom: 1px solid var(--line); }
 .post-index a { display: flex; align-items: baseline; gap: 18px; padding: 1.1em 0; }
 .post-index a:hover h2 { color: var(--purple); }
+.post-index a:hover .ext-note { color: var(--purple); }
 .post-index .num { flex: 0 0 2.2em; font-size: var(--text-min); font-family: var(--font-display); font-style: italic; color: var(--muted); }
-.post-index h2 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); line-height: 1.2; margin: 0; }
+.post-index .post-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.45em; }
+.post-index h2 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); line-height: 1.22; margin: 0; }
+.ext-note { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 0.62em; color: var(--muted); white-space: nowrap; transition: color 0.15s; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.1em; }
+.post > .post-tags { margin-top: 0.8em; }
+.post-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.18em 0.62em;
+  background: var(--purple-soft);
+  color: var(--purple);
+  line-height: 1.3;
+}
+.post-index .row-date { margin-left: auto; flex: 0 0 auto; font-family: var(--font-display); font-style: italic; font-size: 0.92rem; color: var(--muted); white-space: nowrap; }
 .post-index .draft { margin-left: auto; flex: 0 0 auto; font-size: var(--text-min); letter-spacing: 0.14em; text-transform: uppercase; background: var(--yellow); color: var(--yellow-ink); padding: 0.25em 0.6em; font-weight: 500; }
 
 .site-footer { display: block; text-align: center; padding: 0 16px 20px; font-size: var(--text-min); }
 
 @media (max-width: 600px) {
-  .nav-links { display: flex; }
   .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { text-align: left; align-items: flex-start; }
-  .post-index .draft { display: none; }
+  .post-index .draft, .post-index .row-date { display: none; }
 }

@@ -1,0 +1,852 @@
+/* ==================================================================
+   magazine.css — Editorial Linked A4 Magazine Pages
+   Loaded after style.css on <body class="is-magazine">.
+   Inherits 100% of style.css's :root tokens (Newsreader, purple +
+   yellow on warm paper, sharp architectural hairlines, --radius) so
+   every project & personal magazine belongs unmistakably to the site.
+================================================================== */
+
+html:has(body.is-magazine) {
+  height: auto;
+}
+
+body.is-magazine {
+  --mg-page-w: min(820px, calc(100vw - 36px));
+
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+}
+
+body.is-magazine .site-header {
+  border-bottom: 1px solid var(--text);
+}
+body.is-magazine .nav-links a[aria-current="page"] {
+  color: var(--purple);
+}
+
+body.is-magazine main {
+  display: block;
+  padding: clamp(20px, 3.2vh, 36px) 16px clamp(28px, 5vh, 52px);
+  flex: 1 1 auto;
+}
+
+body.is-magazine .site-footer {
+  display: block;
+  text-align: center;
+  padding: 6px 16px 28px;
+  font-size: var(--text-min);
+}
+
+/* ---------- Floating Editorial Page Rail (sharp hairline strip) ---------- */
+.mg-rail {
+  position: fixed;
+  right: max(14px, calc((100vw - 820px) / 2 - 68px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 26px -14px rgba(29, 23, 38, 0.22);
+}
+.mg-rail a,
+.mg-rail button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+.mg-rail a:first-child { border-top: 0; }
+.mg-rail a:hover,
+.mg-rail button:hover {
+  background: var(--tile-hover);
+  color: var(--purple);
+}
+.mg-rail a.is-active {
+  background: var(--purple);
+  color: var(--on-purple);
+  font-style: normal;
+  font-weight: 500;
+}
+
+@media (max-width: 1020px) {
+  .mg-rail {
+    position: sticky;
+    top: 10px;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    width: fit-content;
+    margin: 0 auto 18px;
+  }
+  .mg-rail a,
+  .mg-rail button {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .mg-rail a:first-child { border-left: 0; }
+}
+
+/* ---------- Stack of Linked A4 Sheets ---------- */
+.mg-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Linked hairline bridge between consecutive A4 pages */
+.mg-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  position: relative;
+  user-select: none;
+}
+.mg-connector::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+}
+.mg-connector a {
+  position: relative;
+  z-index: 1;
+  padding: 3px 12px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.mg-connector a:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+  background: var(--tile-hover);
+}
+
+/* ---------- Individual A4 Magazine Sheet (210 × 297 = 1 : 1.4142) ---------- */
+.mg-a4 {
+  position: relative;
+  width: var(--mg-page-w);
+  min-height: calc(var(--mg-page-w) * 1.4142);
+  background: var(--tile);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 12px 28px -14px rgba(29, 23, 38, 0.20),
+    0 28px 56px -22px rgba(75, 31, 130, 0.14);
+  padding: clamp(26px, 4.6%, 44px) clamp(26px, 6.2%, 56px) clamp(24px, 4.2%, 40px);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-text);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  scroll-margin-top: 20px;
+}
+
+/* Gentle yellow-accent arrival pulse when deep-linked (e.g. /personal/#life-and-laughter) */
+.mg-a4.is-arrived {
+  animation: mg-arrive 1.4s ease-out;
+}
+@keyframes mg-arrive {
+  0% {
+    box-shadow:
+      0 0 0 2px var(--purple),
+      0 18px 40px -14px rgba(75, 31, 130, 0.30);
+  }
+  100% {
+    box-shadow:
+      0 1px 0 var(--line),
+      0 12px 28px -14px rgba(29, 23, 38, 0.20),
+      0 28px 56px -22px rgba(75, 31, 130, 0.14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-a4.is-arrived { animation: none; }
+}
+
+/* Running Top Masthead & Bottom Folio on Every A4 Sheet */
+.mg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--text);
+  margin-bottom: 22px;
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mg-head strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.mg-head em {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.96rem;
+  color: var(--purple);
+}
+
+.mg-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.mg-foot-folio {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--purple);
+  font-variant-numeric: oldstyle-nums;
+}
+.mg-foot-link {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.15s, border-color 0.15s;
+}
+.mg-foot-link:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+/* ---------- Opener / Section Title Block (mirrors style.css & post.css) ---------- */
+.mg-opener {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.mg-opener .label {
+  font-size: 0.8rem;
+  margin-bottom: 0.65em;
+}
+.mg-opener h1,
+.mg-opener h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  line-height: 1.02;
+  color: var(--text);
+  margin: 0 0 0.28em;
+}
+.mg-opener h1 em,
+.mg-opener h2 em {
+  font-style: italic;
+  color: var(--purple);
+}
+.mg-standfirst {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.06rem, 1.55vw, 1.24rem);
+  line-height: 1.48;
+  color: var(--muted);
+  max-width: 44em;
+  margin: 0 0 12px;
+}
+.mg-standfirst strong {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text);
+}
+.mg-standfirst .hl {
+  font-weight: 600;
+  color: var(--text);
+  animation-delay: 0.2s;
+}
+.mg-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mg-byline b {
+  color: var(--text);
+  font-weight: 600;
+}
+.mg-byline a {
+  color: var(--purple);
+  border-bottom: 1px solid var(--purple);
+}
+.mg-byline a:hover {
+  border-color: var(--yellow);
+}
+
+/* ---------- Flowing Editorial Prose (with wrapped media) ---------- */
+.mg-flow {
+  flex: 1 1 auto;
+  padding-bottom: 16px;
+}
+.mg-flow::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.mg-flow p {
+  margin: 0 0 1.05em;
+  font-family: var(--font-text);
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.72;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  color: var(--text);
+}
+.mg-flow p.mg-indent {
+  text-indent: 1.5em;
+  margin-top: -0.45em;
+}
+
+/* Exact post.css purple Newsreader drop cap */
+.mg-flow p.mg-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--purple);
+  font-size: 3.35em;
+  float: left;
+  line-height: 0.78;
+  margin: 0.08em 0.12em 0 0;
+}
+
+.mg-flow a {
+  border-bottom: 1px solid var(--text);
+  transition: color 0.15s, border-color 0.15s;
+}
+.mg-flow a:hover {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+
+.mg-subhead {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  line-height: 1.2;
+  color: var(--text);
+  margin: 1.35em 0 0.5em;
+  padding-top: 0.55em;
+  border-top: 1px solid var(--line);
+}
+.mg-subhead span {
+  font-style: italic;
+  color: var(--purple);
+  margin-right: 8px;
+}
+.mg-subhead em {
+  font-style: italic;
+  color: var(--purple);
+}
+
+/* Signature editorial end-mark (purple square with yellow accent) */
+.mg-end-mark {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--purple);
+  box-shadow: 2px 2px 0 var(--yellow);
+  margin-left: 7px;
+  vertical-align: baseline;
+}
+
+/* ---------- Wrapped Media Figures & Infographics ---------- */
+.mg-fig {
+  margin: 0;
+  position: relative;
+}
+.mg-fig-cap {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-text);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: left;
+}
+.mg-fig-cap strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-right: 5px;
+  font-weight: 600;
+}
+
+/* Floated full print photograph / book poster */
+.mg-float-photo {
+  float: right;
+  width: 45%;
+  margin: 2px 0 18px 26px;
+  clear: right;
+}
+.mg-photo-frame {
+  background: var(--bg);
+  padding: 8px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 26px -14px rgba(29, 23, 38, 0.24);
+}
+.mg-photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Floated left editorial inset box (Dossier / Table of Contents / Notes) */
+.mg-float-box {
+  float: left;
+  width: 43%;
+  margin: 4px 24px 14px 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--purple);
+  padding: 14px 16px;
+}
+.mg-float-box.is-soft {
+  background: var(--purple-soft);
+  border-color: color-mix(in srgb, var(--purple) 22%, var(--line));
+}
+.mg-box-head {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--purple);
+  margin: 0 0 10px;
+}
+
+/* Dossier key-value list */
+.mg-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mg-dl div {
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.mg-dl div:first-child { padding-top: 0; border-top: 0; }
+.mg-dl dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mg-dl dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* Issue Contents / Upcoming Index list inside floated box */
+.mg-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mg-toc-list li {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.mg-toc-list li:first-child { padding-top: 0; border-top: 0; }
+.mg-toc-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 0 !important;
+  color: var(--text);
+}
+.mg-toc-list a:hover .mg-toc-name { color: var(--purple); }
+.mg-toc-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--purple);
+  flex: 0 0 1.6em;
+}
+.mg-toc-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.mg-toc-sub {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.mg-notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mg-notes-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+}
+.mg-notes-list li:first-child { padding-top: 0; border-top: 0; }
+.mg-notes-list small {
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Ruled Magazine Pull Quote (matches post.css yellow-left-bar blockquote!) */
+.mg-pullquote {
+  float: right;
+  width: 45%;
+  margin: 8px 0 16px 24px;
+  padding: 12px 4px 12px 16px;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+  clear: right;
+}
+.mg-pullquote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.38;
+  color: var(--purple);
+  text-align: left;
+}
+.mg-pullquote figcaption {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Fanned 4-card SVG figure (diagonal shape-outside wrap) */
+.mg-float-cards {
+  float: left;
+  width: 48%;
+  margin: 0 24px 14px -4px;
+  shape-outside: polygon(0% 0%, 66% 0%, 90% 18%, 100% 44%, 100% 100%, 0% 100%);
+  shape-margin: 12px;
+}
+.mg-cards-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(29, 23, 38, 0.14));
+}
+.mg-card-slice {
+  cursor: pointer;
+  transition: transform 0.22s ease;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.mg-card-slice:hover,
+.mg-card-slice.is-active {
+  transform: translateY(-7px);
+}
+.mg-card-readout {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--purple);
+  color: var(--on-purple);
+  border-left: 3px solid var(--yellow);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  min-height: 3.6em;
+}
+.mg-card-readout b {
+  font-style: normal;
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Floated Editorial SVG Charts (right or left) */
+.mg-float-chart-right {
+  float: right;
+  width: 47%;
+  margin: 8px 0 14px 24px;
+  padding: 14px 16px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--purple);
+  clear: right;
+}
+.mg-float-chart-left {
+  float: left;
+  width: 47%;
+  margin: 8px 24px 14px 0;
+  padding: 14px 16px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--purple);
+}
+.mg-float-chart-right svg,
+.mg-float-chart-left svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Circular Orbital / Compass Diagram with Curved Text Wrap */
+.mg-float-orbit {
+  float: right;
+  width: 47%;
+  margin: 2px -4px 14px 22px;
+  shape-outside: polygon(48% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 78%, 12% 66%, 2% 44%, 7% 22%, 24% 7%);
+  shape-margin: 12px;
+}
+.mg-float-orbit svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Featured Live Chapter Callout inside Book Magazine (mirrors .t-blog purple tile!) */
+.mg-chapter-callout {
+  display: block;
+  padding: 12px 14px;
+  background: var(--purple);
+  color: var(--on-purple) !important;
+  border-bottom: 0 !important;
+  border-left: 3px solid var(--yellow);
+  margin-bottom: 12px;
+  transition: transform 0.18s ease;
+}
+.mg-chapter-callout:hover {
+  transform: translateX(2px);
+}
+.mg-chapter-callout small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 3px;
+}
+.mg-chapter-callout strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--on-purple);
+  line-height: 1.2;
+}
+.mg-chapter-callout span {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: color-mix(in srgb, var(--on-purple) 82%, transparent);
+}
+
+.mg-ms-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Subtle Editor's Margin Note (matches site's yellow/paper tone) */
+.mg-desk-note {
+  clear: both;
+  margin-top: 14px;
+  padding: 12px 15px;
+  background: var(--purple-soft);
+  border-left: 2px solid var(--purple);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--purple);
+}
+.mg-desk-note b {
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-right: 6px;
+}
+
+/* Bottom Companion Index Strip */
+.mg-companion {
+  clear: both;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--text);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+.mg-companion-head {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.mg-companion a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line) !important;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--text);
+}
+.mg-companion a:hover {
+  color: var(--purple);
+  border-bottom-color: var(--purple) !important;
+}
+.mg-companion small {
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Mobile & Compact Responsive ---------- */
+@media (max-width: 680px) {
+  .mg-a4 {
+    width: 100%;
+    min-height: 0;
+    padding: 20px 18px;
+  }
+  .mg-float-photo,
+  .mg-float-box,
+  .mg-float-cards,
+  .mg-pullquote,
+  .mg-float-chart-right,
+  .mg-float-chart-left,
+  .mg-float-orbit {
+    float: none;
+    width: 100%;
+    margin: 14px 0 16px;
+    shape-outside: none;
+  }
+  .mg-float-photo .mg-photo-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .mg-float-orbit svg {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .mg-companion {
+    grid-template-columns: 1fr;
+  }
+  .mg-flow p {
+    text-align: left;
+  }
+}
+
+/* ---------- True A4 Print Output ---------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body.is-magazine {
+    background: #fff !important;
+  }
+  .site-header,
+  .site-footer,
+  .mg-rail,
+  .mg-connector {
+    display: none !important;
+  }
+  body.is-magazine main {
+    padding: 0 !important;
+  }
+  .mg-a4 {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 14mm 16mm 13mm !important;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .mg-a4:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
