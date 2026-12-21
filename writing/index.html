@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Writing — Vaibhav Tripathi</title>
   <meta name="description" content="Essays, book chapters, and snippets by Vaibhav Tripathi." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../post.css" />
   <link rel="stylesheet" href="../book.css" />
@@ -17,34 +17,48 @@
 <body>
   <header class="site-header">
     <nav class="nav">
+      <div class="nav-left">
+        <a href="../">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">Writing</span>
+      </div>
       <a href="../" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
         <li><a href="../personal/">Personal</a></li>
-        <li><a href="../writing/">Writing</a></li>
+        <li><a href="../writing/" aria-current="page">Writing</a></li>
         <li><a href="../projects/">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION B &middot; WRITING</span></span>
+      <span class="np-edition-bar"><span id="npDate">ONLINE EDITION</span></span>
+      <span class="np-edition-bar"><span>Essays · Book Chapters · Snippets</span></span>
+    </div>
   </header>
 
   <main>
-    <section class="post">
-      <p class="label">Writing</p>
-      <h1 class="serif">Essays, chapters &amp; <em>snippets</em>.</h1>
-
-      <div class="writing-tabs" role="tablist" aria-label="Writing categories">
-        <button type="button" class="writing-tab" role="tab" id="tab-essays" data-tab="essays" aria-controls="panel-essays" aria-selected="true">
-          <span>Essays</span><span class="tab-count">06</span>
-        </button>
-        <button type="button" class="writing-tab" role="tab" id="tab-book" data-tab="book" aria-controls="panel-book" aria-selected="false" tabindex="-1">
-          <span>Book chapters</span><span class="tab-count">01</span>
-        </button>
-        <button type="button" class="writing-tab" role="tab" id="tab-snippets" data-tab="snippets" aria-controls="panel-snippets" aria-selected="false" tabindex="-1">
-          <span>Snippets</span><span class="tab-count">04</span>
-        </button>
+    <section class="post post-index-page">
+      <div class="post-opener">
+        <p class="post-meta">Writing Index</p>
+        <h1 class="serif">Essays, chapters &amp; <em>snippets</em>.</h1>
       </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-essays" aria-labelledby="tab-essays" data-panel="essays">
-        <p class="tab-desc">Long-form thoughts and essays.</p>
+      <div class="nyt-article-grid">
+        <div>
+          <div class="writing-tabs" role="tablist" aria-label="Writing categories">
+            <button type="button" class="writing-tab" role="tab" id="tab-essays" data-tab="essays" aria-controls="panel-essays" aria-selected="true">
+              <span>Essays</span><span class="tab-count">03</span>
+            </button>
+            <button type="button" class="writing-tab" role="tab" id="tab-book" data-tab="book" aria-controls="panel-book" aria-selected="false" tabindex="-1">
+              <span>Book chapters</span><span class="tab-count">01</span>
+            </button>
+            <button type="button" class="writing-tab" role="tab" id="tab-snippets" data-tab="snippets" aria-controls="panel-snippets" aria-selected="false" tabindex="-1">
+              <span>Snippets</span><span class="tab-count">01</span>
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-essays" aria-labelledby="tab-essays" data-panel="essays">
+            <p class="tab-desc">Long-form thoughts and essays.</p>
       <ol class="post-index post-index-essays">
         <li>
           <a href="https://vaibhavtripathi.substack.com/p/this-intelligence-that-intelligence" target="_blank" rel="noopener noreferrer">
@@ -75,40 +89,11 @@
             </span>
           </a>
         </li>
-        <li>
-          <a href="i-like-to-get-sick-sometimes.html">
-            <span class="num">04</span>
-            <span class="post-row-main">
-              <h2 class="serif">I like to get sick, sometimes</h2>
-              <span class="post-tags"><span class="post-tag">personal</span><span class="post-tag">reflection</span></span>
-            </span>
-            <span class="draft">Draft</span>
-          </a>
-        </li>
-        <li>
-          <a href="money-ceases-to-matter.html">
-            <span class="num">05</span>
-            <span class="post-row-main">
-              <h2 class="serif">Money ceases to matter, except in our heads</h2>
-              <span class="post-tags"><span class="post-tag">philosophy</span><span class="post-tag">personal</span></span>
-            </span>
-            <span class="draft">Draft</span>
-          </a>
-        </li>
-        <li>
-          <a href="there-is-something-more-important-than-winning.html">
-            <span class="num">06</span>
-            <span class="post-row-main">
-              <h2 class="serif">There is something more important than winning</h2>
-            </span>
-            <span class="draft">Draft</span>
-          </a>
-        </li>
       </ol>
-      </div>
+          </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" data-panel="book" hidden>
-        <p class="tab-desc">Chapters &amp; passages, formatted like printed book pages.</p>
+          <div class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" data-panel="book" hidden>
+            <p class="tab-desc">Chapters &amp; passages, formatted like printed book pages.</p>
       <div class="book-toc">
         <div class="book-toc-chapter">
           <div class="book-toc-ch-head">
@@ -124,7 +109,7 @@
                   <a href="book/other-players-players-in-your-circle-growing-your-circle-special-recruits.html">
                     <span class="toc-sub">Special recruits</span>
                     <span class="toc-dots" aria-hidden="true"></span>
-                    <span class="draft">Draft</span>
+                    <span class="toc-date">2 Dec 2026</span>
                   </a>
                 </li>
               </ol>
@@ -132,36 +117,46 @@
           </div>
         </div>
       </div>
-      </div>
+          </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-snippets" aria-labelledby="tab-snippets" data-panel="snippets" hidden>
-        <p class="tab-desc">Bite-sized pieces, one or two sentences at a time.</p>
+          <div class="tab-panel" role="tabpanel" id="panel-snippets" aria-labelledby="tab-snippets" data-panel="snippets" hidden>
+            <p class="tab-desc">Bite-sized pieces, printed as newsprint clipping cards.</p>
       <ol class="post-index post-index-snippets">
-        <li>
-          <a href="snippets/experiencing-and-understanding.html">
-            <span class="num">&sect;</span>
-            <h2 class="serif">Experiencing and understanding</h2>
-          </a>
-        </li>
-        <li>
-          <a href="snippets/world-of-humans.html">
-            <span class="num">&sect;</span>
-            <h2 class="serif">The world of humans</h2>
-          </a>
-        </li>
         <li>
           <a href="snippets/purpose-of-life.html">
             <span class="num">&sect;</span>
             <h2 class="serif">Purpose of life</h2>
           </a>
         </li>
-        <li>
-          <a href="snippets/why-do-we-crave-meaning.html">
-            <span class="num">&sect;</span>
-            <h2 class="serif">Why do we crave meaning?</h2>
-          </a>
-        </li>
       </ol>
+          </div>
+        </div>
+        <aside class="nyt-right-rail" aria-label="Companion dispatches">
+          <div class="nyt-rail-box">
+            <div class="nyt-rail-box-title">About Section B</div>
+            <p>Long-form essays, chapters from a book in progress, and brief newsprint clippings by Vaibhav Tripathi.</p>
+          </div>
+          <div>
+            <h3 class="nyt-rail-head">Also in Writing</h3>
+            <ul class="nyt-rail-list">
+            <li><a href="https://vaibhavtripathi.substack.com/p/this-intelligence-that-intelligence" target="_blank" rel="noopener noreferrer"><span class="nyt-rail-kicker">Essay &middot; 01</span><strong>Place of humans in the world of AI</strong></a></li>
+            <li><a href="https://vaibhavtripathi.substack.com/p/humans-of-the-software-industry" target="_blank" rel="noopener noreferrer"><span class="nyt-rail-kicker">Essay &middot; 02</span><strong>Humans of the software industry</strong></a></li>
+            <li><a href="https://vbvtrp.medium.com/how-a-book-forged-my-worldview-6946ec280a39" target="_blank" rel="noopener noreferrer"><span class="nyt-rail-kicker">Essay &middot; 03</span><strong>How a book forged my worldview</strong></a></li>
+            <li class="is-italic"><a href="../writing/snippets/purpose-of-life.html"><span class="nyt-rail-kicker">Snippet &middot; &sect;</span><strong>Purpose of life</strong></a></li>
+            </ul>
+          </div>
+          <div class="nyt-rail-book">
+            <h3 class="nyt-rail-head">From the Book</h3>
+            <a href="../writing/book/other-players-players-in-your-circle-growing-your-circle-special-recruits.html"><em>Other players &rsaquo; Players in your circle &rsaquo; Growing your circle &rsaquo;</em> <strong>Special recruits</strong></a>
+          </div>
+          <div class="nyt-rail-book">
+            <h3 class="nyt-rail-head">Sunday Supplements</h3>
+            <ul class="nyt-rail-list">
+              <li><a href="../personal/"><span class="nyt-rail-kicker">Magazine &middot; Section 6</span><strong>Personal Notebook</strong></a></li>
+              <li><a href="../projects/why-am-i-writing-a-book.html"><span class="nyt-rail-kicker">Book Review &middot; Section 7</span><strong>Why am I writing a book?</strong></a></li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -171,7 +166,10 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const __now = new Date();
+    document.getElementById('year').textContent = __now.getFullYear();
+    const __d = document.getElementById('npDate');
+    if (__d) __d.textContent = __now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
   </script>
   <script>
     (() => {

@@ -5,23 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Why am I writing a book? — Vaibhav Tripathi</title>
   <meta name="description" content="A magazine feature on Handbook to the Hard Game of Happiness — why I am writing my first book." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../magazine.css" />
 </head>
 <body class="is-magazine">
   <header class="site-header">
     <nav class="nav">
-      <a href="../" class="brand">Vaibhav Tripathi</a>
+      <div class="nav-left">
+        <a href="../">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">Books Supplement</span>
+      </div>
+      <a href="../" class="mg-sup-brand">
+        <span class="brand">Vaibhav Tripathi</span>
+        <span class="mg-sup-sub">Book Review</span>
+      </a>
       <ul class="nav-links">
         <li><a href="../personal/">Personal</a></li>
         <li><a href="../writing/">Writing</a></li>
-        <li><a href="./">Projects</a></li>
+        <li><a href="./" aria-current="page">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION 7 &middot; BOOK REVIEW</span></span>
+      <nav class="mg-jump-bar" aria-label="Jump to book review sheet">
+        <span class="mg-jump-lbl">Jump to sheet:</span>
+        <a href="#page-1" class="is-active">01 Premise</a>
+        <a href="#page-2">02 The Hand &amp; Scale</a>
+        <a href="#page-3">03 Game Board</a>
+      </nav>
+      <span class="np-edition-bar"><span id="npDate">SUNDAY EDITION</span></span>
+    </div>
   </header>
 
   <main>
@@ -40,7 +58,7 @@
       ============================================================ -->
       <article class="mg-a4" id="page-1" aria-label="Magazine page 1">
         <header class="mg-head">
-          <span><strong>Project Feature</strong> &middot; Issue 01</span>
+          <span><strong>Book Review</strong> &middot; Issue 01</span>
           <em>Handbook to the Hard Game of Happiness</em>
         </header>
 
@@ -94,7 +112,7 @@
               </div>
               <div>
                 <dt>Format</dt>
-                <dd>Modular field guide (Chapter &rarr; Section &rarr; Subsection).</dd>
+                <dd>Modular field guide (Chapter &rarr; Section &rarr; Subsection &rarr; Topic).</dd>
               </div>
               <div>
                 <dt>Live Draft</dt>
@@ -115,7 +133,7 @@
         </div>
 
         <footer class="mg-foot">
-          <span>Vaibhav Tripathi &middot; Projects</span>
+          <span>Vaibhav Tripathi &middot; Books Supplement</span>
           <span class="mg-foot-folio">01</span>
           <a class="mg-foot-link" href="#page-2">Continued on p. 02 &rarr;</a>
         </footer>
@@ -136,7 +154,7 @@
         </header>
 
         <div class="mg-flow">
-          <!-- Floated left with diagonal shape-outside: Fanned 4-card SVG illustration -->
+          <!-- Floated left with diagonal shape-outside: NYT Print Woodcut-Style 4-Card Fan -->
           <figure class="mg-fig mg-float-cards">
             <div class="mg-cards-canvas">
               <svg viewBox="0 0 320 230" role="img" aria-label="Four playing cards representing Stakes, Friction, Slump, and Turn">
@@ -145,10 +163,10 @@
                    data-title="Card I · The Stakes (♥)"
                    data-desc="Joy, warmth, and laughter are not rewards after winning—they are the reason to play at all."
                    transform="translate(22 36) rotate(-14)">
-                  <rect width="84" height="122" fill="var(--tile)" stroke="var(--line)" stroke-width="1.5"/>
-                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--purple)">01</text>
-                  <path d="M42 82C42 82 21 68 21 53C21 46 26.5 41 32.8 41C36.8 41 40.3 43.3 42 46.6C43.7 43.3 47.2 41 51.2 41C57.5 41 63 46 63 53C63 68 42 82 42 82Z" fill="var(--purple)"/>
-                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-display)" font-size="10" letter-spacing="1.4" fill="var(--muted)">STAKES</text>
+                  <rect width="84" height="122" fill="#f7f4ec" stroke="#1a1917" stroke-width="1.4"/>
+                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="#1a1917">01</text>
+                  <path d="M42 82C42 82 21 68 21 53C21 46 26.5 41 32.8 41C36.8 41 40.3 43.3 42 46.6C43.7 43.3 47.2 41 51.2 41C57.5 41 63 46 63 53C63 68 42 82 42 82Z" fill="#1a1917"/>
+                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-kicker)" font-size="11" letter-spacing="1.4" fill="#5a5650">STAKES</text>
                 </g>
 
                 <!-- Card 2: Friction -->
@@ -156,14 +174,14 @@
                    data-title="Card II · The Friction"
                    data-desc="Anxious and uncertain cards appear in every hand—they are normal terrain of a hard game, not proof of failure."
                    transform="translate(106 34) rotate(-4)">
-                  <rect width="84" height="122" fill="var(--tile)" stroke="var(--line)" stroke-width="1.5"/>
-                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--purple)">02</text>
-                  <circle cx="42" cy="60" r="20" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.6"/>
-                  <circle cx="35" cy="56" r="2.2" fill="var(--text)"/>
-                  <circle cx="49" cy="56" r="2.2" fill="var(--text)"/>
-                  <path d="M34 69C37 64.5 47 64.5 50 69" fill="none" stroke="var(--text)" stroke-width="1.9" stroke-linecap="round"/>
-                  <path d="M55 45C55 45 59 50 59 52.5C59 54.6 57.2 56.3 55 56.3C52.8 56.3 51 54.6 51 52.5C51 50 55 45 55 45Z" fill="var(--purple)"/>
-                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-display)" font-size="10" letter-spacing="1.4" fill="var(--muted)">FRICTION</text>
+                  <rect width="84" height="122" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
+                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="#1a1917">02</text>
+                  <circle cx="42" cy="60" r="20" fill="#e6e1d5" stroke="#1a1917" stroke-width="1.4"/>
+                  <circle cx="35" cy="56" r="2.2" fill="#1a1917"/>
+                  <circle cx="49" cy="56" r="2.2" fill="#1a1917"/>
+                  <path d="M34 69C37 64.5 47 64.5 50 69" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M55 45C55 45 59 50 59 52.5C59 54.6 57.2 56.3 55 56.3C52.8 56.3 51 54.6 51 52.5C51 50 55 45 55 45Z" fill="#1a1917"/>
+                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-kicker)" font-size="11" letter-spacing="1.4" fill="#5a5650">FRICTION</text>
                 </g>
 
                 <!-- Card 3: Slump -->
@@ -171,13 +189,13 @@
                    data-title="Card III · The Slump"
                    data-desc="Borrowed legacies and someone else's scoreboard leave even victories hollow—until you swap the goal."
                    transform="translate(158 40) rotate(8)">
-                  <rect width="84" height="122" fill="var(--tile)" stroke="var(--line)" stroke-width="1.5"/>
-                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--yellow-ink)">03</text>
-                  <circle cx="42" cy="60" r="20" fill="var(--bg)" stroke="var(--yellow-ink)" stroke-width="1.6"/>
-                  <path d="M31 58C33 60.5 37 60.5 39 58" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M45 58C47 60.5 51 60.5 53 58" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M36 69C39 67 45 67 48 69" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
-                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-display)" font-size="10" letter-spacing="1.4" fill="var(--muted)">SLUMP</text>
+                  <rect width="84" height="122" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
+                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="#5a5650">03</text>
+                  <circle cx="42" cy="60" r="20" fill="#ebe7dd" stroke="#5a5650" stroke-width="1.4"/>
+                  <path d="M31 58C33 60.5 37 60.5 39 58" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M45 58C47 60.5 51 60.5 53 58" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M36 69C39 67 45 67 48 69" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-kicker)" font-size="11" letter-spacing="1.4" fill="#5a5650">SLUMP</text>
                 </g>
 
                 <!-- Card 4: Turn -->
@@ -185,14 +203,14 @@
                    data-title="Card IV · The Turn"
                    data-desc="Curiosity and reflection change your posture mid-round, letting you rethink how the hand is played."
                    transform="translate(208 56) rotate(19)">
-                  <rect width="84" height="122" fill="var(--tile)" stroke="var(--purple)" stroke-width="1.8"/>
-                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--purple)">04</text>
-                  <circle cx="42" cy="60" r="20" fill="var(--yellow)" fill-opacity="0.45" stroke="var(--yellow-ink)" stroke-width="1.6"/>
-                  <circle cx="35" cy="56" r="2.2" fill="var(--text)"/>
-                  <circle cx="49" cy="54" r="2.2" fill="var(--text)"/>
-                  <path d="M45 49L53 48" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M36 67C40 65.5 44 65.5 48 67" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
-                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-display)" font-size="10" letter-spacing="1.4" fill="var(--muted)">TURN</text>
+                  <rect width="84" height="122" fill="#f7f4ec" stroke="#1a1917" stroke-width="1.8"/>
+                  <text x="10" y="22" font-family="var(--font-display)" font-style="italic" font-size="13" fill="#1a1917">04</text>
+                  <circle cx="42" cy="60" r="20" fill="#ded8c8" stroke="#1a1917" stroke-width="1.4"/>
+                  <circle cx="35" cy="56" r="2.2" fill="#1a1917"/>
+                  <circle cx="49" cy="54" r="2.2" fill="#1a1917"/>
+                  <path d="M45 49L53 48" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M36 67C40 65.5 44 65.5 48 67" fill="none" stroke="#1a1917" stroke-width="1.8" stroke-linecap="round"/>
+                  <text x="42" y="108" text-anchor="middle" font-family="var(--font-kicker)" font-size="11" letter-spacing="1.4" fill="#5a5650">TURN</text>
                 </g>
               </svg>
               <div class="mg-card-readout" id="cardReadout" aria-live="polite">
@@ -215,7 +233,7 @@
             Yet anyone who has paid honest attention to human life knows that friction is never removed from the deck. Doubt, fatigue, and half-formed questions sit right beside warmth and wonder. Happiness becomes a <em>hard game</em> precisely because you have to build something meaningful with the exact cards currently between your fingers, not the pristine hand you wish had been dealt ten years ago.
           </p>
 
-          <!-- Floated right: Ruled Magazine Pull Quote -->
+          <!-- Floated right: Double-Ruled NYT Pull Quote -->
           <figure class="mg-pullquote">
             <blockquote>
               &ldquo;Having a purpose is useful. Not necessary, but useful. Its use is to add more meaning and intent to your way of life.&rdquo;
@@ -229,35 +247,40 @@
 
           <h2 class="mg-subhead"><span>03</span>Why this needed more than an <em>essay</em></h2>
 
-          <!-- Floated right: FIG. 2 Editorial Scale Chart wrapped by prose -->
+          <!-- Floated right: FIG. 2 NYT Graphics Desk Scale Chart -->
           <figure class="mg-fig mg-float-chart-right">
             <svg viewBox="0 0 340 198" role="img" aria-label="Chart comparing Snippets, Essays, and Book across idea depth and interconnectedness">
-              <line x1="28" y1="164" x2="326" y2="164" stroke="var(--text)" stroke-width="1"/>
-              <line x1="28" y1="18" x2="28" y2="164" stroke="var(--text)" stroke-width="1"/>
-              <line x1="28" y1="116" x2="326" y2="116" stroke="var(--line)" stroke-dasharray="3 3"/>
-              <line x1="28" y1="68" x2="326" y2="68" stroke="var(--line)" stroke-dasharray="3 3"/>
+              <defs>
+                <pattern id="nytHatchScale" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="5" stroke="#5a5650" stroke-width="1.2"/>
+                </pattern>
+              </defs>
+              <line x1="28" y1="164" x2="326" y2="164" stroke="#161513" stroke-width="1"/>
+              <line x1="28" y1="18" x2="28" y2="164" stroke="#161513" stroke-width="1"/>
+              <line x1="28" y1="116" x2="326" y2="116" stroke="rgba(26,25,23,0.22)" stroke-dasharray="3 3"/>
+              <line x1="28" y1="68" x2="326" y2="68" stroke="rgba(26,25,23,0.22)" stroke-dasharray="3 3"/>
 
-              <text x="12" y="92" transform="rotate(-90 12 92)" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" letter-spacing="1.4" fill="var(--muted)">DEPTH &amp; SYNTHESIS</text>
-              <text x="178" y="186" text-anchor="middle" font-family="var(--font-display)" font-size="9.5" letter-spacing="1.4" fill="var(--muted)">SCOPE OF IDEAS</text>
+              <text x="12" y="92" transform="rotate(-90 12 92)" text-anchor="middle" font-family="var(--font-kicker)" font-size="10.5" letter-spacing="1.4" fill="#5a5650">DEPTH &amp; SYNTHESIS</text>
+              <text x="178" y="186" text-anchor="middle" font-family="var(--font-kicker)" font-size="10.5" letter-spacing="1.4" fill="#5a5650">SCOPE OF IDEAS</text>
 
-              <path d="M74 134 Q 168 118 268 44" fill="none" stroke="var(--purple)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M74 134 Q 168 118 268 44" fill="none" stroke="#1a1917" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 3"/>
 
               <!-- Node 1: Snippets -->
-              <circle cx="74" cy="134" r="14" fill="var(--yellow)" stroke="var(--text)" stroke-width="1"/>
-              <text x="74" y="138" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--on-yellow)">&sect;</text>
-              <text x="74" y="109" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="500" fill="var(--text)">Snippets</text>
-              <text x="74" y="120" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="9.5" fill="var(--muted)">One spark</text>
+              <circle cx="74" cy="134" r="14" fill="#f7f4ec" stroke="#1a1917" stroke-width="1.2"/>
+              <text x="74" y="138" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="#1a1917">&sect;</text>
+              <text x="74" y="109" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="#161513">Snippets</text>
+              <text x="74" y="120" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="9.5" fill="#5a5650">One spark</text>
 
               <!-- Node 2: Essays -->
-              <circle cx="168" cy="100" r="20" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.4"/>
-              <text x="168" y="104" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="11.5" fill="var(--purple)">01</text>
-              <text x="168" y="65" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="500" fill="var(--purple)">Essays</text>
-              <text x="168" y="76" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="9.5" fill="var(--muted)">One thread</text>
+              <circle cx="168" cy="100" r="20" fill="url(#nytHatchScale)" stroke="#1a1917" stroke-width="1.4"/>
+              <text x="168" y="104" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-weight="700" font-size="11.5" fill="#161513">01</text>
+              <text x="168" y="65" text-anchor="middle" font-family="var(--font-display)" font-size="11.5" font-weight="700" fill="#161513">Essays</text>
+              <text x="168" y="76" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="9.5" fill="#5a5650">One thread</text>
 
               <!-- Node 3: Book -->
-              <circle cx="268" cy="48" r="28" fill="var(--purple)" stroke="var(--yellow)" stroke-width="2"/>
-              <text x="268" y="46" text-anchor="middle" font-family="var(--font-display)" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--yellow)">BOOK</text>
-              <text x="268" y="59" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="9.5" fill="var(--on-purple)">Full table</text>
+              <circle cx="268" cy="48" r="28" fill="#1a1917"/>
+              <text x="268" y="46" text-anchor="middle" font-family="var(--font-kicker)" font-size="12" letter-spacing="1.4" font-weight="700" fill="#f3efe6">BOOK</text>
+              <text x="268" y="59" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="9.5" fill="#dcd5c5">Full table</text>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 2 &middot; Scale of Form</strong> Snippets catch a flash; essays follow a single thread; a book lets competing truths coexist in one system.
@@ -265,7 +288,7 @@
           </figure>
 
           <p>
-            Every medium on this site has a natural rhythm. Snippets move like carousel cards—a single line, a pause, a swipe. Essays give room to unpack one argument cleanly from start to finish, whether about artificial intelligence, software culture, or a book that reshaped a worldview.
+            Every medium on this site has a natural rhythm. Snippets move like brief clippings—a single line, a pause, a turn. Essays give room to unpack one argument cleanly from start to finish, whether about artificial intelligence, software culture, or a book that reshaped a worldview.
           </p>
 
           <p class="mg-indent">
@@ -299,31 +322,31 @@
         </header>
 
         <div class="mg-flow">
-          <!-- Floated right with curved shape-outside: prose curves cleanly around the circle -->
+          <!-- Floated right with curved shape-outside: Monochrome NYT Orbit Diagram -->
           <figure class="mg-fig mg-float-orbit">
             <svg viewBox="0 0 340 340" role="img" aria-label="Circular diagram of the three pillars orbiting Happiness: Other Players, The Hand & Self, and Meaning & Rules">
-              <circle cx="170" cy="170" r="154" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
-              <circle cx="170" cy="170" r="118" fill="none" stroke="var(--purple)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <circle cx="170" cy="170" r="56" fill="var(--purple)" stroke="var(--yellow)" stroke-width="2"/>
+              <circle cx="170" cy="170" r="154" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"/>
+              <circle cx="170" cy="170" r="118" fill="none" stroke="#2b2926" stroke-width="1" stroke-dasharray="3 3"/>
 
-              <line x1="170" y1="54" x2="72" y2="230" stroke="var(--line)" stroke-width="1.2"/>
-              <line x1="170" y1="54" x2="268" y2="230" stroke="var(--purple)" stroke-opacity="0.45" stroke-width="1.5"/>
-              <line x1="72" y1="230" x2="268" y2="230" stroke="var(--line)" stroke-width="1.2"/>
+              <line x1="170" y1="54" x2="72" y2="230" stroke="#2b2926" stroke-width="1"/>
+              <line x1="170" y1="54" x2="268" y2="230" stroke="#2b2926" stroke-width="1"/>
+              <line x1="72" y1="230" x2="268" y2="230" stroke="#2b2926" stroke-width="1"/>
 
-              <text x="170" y="164" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12.5" fill="var(--yellow)">Hard Game</text>
-              <text x="170" y="184" text-anchor="middle" font-family="var(--font-display)" font-weight="500" font-size="16" fill="var(--on-purple)">Happiness</text>
+              <circle cx="170" cy="170" r="56" fill="#1a1917"/>
+              <text x="170" y="164" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12.5" fill="#dcd5c5">Hard Game</text>
+              <text x="170" y="184" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="16" fill="#f3efe6">Happiness</text>
 
-              <circle cx="170" cy="54" r="38" fill="var(--yellow)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="170" y="49" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--on-yellow)">Other</text>
-              <text x="170" y="64" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="600" fill="var(--on-yellow)">Players</text>
+              <circle cx="170" cy="54" r="38" fill="#e6e1d5" stroke="#1a1917" stroke-width="1.5"/>
+              <text x="170" y="49" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="700" fill="#161513">Other</text>
+              <text x="170" y="64" text-anchor="middle" font-family="var(--font-display)" font-size="12" font-weight="700" fill="#161513">Players</text>
 
-              <circle cx="72" cy="230" r="36" fill="var(--tile)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="72" y="226" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--text)">The Hand</text>
-              <text x="72" y="241" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--text)">&amp; Self</text>
+              <circle cx="72" cy="230" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
+              <text x="72" y="226" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#161513">The Hand</text>
+              <text x="72" y="241" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#161513">&amp; Self</text>
 
-              <circle cx="268" cy="230" r="36" fill="var(--tile)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="268" y="226" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--text)">Meaning</text>
-              <text x="268" y="241" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--text)">&amp; Rules</text>
+              <circle cx="268" cy="230" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
+              <text x="268" y="226" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#161513">Meaning</text>
+              <text x="268" y="241" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#161513">&amp; Rules</text>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 3 &middot; Orbit of the Book</strong> Three recurring domains—who sits at your table, how you hold your hand, and the meaning you build yourself.
@@ -344,7 +367,7 @@
             Rather than locking the manuscript away until a finished edition exists years from now, chapters are published directly on this site as printed hardbound book spreads—complete with facing pages, running headers, oldstyle page numbers, and a ribbon bookmark.
           </p>
 
-          <!-- Floated left: Live Chapter Link + Manuscript Progress Chart -->
+          <!-- Floated left: Live Chapter Link + NYT Manuscript Progress Chart -->
           <aside class="mg-float-box" aria-label="Live manuscript status">
             <h3 class="mg-box-head">Fig. 4 &middot; Live Manuscript &amp; Stage</h3>
 
@@ -355,25 +378,25 @@
             </a>
 
             <svg class="mg-ms-svg" viewBox="0 0 320 74" role="img" aria-label="Manuscript progress: Spark and Map complete, currently Drafting">
-              <line x1="22" y1="24" x2="298" y2="24" stroke="var(--line)" stroke-width="2"/>
-              <line x1="22" y1="24" x2="160" y2="24" stroke="var(--purple)" stroke-width="2"/>
+              <line x1="22" y1="24" x2="298" y2="24" stroke="rgba(26,25,23,0.28)" stroke-width="1.8"/>
+              <line x1="22" y1="24" x2="160" y2="24" stroke="#1a1917" stroke-width="2.2"/>
 
-              <circle cx="22" cy="24" r="5.5" fill="var(--purple)"/>
-              <text x="22" y="48" text-anchor="middle" font-family="var(--font-display)" font-size="10.5" fill="var(--text)">Spark</text>
+              <circle cx="22" cy="24" r="5" fill="#1a1917"/>
+              <text x="22" y="48" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" fill="#161513">Spark</text>
 
-              <circle cx="91" cy="24" r="5.5" fill="var(--purple)"/>
-              <text x="91" y="48" text-anchor="middle" font-family="var(--font-display)" font-size="10.5" fill="var(--text)">Map</text>
+              <circle cx="91" cy="24" r="5" fill="#1a1917"/>
+              <text x="91" y="48" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" fill="#161513">Map</text>
 
-              <circle cx="160" cy="24" r="10" fill="var(--yellow)" fill-opacity="0.4"/>
-              <circle cx="160" cy="24" r="6" fill="var(--yellow)" stroke="var(--purple)" stroke-width="1.8"/>
-              <text x="160" y="48" text-anchor="middle" font-family="var(--font-display)" font-size="10.5" font-weight="600" fill="var(--purple)">Drafting</text>
-              <text x="160" y="62" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="9.5" fill="var(--muted)">here now</text>
+              <circle cx="160" cy="24" r="9.5" fill="#f3efe6" stroke="#1a1917" stroke-width="1.5"/>
+              <circle cx="160" cy="24" r="4.5" fill="#1a1917"/>
+              <text x="160" y="48" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" font-weight="700" fill="#161513">Drafting</text>
+              <text x="160" y="62" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="9.5" fill="#5a5650">here now</text>
 
-              <circle cx="229" cy="24" r="5" fill="var(--tile)" stroke="var(--line)" stroke-width="1.5"/>
-              <text x="229" y="48" text-anchor="middle" font-family="var(--font-display)" font-size="10.5" fill="var(--muted)">Revise</text>
+              <circle cx="229" cy="24" r="5" fill="#f3efe6" stroke="#5a5650" stroke-width="1.3"/>
+              <text x="229" y="48" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" fill="#5a5650">Revise</text>
 
-              <circle cx="298" cy="24" r="5" fill="var(--tile)" stroke="var(--line)" stroke-width="1.5"/>
-              <text x="298" y="48" text-anchor="middle" font-family="var(--font-display)" font-size="10.5" fill="var(--muted)">Print</text>
+              <circle cx="298" cy="24" r="5" fill="#f3efe6" stroke="#5a5650" stroke-width="1.3"/>
+              <text x="298" y="48" text-anchor="middle" font-family="var(--font-text)" font-size="10.5" fill="#5a5650">Print</text>
             </svg>
           </aside>
 
@@ -401,19 +424,19 @@
               <span>Purpose of life</span>
               <small>Snippet</small>
             </a>
-            <a href="../writing/snippets/why-do-we-crave-meaning.html">
-              <span>Why do we crave meaning?</span>
-              <small>Snippet</small>
-            </a>
             <a href="../personal/#life-and-laughter">
               <span>Life and Laughter</span>
               <small>Personal Magazine</small>
+            </a>
+            <a href="../writing/">
+              <span>All Essays &amp; Writing</span>
+              <small>Writing</small>
             </a>
           </nav>
         </div>
 
         <footer class="mg-foot">
-          <a class="mg-foot-link" href="../">&larr; Back to Home</a>
+          <a class="mg-foot-link" href="../">&larr; Back to Front Page</a>
           <span class="mg-foot-folio">03</span>
           <a class="mg-foot-link" href="../writing/#book">All Book Chapters &rarr;</a>
         </footer>
@@ -427,7 +450,10 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const now = new Date();
+    document.getElementById('year').textContent = now.getFullYear();
+    const d = document.getElementById('npDate');
+    if (d) d.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
 
     // Interactive Fig. 1 fanned cards on Page 02
     (() => {
@@ -452,7 +478,7 @@
     // Highlight active A4 page number in the floating page rail while scrolling
     (() => {
       const pages = [...document.querySelectorAll('.mg-a4[id]')];
-      const links = [...document.querySelectorAll('#mgRail a[href^="#"]')];
+      const links = [...document.querySelectorAll('#mgRail a[href^="#"], .mg-jump-bar a[href^="#"]')];
       if (!pages.length || !links.length || !('IntersectionObserver' in window)) return;
 
       const io = new IntersectionObserver((entries) => {

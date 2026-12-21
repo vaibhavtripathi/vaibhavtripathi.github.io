@@ -53,70 +53,6 @@
       "featured": false
     },
     {
-      "slug": "i-like-to-get-sick-sometimes",
-      "type": "essay",
-      "title": "I like to get sick, sometimes",
-      "title_html": "I like to get sick, <em>sometimes</em>",
-      "tags": [
-        "personal",
-        "reflection"
-      ],
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "money-ceases-to-matter",
-      "type": "essay",
-      "title": "Money ceases to matter, except in our heads",
-      "title_html": "Money ceases to matter, <em>except in our heads</em>",
-      "tags": [
-        "philosophy",
-        "personal"
-      ],
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "there-is-something-more-important-than-winning",
-      "type": "essay",
-      "title": "There is something more important than winning",
-      "title_html": "There is something more important than <em>winning</em>",
-      "tags": [],
-      "status": "draft",
-      "date": "2026-12-09",
-      "pinned": false,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "experiencing-and-understanding",
-      "type": "snippet",
-      "title": "Experiencing and understanding",
-      "title_html": "Experiencing and <em>understanding</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": true,
-      "lede": "",
-      "featured": false
-    },
-    {
-      "slug": "world-of-humans",
-      "type": "snippet",
-      "title": "The world of humans",
-      "title_html": "The world of <em>humans</em>",
-      "status": "draft",
-      "date": "2026-11-22",
-      "pinned": true,
-      "lede": "",
-      "featured": false
-    },
-    {
       "slug": "other-players-players-in-your-circle-growing-your-circle-special-recruits",
       "type": "chapter",
       "chapter": "Other players",
@@ -127,36 +63,24 @@
       "book_title": "",
       "title": "Other players · Players in your circle · Growing your circle · Special recruits",
       "title_html": "",
-      "status": "draft",
+      "status": "published",
       "pinned": false,
       "featured": false,
-      "date": "2026-11-27",
+      "date": "2026-12-02",
       "lede": "",
-      "updated": "2026-12-02"
+      "updated": "2026-12-21"
     },
     {
       "slug": "purpose-of-life",
       "type": "snippet",
       "title": "Purpose of life",
       "title_html": "Purpose of <em>life</em>",
-      "status": "draft",
-      "date": "2026-11-27",
+      "status": "published",
+      "date": "2026-11-29",
       "pinned": true,
       "lede": "",
       "featured": true,
-      "updated": "2026-11-29"
-    },
-    {
-      "slug": "why-do-we-crave-meaning",
-      "type": "snippet",
-      "title": "Why do we crave meaning?",
-      "title_html": "Why do we crave <em>meaning</em>?",
-      "status": "draft",
-      "date": "2026-11-29",
-      "pinned": false,
-      "lede": "",
-      "featured": false,
-      "updated": "2026-11-29"
+      "updated": "2026-12-21"
     }
   ]
 }

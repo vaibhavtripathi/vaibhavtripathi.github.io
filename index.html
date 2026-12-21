@@ -5,38 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaibhav Tripathi</title>
   <meta name="description" content="Personal website of Vaibhav Tripathi — software engineer, thinker, aspiring writer." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="#" class="brand">Vaibhav Tripathi</a>
+  <header class="site-header is-frontpage">
+    <div class="np-flagplate">
+      <div class="np-ear">
+        <strong>&ldquo;All the Thoughts</strong>
+        <span>That&rsquo;s Fit to Print&rdquo;</span>
+      </div>
+
+      <a href="#" class="np-masthead">Vaibhav Tripathi</a>
+
+      <div class="np-ear np-ear-right">
+        <strong>Personal Edition</strong>
+        <span>Today: Mostly philosophical with high chances of laughter, essays &amp; craft. Full index online.</span>
+      </div>
+    </div>
+
+    <div class="np-dateline">
       <span class="masthead-meta"><a href="personal/#software-engineer-thinker-aspiring-writer">Software engineer, thinker, aspiring writer</a></span>
-      <ul class="nav-links">
-        <li><a href="personal/">Personal</a></li>
-        <li><a href="writing/">Writing</a></li>
-        <li><a href="projects/">Projects</a></li>
-      </ul>
-    </nav>
+      <span class="np-edition-bar">
+        <span>VOL. IV . . . No. 12</span>
+        <span class="np-sep">&middot;</span>
+        <span id="npDate">DECEMBER 2026</span>
+      </span>
+      <nav aria-label="Primary sections">
+        <ul class="nav-links">
+          <li><a href="personal/">Personal</a></li>
+          <li><a href="writing/">Writing</a></li>
+          <li><a href="projects/">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
     <div class="bento">
-      <section class="tile t-hero">
-        <span class="big-letter" aria-hidden="true">V</span>
-        <p class="label">Hi, I'm Vaibhav.</p>
-        <p class="hero-lead serif">I speak philosophy for small talk. I could tell you my perspective on the <a class="hero-link" href="writing/snippets/purpose-of-life.html">purpose of life</a> in our first exchange, if you were up for it. My (self-inflicted) purpose is to make good use of the <span class="hl">opportunity</span> to&hellip;</p>
-        <h1 class="serif"><a class="hero-link" href="writing/snippets/experiencing-and-understanding.html">Experience and <em>understand</em></a> the amazing <a class="hero-link" href="writing/snippets/world-of-humans.html">world of <span class="hl">humans</span></a></h1>
-        <p class="tagline hero-through"><span class="through-label">Through</span>
-          <span>conversations</span><span>science</span><span>art</span>.</p>
+      <section class="tile t-hero t-ad" aria-label="Introduction">
+        <div class="ad-frame">
+          <span class="ad-corner tl" aria-hidden="true"></span>
+          <span class="ad-corner tr" aria-hidden="true"></span>
+          <span class="ad-corner bl" aria-hidden="true"></span>
+          <span class="ad-corner br" aria-hidden="true"></span>
+
+          <div class="ad-top">
+            <span class="ad-notice">Personal Advertisement</span>
+            <div class="ad-ribbon">
+              <span class="ad-ribbon-badge">&#x2726;&ensp;Hi, I&rsquo;m Vaibhav&ensp;&#x2726;</span>
+            </div>
+          </div>
+
+          <div class="ad-body">
+            <p class="hero-lead">I speak philosophy for small talk. I could tell you my perspective on the <a class="hero-link" href="writing/snippets/purpose-of-life.html">purpose of life</a> in our first exchange, if you were up for it. My (self-inflicted) purpose is to make good use of the <span class="hl">opportunity</span> to&hellip;</p>
+
+            <div class="ad-rule" aria-hidden="true"><span>&#x25C6;</span></div>
+
+            <h1 class="serif">Experience and <em>understand</em> the amazing world of <span class="hl">humans</span></h1>
+          </div>
+
+          <div class="ad-coupon">
+            <span class="ad-coupon-label">Through</span>
+            <div class="ad-coupon-grid">
+              <span><small>I</small>Conversations</span>
+              <span><small>II</small>Science</span>
+              <span><small>III</small>Art</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="tile t-avail">
-        <p class="label"><span class="dot"></span>&nbsp; Currently</p>
+        <div class="np-kicker">
+          <span class="np-flag">In Brief &middot; Currently</span>
+        </div>
         <ul class="now-list">
           <li><a href="projects/why-am-i-writing-a-book.html">Writing my first <i>book</i></a></li>
           <li><a href="projects/">Learning to make AI films <i>(not slop!)</i></a></li>
@@ -46,7 +92,9 @@
 
       <section id="contact" class="tile t-contact">
         <div>
-          <p class="label">Correspondence</p>
+          <div class="np-kicker">
+            <span class="np-flag">Correspondence</span>
+          </div>
           <h2 class="serif">Let's <i>talk</i>.</h2>
         </div>
         <ul class="contact-links">
@@ -62,7 +110,9 @@
       </section>
 
       <section id="writing" class="tile t-blog">
-        <p class="label">Writings</p>
+        <div class="np-kicker">
+          <span class="np-flag">Opinion &amp; Writings</span>
+        </div>
         <h2 class="serif blog-heading">Essays, notes &amp; <em>bite-sized</em> pieces.</h2>
 
         <!-- writings:start -->
@@ -90,41 +140,46 @@
 
         <p class="sub-label">Snippets</p>
         <ol class="blog-list blog-snippets">
-          <li><a href="writing/snippets/experiencing-and-understanding.html"><span class="num">&sect;</span><h3 class="serif">Experiencing and understanding</h3></a></li>
-          <li><a href="writing/snippets/world-of-humans.html"><span class="num">&sect;</span><h3 class="serif">The world of humans</h3></a></li>
           <li><a href="writing/snippets/purpose-of-life.html"><span class="num">&sect;</span><h3 class="serif">Purpose of life</h3></a></li>
         </ol>
         <!-- writings:end -->
 
-        <a class="btn btn-text blog-all" href="writing/">All writing</a>
+        <a class="blog-all" href="writing/">Continued in All Writing &rarr;</a>
       </section>
 
       <a id="personal" class="tile t-about t-personal" href="personal/#life-and-laughter">
-        <img class="personal-photo" src="assets/personal.jpg" alt="My wife and daughter laughing at a restaurant table, pizza in front of them" loading="lazy" />
-        <p class="label">Personal</p>
+        <img class="personal-photo" src="assets/personal-newspaper.jpg" alt="My wife and daughter laughing at a restaurant table, pizza in front of them" loading="lazy" />
+        <div class="np-kicker">
+          <span class="np-flag">Photograph &middot; Personal</span>
+        </div>
         <h3 class="serif personal-caption">Life and <em>Laughter</em></h3>
       </a>
 
       <!-- featured:start -->
       <a class="tile proj t-p1 t-featured" href="writing/snippets/purpose-of-life.html">
         <span class="num">&sect;</span>
-        <p class="label">Featured</p>
+        <div class="np-kicker">
+          <span class="np-flag">Featured Dispatch</span>
+        </div>
         <h3 class="serif">Purpose of <em>life</em></h3>
         <p>Your life may have a purpose. And if it&#x27;s there I can assure you that You built it. Not found, but built. Knowingly or otherwise. But its yours, and…</p>
-        <div class="tags"><span>Snippet</span></div>
+        <div class="tags"><span>Snippet</span><span>29 Nov 2026</span></div>
       </a>
       <!-- featured:end -->
 
       <a id="projects" class="tile proj t-p2 t-book" href="projects/why-am-i-writing-a-book.html">
-        <img class="tile-bg-photo" src="assets/book-poster.jpg" alt="Book cover poster: Handbook to the Hard Game of Happiness by Vaibhav Tripathi" loading="lazy" />
-        <p class="label">Project</p>
+        <div class="np-kicker">
+          <span class="np-flag">Books &middot; In Progress</span>
+        </div>
         <h3 class="serif">Writing my first <em>book</em></h3>
         <p>Why am I writing a book? Behind Handbook to the Hard Game of Happiness.</p>
         <div class="tags"><span>Book</span><span>In progress</span></div>
       </a>
 
       <a class="tile proj t-p3" href="projects/">
-        <p class="label">Project</p>
+        <div class="np-kicker">
+          <span class="np-flag">Arts &amp; Film</span>
+        </div>
         <h3 class="serif">Here's my first AI film <em>(attempt)</em></h3>
         <p>Learning to make films with generative tools. Story first, slop never.</p>
         <div class="tags"><span>Film</span><span>AI</span></div>
@@ -137,7 +192,12 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const now = new Date();
+    document.getElementById('year').textContent = now.getFullYear();
+    const d = document.getElementById('npDate');
+    if (d) d.textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+    }).toUpperCase();
   </script>
 </body>
 </html>

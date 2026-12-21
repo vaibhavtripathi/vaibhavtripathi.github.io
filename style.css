@@ -1,51 +1,58 @@
 /* ==================================================================
-   vaibhavtripathi.github.io — "Editorial" bento theme
-   Purple + yellow on paper. Newsreader for both display and text.
+   vaibhavtripathi.github.io — The New York Times ("Gray Lady") Theme
+   Authentic print broadsheet aesthetic: weathered newsprint stock,
+   monumental blackletter nameplate ("Vaibhav Tripathi"), Cheltenham-
+   style italic headlines, hairline column rules, and muted offset
+   photography across a 12×6 desktop bento grid.
 
    Layout:
-     Desktop : 12 cols × 6 rows, fills exactly 100dvh (no scroll).
+     Desktop : 12 cols × 6 rows, fills 100dvh (no scroll on front page).
      Tablet  : 6 cols, rows auto-size, page scrolls.
-     Phone   : 2 cols → full-width tiles.
+     Phone   : 2 cols → full-width columns.
 
-   Everything tweakable lives in :root below. Use admin.html to
-   experiment with presets / colours / fonts and export a new block.
+   All core tokens live in :root below.
 ================================================================== */
 
 :root {
-  /* Colours */
-  --bg: #f6f2ea;
-  --tile: #fbf9f4;
-  --tile-hover: #ffffff;
-  --line: #d8d0c2;
-  --text: #1d1726;
-  --muted: #6b6373;
-  --purple: #4b1f82;
-  --purple-soft: #ebe2f6;
-  --yellow: #f2c53d;
-  --yellow-ink: #5c4a05;
-  --on-purple: #f6f2ea; /* text on the purple tile */
-  --on-yellow: #1d1726; /* headings + links on the yellow tile */
+  /* Newsprint & Printer's Ink Palette */
+  --bg: #ebe7dd;
+  --tile: #f0ece3;
+  --tile-hover: #f7f4ec;
+  --line: #2b2926;
+  --line-soft: rgba(26, 25, 23, 0.28);
+  --text: #1a1917;
+  --muted: #5a5650;
 
-  /* Type */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
-  --display-weight: 300;
-  --display-tracking: -0.01em;
-  --display-scale: 1; /* multiplier on heading sizes */
-  --text-scale: 1;    /* multiplier on body sizes */
-  /* Floor for all text on the site (= blog-list title size). Nothing renders smaller. */
-  --text-min: calc(clamp(0.95rem, 0.7vw + 0.6vh, 1.35rem) * var(--display-scale));
+  /* Semantic accents (pure Gray Lady monochrome ink & archival tints) */
+  --purple: #1a1917;
+  --purple-soft: #e6e1d5;
+  --yellow: #e5e0d4;
+  --yellow-ink: #383530;
+  --on-purple: #f3efe6;
+  --on-yellow: #1a1917;
+
+  /* Broadsheet Typography (matches NYT mocks: Big Caslon / Bodoni 72 / Iowan Old Style / DIN Condensed) */
+  --font-flag: "Big Caslon", "Hoefler Text", "Bodoni 72", "Libre Bodoni", "Libre Baskerville", Georgia, serif;
+  --font-display: "Bodoni 72", "Baskerville", "Libre Bodoni", "Playfair Display", Georgia, serif;
+  --font-text: "Iowan Old Style", "Baskerville", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-kicker: "DIN Condensed", "Arial Narrow", "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.015em;
+  --display-scale: 1;
+  --text-scale: 1;
+  --text-min: calc(clamp(0.86rem, 0.58vw + 0.52vh, 1.14rem) * var(--display-scale));
 
   /* Layout */
-  --pad: 18px;
-  --gap: 1px; /* hairline grid: tiles share 1px borders */
+  --pad: 16px;
+  --gap: 1px;
   --radius: 0px;
 }
 
-/* ---------- Reset ---------- */
+/* ---------- Reset & Tactile Newsprint Grain ---------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html, body { height: 100%; }
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -54,34 +61,220 @@ body {
   font-family: var(--font-text);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
+  position: relative;
 }
+
+/* Fine newsprint fiber texture across every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.062;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, p { margin: 0; }
 
-.serif { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
-.serif i, .serif em { font-style: italic; color: var(--purple); }
+.serif {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+.serif i, .serif em { font-style: italic; color: var(--text); }
 
-/* ---------- Header ---------- */
+/* ==================================================================
+   NYT BROADSHEET MASTHEAD (Front Page + Compact Interior Header)
+================================================================== */
 .site-header {
   flex: 0 0 auto;
-  margin: 0 var(--pad);
-  padding: 14px 0 10px;
-  border-bottom: 1px solid var(--text);
+  margin: 6px var(--pad) 0;
+  padding: 0;
 }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
-.brand { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
-.masthead-meta { font-size: var(--text-min); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.masthead-meta a { border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
-.masthead-meta a:hover { color: var(--purple); border-color: var(--purple); }
-.nav-links { display: flex; gap: 8px 20px; flex-wrap: wrap; }
-.nav-links a { font-size: var(--text-min); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.nav-links a:hover { color: var(--purple); }
 
-/* ---------- Grid ---------- */
-main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
+/* Front-page 3-part masthead: Boxed Motto | Blackletter Nameplate | Unboxed Edition */
+.np-flagplate {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 0 7px;
+}
+
+.np-ear {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1px;
+  padding: 7px 14px;
+  border: 1px solid #2c2a27;
+  background: transparent;
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  width: fit-content;
+  color: var(--text);
+}
+.np-ear strong,
+.np-ear span { font-weight: 500; color: var(--text); }
+
+/* Unboxed right edition/weather ear (authentic NYT style) */
+.np-ear-right {
+  justify-self: end;
+  border: 0;
+  padding: 0;
+  max-width: 245px;
+  text-align: center;
+  align-items: center;
+}
+.np-ear-right strong {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.np-ear-right span {
+  font-family: var(--font-text);
+  font-size: 0.67rem;
+  line-height: 1.24;
+  color: #36332e;
+  text-align: left;
+}
+
+.np-masthead,
+.brand {
+  font-family: var(--font-flag);
+  font-weight: 700;
+  color: #161513;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  position: relative;
+}
+.np-masthead {
+  font-size: clamp(2.1rem, 3.2vw + 0.85vh, 3.6rem);
+  text-align: center;
+  padding-bottom: 4px;
+}
+.np-masthead::after,
+.nav .brand::after {
+  content: "";
+  display: block;
+  width: 84%;
+  height: 1px;
+  margin: 3px auto 0;
+  background: rgba(22, 21, 19, 0.32);
+}
+.mg-sup-brand .brand::after { display: none; }
+
+/* Interior compact header bar (used on /writing/, /personal/, /projects/, posts) */
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 0 8px;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.nav-left a { border-bottom: 1px solid rgba(26, 25, 23, 0.35); color: var(--text); }
+.nav-left a:hover { border-color: var(--text); }
+.nav-left .nav-sec {
+  font-family: var(--font-kicker);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.nav .brand {
+  font-size: clamp(1.55rem, 2.3vw, 2.25rem);
+  text-align: center;
+}
+.nav-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Classic NYT thin-top / double-bottom dateline folio bar */
+.np-dateline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 4px 2px 5px;
+  border-top: 1px solid #262421;
+  border-bottom: 3px double #262421;
+}
+
+.masthead-meta {
+  font-family: var(--font-text);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.masthead-meta a {
+  border-bottom: 1px solid rgba(26, 25, 23, 0.35);
+  transition: border-color 0.16s;
+}
+.masthead-meta a:hover { border-color: var(--text); }
+
+.np-edition-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-text);
+  font-size: 0.77rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.np-edition-bar .np-sep { color: var(--muted); }
+
+/* ==================================================================
+   12 × 6 FRONT-PAGE BENTO GRID (Authentic NYT Column Rules)
+================================================================== */
+main {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 8px var(--pad) var(--pad);
+  display: flex;
+}
+
 .bento {
   flex: 1;
   display: grid;
@@ -89,54 +282,9 @@ main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
   min-height: 0;
-  background: var(--line);
-  border: 1px solid var(--line);
+  background: rgba(26, 25, 23, 0.44);
+  border-bottom: 2px solid #262421;
 }
-.tile {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(14px, 1.6vw, 28px);
-  min-height: 0;
-  min-width: 0;
-  background: var(--tile);
-  border-radius: var(--radius);
-  transition: background 0.2s;
-}
-.tile:hover { background: var(--tile-hover); }
-
-/* 3D pop-out on hover: tile lifts toward the viewer, siblings stay put.
-   Hover-capable pointers only (touch would leave a tile stuck "up"). */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bento { perspective: 1400px; }
-  /* desktop fits one screen; don't let a lifted edge tile spawn a scrollbar */
-  @media (min-width: 1025px) { body:has(.bento) { overflow: hidden; } }
-  .tile {
-    transform: translateZ(0);
-    transform-origin: center;
-    transition: background 0.2s, transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-  }
-  .tile:hover {
-    z-index: 5;
-    transform: translateZ(28px) translateY(-3px);
-    box-shadow:
-      0 1px 0 var(--line),
-      0 12px 24px -10px rgba(29, 23, 38, 0.28),
-      0 28px 48px -16px rgba(75, 31, 130, 0.22);
-  }
-  /* hairline grid shows through the gap; give the lifted tile a crisp edge */
-  .tile:hover::before {
-    content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
-    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
-  }
-}
-.tile p { overflow: hidden; color: var(--muted); line-height: 1.55; }
-.proj p:not(.label) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
-
-.label { font-size: var(--text-min); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6em; color: var(--muted); font-weight: 500; }
-.label::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--text); vertical-align: middle; margin-right: 8px; }
 
 /* Placement (12 × 6) */
 .t-hero    { grid-column: 1 / 7;   grid-row: 1 / 5; }
@@ -148,190 +296,618 @@ main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
 .t-p2      { grid-column: 7 / 10;  grid-row: 5 / 7; }
 .t-p3      { grid-column: 10 / 13; grid-row: 5 / 7; }
 
-/* Fluid type: scales with both axes so tiles stay filled on wide + tall screens */
-.t-hero h1 { font-size: calc(clamp(1.8rem, 2.4vw + 2.2vh, 5rem) * var(--display-scale)); line-height: 1.02; }
-.t-hero p.tagline { font-size: max(var(--text-min), calc(clamp(0.9rem, 0.6vw + 0.6vh, 1.25rem) * var(--text-scale))); max-width: 34em; }
-.tile h2 { font-size: calc(clamp(1.1rem, 1vw + 0.8vh, 1.9rem) * var(--display-scale)); line-height: 1.15; }
-.tile h3 { font-size: var(--text-min); line-height: 1.2; }
-.tile p { font-size: max(var(--text-min), calc(clamp(0.78rem, 0.45vw + 0.45vh, 1rem) * var(--text-scale))); }
-.tags { display: flex; gap: 12px; flex-wrap: wrap; }
-.tags span { font-size: var(--text-min); }
-
-/* ---------- Hero ---------- */
-.t-hero { justify-content: flex-end; }
-.t-hero .big-letter {
-  position: absolute; right: -0.05em; top: -0.25em; z-index: 0; pointer-events: none;
-  font-family: var(--font-display); font-weight: 600; line-height: 1;
-  font-size: clamp(10rem, 18vw + 6vh, 32rem); color: var(--yellow);
+.tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.35vw, 24px);
+  min-height: 0;
+  min-width: 0;
+  background: var(--tile);
+  border-radius: var(--radius);
+  transition: background 0.2s;
 }
-.t-hero > * { position: relative; z-index: 1; }
-.t-hero h1 { margin-bottom: 0.3em; max-width: 12em; }
+.tile:hover { background: var(--tile-hover); }
 
-/* Lead-in: smaller serif, muted, sits just above the headline */
-.hero-lead {
-  font-size: max(var(--text-min), calc(clamp(0.95rem, 0.7vw + 0.7vh, 1.4rem) * var(--text-scale)));
-  font-style: italic; color: var(--muted); max-width: 34em; margin-bottom: 0.9em; line-height: 1.4;
+/* Subtle press-sheet elevation on hover (hover-capable pointers only) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bento { perspective: 1400px; }
+  @media (min-width: 1025px) { body:has(.bento) { overflow: hidden; } }
+  .tile {
+    transform: translateZ(0);
+    transform-origin: center;
+    transition: background 0.2s, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+  .tile:hover {
+    z-index: 5;
+    transform: translateZ(20px) translateY(-2px);
+    box-shadow: 0 0 0 1px var(--line), 0 14px 26px -12px rgba(22, 21, 19, 0.28);
+  }
 }
-.hero-lead em { font-style: normal; color: var(--purple); }
 
-/* Headline: largest type on the page */
-.t-hero h1 { font-size: calc(clamp(2.1rem, 2.9vw + 2.6vh, 5.8rem) * var(--display-scale)); }
-
-/* Marker highlight on the key word, drawn in on load */
-.hl {
-  font-style: italic; font-weight: 600; white-space: nowrap;
-  background-image: linear-gradient(var(--yellow), var(--yellow));
-  background-repeat: no-repeat; background-size: 0% 0.42em; background-position: 0 86%;
-  padding: 0 0.06em; margin: 0 -0.06em;
-  animation: hl-draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s forwards;
+.tile p { overflow: hidden; color: #2e2c29; line-height: 1.48; }
+.proj p:not(.label):not(.np-kicker-note) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-align: justify;
+  hyphens: auto;
 }
-@keyframes hl-draw { to { background-size: 100% 0.42em; } }
-/* lighter variant inside the lead-in: keeps the lead's italic, darkens the word */
-.hero-lead .hl { font-weight: 600; color: var(--text); animation-delay: 0.15s; }
-@media (prefers-reduced-motion: reduce) { .hl { animation: none; background-size: 100% 0.42em; } }
 
-/* Headline phrases link to snippets */
-.hero-link {
-  text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.14em;
-  text-decoration-color: var(--purple); text-decoration-skip-ink: auto;
-  transition: color 0.2s, text-decoration-color 0.2s;
+/* Shared NYT Section Kicker & Label */
+.label {
+  font-family: var(--font-kicker);
+  font-size: clamp(0.76rem, 0.55vw + 0.35vh, 0.94rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 0.5em;
+  color: var(--text);
 }
-.hero-link:hover { color: var(--purple); text-decoration-color: var(--yellow); }
-.hero-link:hover em { color: var(--text); }
-
-/* "Through · conversations · science · art" */
-.hero-through { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9em; color: var(--text); }
-.hero-through .through-label { font-size: var(--text-min); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.hero-through span:not(.through-label) { font-family: var(--font-display); font-style: italic; font-size: 1.25em; color: var(--text); }
-.hero-through span:not(.through-label) + span::before { content: "·"; color: var(--yellow); font-weight: 700; font-style: normal; margin-right: 0.9em; }
-.hero-through span:not(.through-label) + span.amp::before { content: "&"; font-family: var(--font-display); font-style: italic; font-weight: var(--display-weight); color: var(--purple); }
-.hero-through { gap: 0 0.9em; }
-.hero-through span.amp { margin-right: -0.9em; } /* pull the period flush against "art" */
-.btn { font-size: var(--text-min); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
-.btn-text { border-bottom: 1px solid var(--text); padding-bottom: 2px; }
-.btn-text:hover { color: var(--purple); border-color: var(--purple); }
-
-/* ---------- Status ---------- */
-.t-avail { justify-content: flex-start; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
-.t-avail .label { flex-shrink: 0; }
-.now-list { margin-top: 0.4em; font-family: var(--font-display); font-size: calc(clamp(1rem, 0.8vw + 0.6vh, 1.5rem) * var(--display-scale)); line-height: 1.25; color: var(--text); }
-.now-list li { position: relative; padding-left: 1.1em; }
-.now-list li + li { margin-top: 0.6em; }
-.now-list li::before { content: "\2192"; position: absolute; left: 0; color: var(--yellow); font-weight: 700; transition: transform 0.2s; }
-.now-list li:hover::before { transform: translateX(3px); }
-.now-list a { display: block; }
-.now-list a:hover { color: var(--purple); }
-.now-list i { color: var(--purple); }
-
-/* ---------- Writings (tall purple tile) ---------- */
-.t-blog { background: var(--purple); color: var(--on-purple); }
-.t-blog:hover { background: var(--purple); }
-.t-blog > * { flex-shrink: 0; } /* keep label/footer from collapsing if the tile is full */
-.t-blog .label { color: color-mix(in srgb, var(--on-purple) 70%, transparent); }
-.t-blog .label::before { background: var(--yellow); }
-.blog-heading { font-weight: var(--display-weight); margin-bottom: 0.4em; }
-.blog-heading em { color: var(--yellow); }
-.sub-label { margin-top: auto; margin-bottom: 0.2em; font-size: var(--text-min); letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--on-purple) 60%, transparent); font-weight: 500; }
-.blog-list { display: flex; flex-direction: column; }
-.blog-list li { border-top: 1px solid color-mix(in srgb, var(--on-purple) 18%, transparent); }
-.blog-list li:first-child { border-top: 0; }
-.blog-list a { display: flex; align-items: baseline; gap: 12px; padding: 0.45em 0; }
-.blog-list .num { flex: 0 0 auto; font-family: var(--font-display); font-style: italic; color: var(--yellow); font-size: var(--text-min); }
-.blog-list .blog-item-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.blog-list h3 { font-weight: var(--display-weight); color: var(--on-purple); }
-.blog-list .ext-note { font-style: italic; font-size: 0.76em; color: color-mix(in srgb, var(--on-purple) 74%, transparent); white-space: nowrap; }
-.blog-list a:hover h3, .blog-list a:hover .ext-note { color: var(--yellow); }
-.blog-tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--on-purple) 72%, transparent); line-height: 1.2; }
-.blog-tags span::before { content: "· "; color: var(--yellow); font-weight: 700; }
-.blog-snippets h3 { font-style: italic; }
-.blog-all { align-self: flex-start; margin-top: auto; padding-top: 0.8em; color: var(--on-purple); border-color: var(--yellow); }
-.blog-all:hover { color: var(--yellow); border-color: var(--yellow); }
-
-/* ---------- Contact ---------- */
-.t-contact { justify-content: space-between; background: var(--yellow); color: var(--on-yellow); }
-.t-contact:hover { background: var(--yellow); }
-.t-contact p { color: var(--yellow-ink); }
-.t-contact .label::before { background: var(--on-yellow); }
-.t-contact h2 { font-weight: var(--display-weight); font-size: calc(clamp(1.4rem, 1.4vw + 1vh, 2.6rem) * var(--display-scale)); }
-.contact-links { display: grid; grid-template-columns: repeat(4, max-content); gap: clamp(10px, 1.2vw, 18px) clamp(12px, 1.3vw, 22px); }
-.contact-links a { display: grid; place-items: center; width: clamp(28px, 2.2vw + 1vh, 40px); height: clamp(28px, 2.2vw + 1vh, 40px); color: #000; transition: color 0.2s, transform 0.2s; }
-.contact-links svg { width: 70%; height: 70%; fill: currentColor; }
-.contact-links a:hover { color: var(--purple); transform: translateY(-2px); }
-
-/* ---------- Personal (photo tile) ---------- */
-.t-personal { justify-content: flex-end; color: #fff; background: #1d1726; }
-.t-personal:hover { background: #1d1726; }
-.personal-photo {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
-  object-fit: cover; object-position: 50% 46%; /* both faces in frame, pizza along the bottom */
-  transition: transform 0.6s ease;
+.label::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: var(--text);
+  vertical-align: middle;
+  margin-right: 7px;
 }
-.t-personal:hover .personal-photo { transform: scale(1.04); }
-/* bottom scrim so the caption stays legible on any crop */
-.t-personal::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to top, rgba(29, 23, 38, 0.88) 0%, rgba(29, 23, 38, 0.45) 45%, rgba(29, 23, 38, 0) 75%);
-}
-.t-personal .label, .t-personal .personal-caption { position: relative; z-index: 2; }
-.t-personal .label { color: rgba(255, 255, 255, 0.78); margin-bottom: 0.4em; }
-.t-personal .label::before { background: var(--yellow); }
-.personal-caption {
-  font-size: calc(clamp(1.1rem, 1vw + 0.9vh, 1.9rem) * var(--display-scale));
-  line-height: 1.15; text-wrap: balance;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-.personal-caption em { color: var(--yellow); }
-.personal-caption::after { content: " \2197"; font-style: normal; font-size: 0.7em; color: var(--yellow); opacity: 0.8; }
-.t-personal:hover .personal-caption { color: var(--yellow); }
 
-/* ---------- Projects ---------- */
-.proj .num { position: absolute; top: 14px; right: 16px; font-family: var(--font-display); font-style: italic; color: var(--muted); font-size: max(var(--text-min), clamp(0.9rem, 0.9vw, 1.2rem)); }
-.proj h3 { margin: 0.4em 0 0.4em; font-weight: 600; }
-.t-featured h3 { padding-right: 30px; }
-.proj h3 em { font-weight: var(--display-weight); }
-.proj .tags { margin-top: auto; padding-top: 10px; }
-.proj .tags span { letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.proj .tags span::before { content: "· "; color: var(--yellow); font-weight: 700; }
-.proj:hover h3 { color: var(--purple); }
-.t-p1 { background: var(--purple-soft); }
-.t-p1:hover { background: var(--purple-soft); }
-/* Featured article (generated from content/posts.json → "featured": true) */
-.t-featured .num { font-size: clamp(1.4rem, 1.6vw, 2.2rem); color: var(--purple); opacity: 0.55; top: 8px; }
-.t-featured h3 { font-weight: var(--display-weight); font-size: calc(clamp(1.15rem, 1vw + 0.9vh, 1.9rem) * var(--display-scale)); line-height: 1.12; }
-.t-featured h3 em { color: var(--purple); }
-.t-featured .label::before { background: var(--purple); }
-.t-featured:hover h3 { color: var(--purple); }
-.t-featured .tags span::before { color: var(--purple); }
+.np-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 0.48em;
+  border-bottom: 1px solid rgba(26, 25, 23, 0.26);
+  flex-shrink: 0;
+}
+.np-flag {
+  font-family: var(--font-kicker);
+  font-weight: 700;
+  font-size: clamp(0.76rem, 0.56vw + 0.35vh, 0.94rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.2;
+}
+.np-kicker-note {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: clamp(0.72rem, 0.42vw + 0.28vh, 0.86rem);
+  color: var(--muted);
+  white-space: nowrap;
+}
 
-/* Book project tile (soft low-opacity poster watermark on light paper with dark text) */
-.t-book { color: var(--text); background: var(--tile); }
-.t-book:hover { background: var(--tile-hover); }
-.t-book .tile-bg-photo {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
-  object-fit: cover; object-position: 50% 58%;
-  transform-origin: 50% 56%;
-  transform: scale(1.42);
-  opacity: 0.13;
+/* ---------- Tile 1: VINTAGE NEWSPAPER DISPLAY AD (t-hero / t-ad) ---------- */
+.t-hero.t-ad {
+  padding: clamp(7px, 0.72vw, 12px);
+  background: var(--tile);
+}
+.t-hero.t-ad:hover { background: var(--tile); }
+
+.ad-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: clamp(8px, 1vh, 14px);
+  padding: clamp(14px, 1.45vw, 24px) clamp(18px, 2.2vw, 34px);
+  background: #f5f1e7;
+  border: 2px solid #1a1917;
+  box-shadow: inset 0 0 0 4px #f5f1e7, inset 0 0 0 5px #1a1917;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.t-hero.t-ad:hover .ad-frame {
+  background: #f9f6ee;
+  box-shadow: inset 0 0 0 4px #f9f6ee, inset 0 0 0 5px #1a1917;
+}
+
+/* Crisp letterpress corner blocks between outer & inner border rules */
+.ad-corner {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #1a1917;
   pointer-events: none;
-  transition: transform 0.6s ease, opacity 0.4s ease;
 }
-.t-book:hover .tile-bg-photo { transform: scale(1.48); opacity: 0.18; }
-.t-book > :not(.tile-bg-photo) { position: relative; z-index: 1; }
-.t-book .label { color: color-mix(in srgb, var(--text) 78%, transparent); }
-.t-book h3 { color: var(--text); }
-.t-book:hover h3 { color: var(--purple); }
-.t-book p:not(.label) { color: color-mix(in srgb, var(--text) 84%, transparent); }
-.t-book .tags span { color: color-mix(in srgb, var(--text) 78%, transparent); }
+.ad-corner.tl { top: 0; left: 0; }
+.ad-corner.tr { top: 0; right: 0; }
+.ad-corner.bl { bottom: 0; left: 0; }
+.ad-corner.br { bottom: 0; right: 0; }
 
-/* ---------- Footer (only shown when the page scrolls) ---------- */
-.site-footer { display: none; color: var(--muted); font-family: var(--font-display); font-style: italic; }
+/* Top announcement micro-slug + inverted ink ribbon flanked by double rules */
+.ad-top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.55vh, 7px);
+  flex-shrink: 0;
+}
 
-/* ================= Tablet ================= */
+.ad-notice {
+  font-family: var(--font-kicker);
+  font-size: clamp(0.62rem, 0.42vw + 0.24vh, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.ad-ribbon {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+.ad-ribbon::before,
+.ad-ribbon::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 4px;
+  border-top: 1px solid #1a1917;
+  border-bottom: 1px solid #1a1917;
+}
+
+.ad-ribbon-badge {
+  flex: 0 0 auto;
+  padding: 3px 16px 2px;
+  background: #1a1917;
+  color: #f5f1e7;
+  font-family: var(--font-kicker);
+  font-weight: 700;
+  font-size: clamp(0.76rem, 0.6vw + 0.32vh, 0.96rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Centerpiece single-column pitch + ornamental divider + monumental poster headline */
+.ad-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.hero-lead {
+  max-width: 47ch;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font-text);
+  font-size: calc(clamp(0.84rem, 0.55vw + 0.42vh, 1.05rem) * var(--text-scale));
+  line-height: 1.48;
+  color: #262421;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero-link {
+  color: #141311;
+  font-weight: 600;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 3px;
+  text-decoration-color: #1a1917;
+  transition: background-color 0.16s, color 0.16s;
+}
+.hero-link:hover {
+  background: #1a1917;
+  color: #f5f1e7;
+  text-decoration-color: transparent;
+}
+
+.hl {
+  font-style: italic;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hero-lead .hl {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ad-rule {
+  width: min(46%, 210px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(8px, 1.15vh, 16px) auto;
+  color: #1a1917;
+  flex-shrink: 0;
+}
+.ad-rule::before,
+.ad-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(26, 25, 23, 0.45);
+}
+.ad-rule span {
+  font-size: 0.54rem;
+  line-height: 1;
+}
+
+/* Monumental Upright Print-Ad Display Headline */
+.t-hero h1 {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  text-transform: none;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 19ch;
+  font-size: calc(clamp(1.56rem, 2.3vw + 1.65vh, 3.45rem) * var(--display-scale));
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #141311;
+  margin: 0 auto;
+}
+.t-hero h1 em {
+  font-style: italic;
+  font-weight: 700;
+  color: #141311;
+}
+.t-hero h1 .hl {
+  font-style: italic;
+  font-weight: 700;
+  border-bottom: 3px double #1a1917;
+  padding-bottom: 0.02em;
+}
+
+/* Classic Print-Ad 3-Column Ruled Footer / Feature Box */
+.ad-coupon {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: clamp(4px, 0.6vh, 10px);
+  border: 1px solid #1a1917;
+  border-top: 2px solid #1a1917;
+  background: rgba(235, 231, 221, 0.46);
+}
+
+.ad-coupon-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  padding: 0 11px;
+  background: #f5f1e7;
+  font-family: var(--font-kicker);
+  font-weight: 700;
+  font-size: clamp(0.64rem, 0.45vw + 0.25vh, 0.78rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1a1917;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.t-hero.t-ad:hover .ad-coupon-label { background: #f9f6ee; }
+
+.ad-coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ad-coupon-grid span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: clamp(8px, 0.95vh, 13px) 6px clamp(6px, 0.75vh, 10px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.92rem, 0.88vw + 0.52vh, 1.35rem);
+  line-height: 1.12;
+  color: #141311;
+}
+.ad-coupon-grid span + span {
+  border-left: 1px solid rgba(26, 25, 23, 0.36);
+}
+.ad-coupon-grid small {
+  font-family: var(--font-text);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(0.56rem, 0.35vw + 0.2vh, 0.66rem);
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.btn {
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.btn-text { border-bottom: 1px solid var(--text); padding-bottom: 2px; }
+.btn-text:hover { opacity: 0.72; }
+
+/* ---------- Tile 2: OPINION & WRITINGS (t-blog) ---------- */
+.t-blog { background: #ece8de; color: var(--text); }
+.t-blog:hover { background: var(--tile-hover); }
+.t-blog > * { flex-shrink: 0; }
+
+.blog-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(clamp(1.06rem, 0.94vw + 0.78vh, 1.72rem) * var(--display-scale));
+  line-height: 1.15;
+  color: var(--text);
+  padding-bottom: 0.38em;
+  border-bottom: 1px solid rgba(26, 25, 23, 0.24);
+  margin-bottom: 0.4em;
+}
+.blog-heading em { color: var(--text); }
+
+.sub-label {
+  margin-top: auto;
+  margin-bottom: 0.2em;
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.blog-list { display: flex; flex-direction: column; }
+.blog-list li { border-top: 1px solid rgba(26, 25, 23, 0.18); }
+.blog-list li:first-child { border-top: 0; }
+.blog-list a { display: flex; align-items: baseline; gap: 10px; padding: 0.42em 0; }
+.blog-list .num {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: var(--text-min);
+}
+.blog-list .blog-item-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.blog-list h3 {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: var(--text-min);
+  line-height: 1.24;
+  color: var(--text);
+}
+.blog-list .ext-note {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.blog-list a:hover h3 { text-decoration: underline; text-underline-offset: 2px; }
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.blog-tags span::before { content: "· "; color: var(--muted); }
+.blog-snippets h3 { font-style: italic; }
+
+.blog-all {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.6em;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.88rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  color: var(--text);
+  border-bottom: 1px solid var(--text);
+}
+
+/* ---------- Tile 3: IN BRIEF · CURRENTLY (t-avail) ---------- */
+.t-avail { justify-content: flex-start; }
+.now-list {
+  margin-top: 0.15em;
+  font-family: var(--font-text);
+  font-size: clamp(0.86rem, 0.72vw + 0.48vh, 1.22rem);
+  line-height: 1.26;
+  color: var(--text);
+}
+.now-list li {
+  position: relative;
+  padding: 0.34em 0 0.34em 1.05em;
+  border-bottom: 1px dotted rgba(26, 25, 23, 0.28);
+}
+.now-list li:last-child { border-bottom: 0; }
+.now-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  transition: transform 0.18s;
+}
+.now-list li:hover::before { transform: translateX(2px); }
+.now-list a { display: block; font-weight: 500; }
+.now-list a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.now-list i { font-style: italic; color: var(--text); }
+
+/* ---------- Tile 4: CORRESPONDENCE NOTICE BOX (t-contact) ---------- */
+.t-contact {
+  justify-content: space-between;
+  background: #ebe6db;
+  color: var(--text);
+}
+.t-contact:hover { background: #f2ede2; }
+.t-contact::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(26, 25, 23, 0.32);
+  pointer-events: none;
+}
+.t-contact > * { position: relative; z-index: 1; }
+.t-contact h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(clamp(1.3rem, 1.4vw + 0.9vh, 2.35rem) * var(--display-scale));
+  line-height: 1.05;
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: clamp(8px, 0.95vw, 14px) clamp(10px, 1.1vw, 17px);
+}
+.contact-links a {
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 2vw + 0.85vh, 35px);
+  height: clamp(26px, 2vw + 0.85vh, 35px);
+  color: var(--text);
+  border: 1px solid rgba(26, 25, 23, 0.35);
+  background: var(--tile);
+  transition: background 0.16s, color 0.16s, transform 0.16s;
+}
+.contact-links svg { width: 60%; height: 60%; fill: currentColor; }
+.contact-links a:hover {
+  background: var(--text);
+  color: var(--tile);
+  transform: translateY(-2px);
+}
+
+/* ---------- Tile 5: FRONT-PAGE PHOTOGRAPH (t-personal) ---------- */
+.t-personal {
+  justify-content: space-between;
+  color: #f4f1ea;
+  background: #1a1917;
+}
+.t-personal:hover { background: #1a1917; }
+.personal-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 32%;
+  filter: contrast(1.02);
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+.t-personal:hover .personal-photo {
+  transform: scale(1.04);
+  filter: contrast(1.06);
+}
+.t-personal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(22, 21, 19, 0.86) 0%,
+    rgba(22, 21, 19, 0.24) 38%,
+    rgba(22, 21, 19, 0.04) 72%,
+    rgba(22, 21, 19, 0.24) 100%
+  );
+}
+.t-personal > :not(.personal-photo) { position: relative; z-index: 2; }
+.t-personal .np-kicker { border-bottom-color: rgba(244, 241, 234, 0.25); }
+.t-personal .np-flag {
+  background: rgba(22, 21, 19, 0.76);
+  color: #f4f1ea;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+}
+.t-personal .np-kicker-note { color: rgba(244, 241, 234, 0.82); }
+
+.personal-caption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(clamp(1.08rem, 0.98vw + 0.88vh, 1.8rem) * var(--display-scale));
+  line-height: 1.12;
+  color: #f4f1ea;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.personal-caption em { color: #f4f1ea; }
+.personal-caption::after { content: " ↗"; font-style: normal; font-size: 0.72em; color: #e6e0d2; }
+
+/* ---------- Bottom Row Broadsheet Columns (Featured, Book, Film) ---------- */
+.proj .num { display: none; }
+.proj h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(clamp(0.98rem, 0.92vw + 0.72vh, 1.56rem) * var(--display-scale));
+  line-height: 1.14;
+  margin: 0.08em 0 0.32em;
+  color: var(--text);
+}
+.proj h3 em { font-style: italic; color: var(--text); }
+.proj:hover h3 { text-decoration: underline; text-underline-offset: 2px; }
+.proj p:not(.label):not(.np-kicker-note) {
+  font-size: calc(clamp(0.78rem, 0.46vw + 0.38vh, 0.96rem) * var(--text-scale));
+  line-height: 1.45;
+  color: #2e2c29;
+}
+.proj .tags {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.proj .tags span {
+  font-family: var(--font-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 2px;
+  border-top: 1px solid rgba(26, 25, 23, 0.28);
+  color: var(--muted);
+}
+
+.t-p1 { background: #efebe2; }
+.t-p1:hover { background: var(--tile-hover); }
+
+/* Book project tile */
+.t-book { background: var(--tile); color: var(--text); }
+.t-book:hover { background: var(--tile-hover); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: none;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-style: italic;
+}
+
+/* ================= Tablet (≤ 1024px) ================= */
 @media (max-width: 1024px) {
-  /* Release the fixed-height chain: with a definite container height and
-     negative free space, auto rows never grow past their minimum and tiles
-     overlap. Let the page flow and scroll instead. */
   html, body { height: auto; }
   body { min-height: 100dvh; }
   main { flex: none; display: block; min-height: 0; }
@@ -339,58 +915,41 @@ main { flex: 1 1 auto; min-height: 0; padding: var(--pad); display: flex; }
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: none;
     grid-auto-rows: minmax(150px, auto);
-    min-height: calc(100dvh - 72px); /* still fill the first screen */
+    min-height: calc(100dvh - 110px);
   }
-  .t-hero    { grid-column: 1 / 7; grid-row: auto; min-height: 44dvh; }
+  .t-hero    { grid-column: 1 / 7; grid-row: auto; min-height: 40dvh; }
   .t-avail   { grid-column: 1 / 3; grid-row: auto; }
   .t-contact { grid-column: 3 / 7; grid-row: auto; }
   .t-blog    { grid-column: 1 / 7; grid-row: auto; }
-  .t-about   { grid-column: 1 / 4; grid-row: auto; }
+  .t-about   { grid-column: 1 / 4; grid-row: auto; min-height: 220px; }
   .t-p1      { grid-column: 4 / 7; grid-row: auto; }
   .t-p2      { grid-column: 1 / 4; grid-row: auto; }
   .t-p3      { grid-column: 4 / 7; grid-row: auto; }
-  .tile p { overflow: visible; }
-  .proj p:not(.label) { display: block; -webkit-line-clamp: none; }
-  .tile { padding: 24px 22px; }
-  .masthead-meta { display: none; }
-  /* auto-margins only space things out in the fixed-height desktop grid */
-  .sub-label { margin-top: 1.4em; }
-  .blog-heading { margin-bottom: 0.2em; }
-  .blog-all { margin-top: 1.4em; }
-  .contact-links { margin-top: 1.4em; }
-  .now-list { margin-top: 0.8em; }
-  .now-list li + li { margin-top: 0.8em; }
-  .t-personal, .t-book { min-height: 300px; }
-  .t-featured p, .proj p { margin-top: 0.4em; }
-  .proj .tags { padding-top: 18px; }
-  .site-footer { display: block; text-align: center; padding: 0 16px 20px; font-size: var(--text-min); }
+  .np-edition-bar { display: none; }
+  .site-footer { display: block; text-align: center; padding: 6px var(--pad) 24px; font-size: 0.88rem; }
 }
 
-/* ================= Phone ================= */
+/* ================= Phone (≤ 600px) ================= */
 @media (max-width: 600px) {
-  :root { --text-min: calc(clamp(0.95rem, 4.5vw, 1.25rem) * var(--display-scale)); }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(120px, auto); }
-  .t-hero    { grid-column: 1 / 3; min-height: 0; padding-top: 6.5rem; padding-bottom: 2.2rem; }
-  .tile { padding: 28px 22px; }
-  .site-header { padding: 14px 0 10px; }
-  .nav { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; }
-  .nav-links a { font-size: clamp(0.72rem, 3.2vw, 0.84rem); letter-spacing: 0.11em; }
-  main { padding: 14px; }
-  .label { margin-bottom: 0.9em; }
-  .hero-lead { margin-bottom: 1.2em; }
-  .t-hero h1 { margin-bottom: 0.45em; }
-  .hero-through { margin-top: 0.4em; row-gap: 0.3em; }
-  .blog-list a { padding: 0.6em 0; }
-  .contact-links { gap: 16px 20px; }
-  .contact-links a { width: 40px; height: 40px; }
-  .t-personal, .t-book { min-height: 340px; }
-  .site-footer { padding: 8px 16px 28px; }
-  .t-avail, .t-blog, .t-contact, .t-about, .t-p1, .t-p2, .t-p3 { grid-column: 1 / 3; }
-  /* width-only type scale: vh-based sizes get too big on tall narrow screens */
-  .t-hero h1 { font-size: calc(clamp(1.8rem, 9vw, 2.8rem) * var(--display-scale)); overflow-wrap: break-word; }
-  .t-hero .big-letter { font-size: clamp(6rem, 34vw, 10rem); top: -0.22em; }
-  .tile h2 { font-size: calc(clamp(1.1rem, 5.5vw, 1.6rem) * var(--display-scale)); }
-  .tile h3 { font-size: var(--text-min); }
-  .tile p { font-size: max(var(--text-min), calc(clamp(0.8rem, 3.6vw, 0.95rem) * var(--text-scale))); }
+  :root { --pad: 12px; }
+  .np-flagplate { grid-template-columns: 1fr; gap: 6px; text-align: center; }
+  .np-ear { justify-self: center; padding: 5px 10px; font-size: 0.72rem; }
+  .np-ear-right { justify-self: center; max-width: none; }
+  .np-ear-right span { text-align: center; }
+  .np-dateline { justify-content: center; text-align: center; gap: 6px 12px; }
+  .nav { grid-template-columns: 1fr; text-align: center; gap: 6px; }
+  .nav-left { justify-content: center; }
+  .nav-links { justify-content: center; gap: 6px 14px; }
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .t-hero, .t-avail, .t-contact, .t-blog, .t-about, .t-p1, .t-p2, .t-p3 {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+  .t-about { min-height: 240px; }
+  .ad-frame { padding: 14px 14px 16px; gap: 12px; }
+  .t-hero h1 { font-size: clamp(1.6rem, 7vw, 2.3rem); }
+  .ad-coupon-grid span { font-size: clamp(0.86rem, 3.6vw, 1.05rem); padding: 9px 4px 7px; }
 }

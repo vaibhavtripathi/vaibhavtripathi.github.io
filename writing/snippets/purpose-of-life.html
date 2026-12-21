@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Purpose of life — Vaibhav Tripathi</title>
   <meta name="description" content="A snippet by Vaibhav Tripathi." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../post.css" />
   <link rel="stylesheet" href="../../snippet.css" />
@@ -16,17 +16,27 @@
 <body class="is-snippet">
   <header class="site-header">
     <nav class="nav">
+      <div class="nav-left">
+        <a href="../../">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">Snippets</span>
+      </div>
       <a href="../../" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
         <li><a href="../../personal/">Personal</a></li>
-        <li><a href="../../writing/">Writing</a></li>
+        <li><a href="../../writing/" aria-current="page">Writing</a></li>
         <li><a href="../../projects/">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION B &middot; SNIPPETS</span></span>
+      <span class="np-edition-bar"><span id="npDate">ONLINE EDITION</span></span>
+      <span class="np-edition-bar"><span>Brief Dispatch</span></span>
+    </div>
   </header>
 
   <main>
-    <div class="sn-stage" id="snStage" data-slug="purpose-of-life" data-title="Purpose of life" data-date-nice="" data-prev-href="world-of-humans.html" data-prev-title="The world of humans" data-next-href="why-do-we-crave-meaning.html" data-next-title="Why do we crave meaning?" data-back-href="../#snippets">
+    <div class="sn-stage" id="snStage" data-slug="purpose-of-life" data-title="Purpose of life" data-date-nice="29 Nov 2026" data-prev-href="" data-prev-title="" data-next-href="" data-next-title="" data-back-href="../#snippets">
       <div class="sn-deck-wrap">
         <div class="sn-progress" id="snProgress" role="tablist" aria-label="Snippet frames"></div>
         <div class="sn-viewport" role="region" aria-roledescription="carousel" aria-label="Purpose of life">
@@ -41,9 +51,9 @@
 
       <div class="sn-meta-bar">
         <div class="sn-meta-links">
-          <a href="world-of-humans.html">&larr; Prev</a>
+          
           <a href="../#snippets">All snippets</a>
-          <a href="why-do-we-crave-meaning.html">Next &rarr;</a>
+          
         </div>
         <button type="button" class="sn-mode-btn" id="snModeToggle">Read all</button>
       </div>
@@ -85,14 +95,14 @@ Not necessary, but useful.</p>
         </div>
 
         <nav class="post-nav" aria-label="More snippets">
-          <a class="" href="world-of-humans.html">
+          <span class="">
           <p class="label">Previous</p>
-          <h3 class="serif">The world of humans</h3>
-        </a>
-          <a class="next" href="why-do-we-crave-meaning.html">
+          <h3 class="serif" style="color: var(--muted)">&mdash;</h3>
+        </span>
+          <span class="next">
           <p class="label">Next</p>
-          <h3 class="serif">Why do we crave meaning?</h3>
-        </a>
+          <h3 class="serif" style="color: var(--muted)">&mdash;</h3>
+        </span>
         </nav>
         <p class="post-back"><a class="btn btn-text" href="../#snippets">All snippets</a></p>
       </article>
@@ -104,7 +114,10 @@ Not necessary, but useful.</p>
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const __now = new Date();
+    document.getElementById('year').textContent = __now.getFullYear();
+    const __d = document.getElementById('npDate');
+    if (__d) __d.textContent = __now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
   </script>
   <script src="../../snippet.js" defer></script>
 </body>

@@ -11,27 +11,27 @@
 ================================================================== */
 
 body.is-book {
-  --bk-desk: #e7e0d3;
-  --bk-desk-edge: #d9cfbd;
-  --bk-cloth: #2a183b;
-  --bk-cloth-hi: #392150;
-  --bk-foil: rgba(242, 197, 61, 0.36);
-  --bk-paper: #faf6ee;
-  --bk-paper-edge: #f0e9db;
-  --bk-ink: #1e1824;
-  --bk-ink-soft: #635a6d;
-  --bk-accent: #4b1f82;
-  --bk-ornament: #8d753d;
-  --bk-rule: rgba(30, 24, 36, 0.16);
-  --bk-stack-light: #f4ede0;
-  --bk-stack-dark: #cec3b0;
-  --bk-ribbon: #6c1e3c;
-  --bk-ribbon-edge: rgba(242, 197, 61, 0.55);
-  --bk-gutter-deep: rgba(27, 18, 38, 0.14);
-  --bk-gutter-mid: rgba(27, 18, 38, 0.045);
-  --bk-highlight: rgba(255, 255, 255, 0.58);
-  --bk-ctrl-bg: rgba(250, 246, 238, 0.82);
-  --bk-ctrl-line: rgba(30, 24, 36, 0.14);
+  --bk-desk: #ebe7dd;
+  --bk-desk-edge: #ded8ca;
+  --bk-cloth: #1e1d1b;
+  --bk-cloth-hi: #2d2b28;
+  --bk-foil: rgba(232, 224, 206, 0.36);
+  --bk-paper: #f4f0e6;
+  --bk-paper-edge: #eae4d6;
+  --bk-ink: #1a1917;
+  --bk-ink-soft: #5a5650;
+  --bk-accent: #1a1917;
+  --bk-ornament: #5a5650;
+  --bk-rule: rgba(26, 25, 23, 0.22);
+  --bk-stack-light: #efeae0;
+  --bk-stack-dark: #c9c2b2;
+  --bk-ribbon: #2b2926;
+  --bk-ribbon-edge: rgba(235, 228, 212, 0.45);
+  --bk-gutter-deep: rgba(22, 21, 19, 0.16);
+  --bk-gutter-mid: rgba(22, 21, 19, 0.05);
+  --bk-highlight: rgba(255, 255, 255, 0.45);
+  --bk-ctrl-bg: rgba(244, 240, 230, 0.90);
+  --bk-ctrl-line: rgba(26, 25, 23, 0.24);
   --bk-font-size: 1.03rem;
   --bk-line-height: 1.66;
 
@@ -1168,12 +1168,12 @@ body.is-book:not(.book-ready) .book-controls {
   margin: 0.35em 0 0.25em 1.2em;
 }
 .book-toc-sub-title {
-  font-family: var(--font-text);
-  font-size: 0.78rem;
+  font-family: var(--font-kicker);
+  font-size: 0.84rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 500;
-  color: var(--purple);
+  font-weight: 700;
+  color: var(--text);
   margin: 0 0 0.15em;
 }
 .book-toc-items {
@@ -1206,13 +1206,15 @@ body.is-book:not(.book-ready) .book-controls {
 }
 .book-toc-items .draft {
   flex: 0 0 auto;
-  font-size: 0.72rem;
+  font-family: var(--font-kicker);
+  font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  padding: 0.22em 0.58em;
-  font-weight: 500;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid rgba(26, 25, 23, 0.36);
+  padding: 0.16em 0.54em;
+  font-weight: 700;
 }
 .book-toc-items .toc-date {
   flex: 0 0 auto;

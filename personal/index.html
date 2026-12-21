@@ -3,25 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal — Vaibhav Tripathi</title>
+  <title>Personal Magazine — Vaibhav Tripathi</title>
   <meta name="description" content="Personal magazine pages by Vaibhav Tripathi — Life and Laughter, software engineer, thinker, aspiring writer, and notes from a lived life." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../magazine.css" />
 </head>
 <body class="is-magazine">
   <header class="site-header">
     <nav class="nav">
-      <a href="../" class="brand">Vaibhav Tripathi</a>
+      <div class="nav-left">
+        <a href="../">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">Sunday Supplement</span>
+      </div>
+      <a href="../" class="mg-sup-brand">
+        <span class="brand">Vaibhav Tripathi</span>
+        <span class="mg-sup-sub">Magazine</span>
+      </a>
       <ul class="nav-links">
         <li><a href="./" aria-current="page">Personal</a></li>
         <li><a href="../writing/">Writing</a></li>
         <li><a href="../projects/">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION 6 &middot; PERSONAL</span></span>
+      <nav class="mg-jump-bar" aria-label="Jump to personal sheet">
+        <span class="mg-jump-lbl">Jump to sheet:</span>
+        <a href="#intro" class="is-active">01 Intro</a>
+        <a href="#life-and-laughter">02 Life &amp; Laughter</a>
+        <a href="#software-engineer-thinker-aspiring-writer">03 Three Hats</a>
+        <a href="#field-notes">04 Field Notes</a>
+      </nav>
+      <span class="np-edition-bar"><span id="npDate">SUNDAY EDITION</span></span>
+    </div>
   </header>
 
   <main>
@@ -41,12 +60,12 @@
       ============================================================ -->
       <article class="mg-a4" id="intro" aria-label="Personal magazine page 1">
         <header class="mg-head">
-          <span><strong>Personal</strong> &middot; Living Issue</span>
-          <em>Vaibhav Tripathi</em>
+          <span><strong>Vaibhav Tripathi Magazine</strong> &middot; Living Issue</span>
+          <em>Personal Notebook</em>
         </header>
 
         <div class="mg-opener">
-          <p class="label">Personal Notebook &middot; Collected Pages</p>
+          <p class="label">Page 01 &middot; Personal Notebook</p>
           <h1 class="serif">Notes from a <em>lived</em> life.</h1>
           <p class="mg-standfirst">
             Away from systems diagrams and work calendars—family tables, quiet convictions, small joys, and the ordinary moments that give days their real <span class="hl">weight</span>.
@@ -56,7 +75,7 @@
         <div class="mg-flow">
           <!-- Floated left: Issue Contents jumping straight to each A4 section -->
           <aside class="mg-float-box is-soft" aria-label="In this personal issue">
-            <h2 class="mg-box-head">In These Pages</h2>
+            <h2 class="mg-box-head">In This Issue</h2>
             <ol class="mg-toc-list">
               <li>
                 <a href="#intro">
@@ -105,28 +124,27 @@
             These linked pages exist to hold the warmer half of the picture. If my <a href="../writing/">essays and snippets</a> are where ideas get sharpened, and my <a href="../projects/why-am-i-writing-a-book.html">book project</a> is where they assemble into a playbook, this magazine is simply where life shows up unhurried—photographs, small reflections, and notes worth keeping.
           </p>
 
-          <!-- Floated right with circular shape-outside: Personal Lens Diagram -->
+          <!-- Floated right with circular shape-outside: NYT Monochrome Lens Diagram -->
           <figure class="mg-fig mg-float-orbit">
             <svg viewBox="0 0 340 340" role="img" aria-label="Three ways of experiencing the world: Conversations, Science, and Art surrounding Humans">
-              <circle cx="170" cy="170" r="152" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
-              <circle cx="170" cy="170" r="112" fill="none" stroke="var(--purple)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <circle cx="170" cy="170" r="54" fill="var(--purple)" stroke="var(--yellow)" stroke-width="2"/>
+              <circle cx="170" cy="170" r="152" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"/>
+              <circle cx="170" cy="170" r="112" fill="none" stroke="#2b2926" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="170" y1="58" x2="76" y2="226" stroke="#2b2926" stroke-width="1"/>
+              <line x1="170" y1="58" x2="264" y2="226" stroke="#2b2926" stroke-width="1"/>
+              <line x1="76" y1="226" x2="264" y2="226" stroke="#2b2926" stroke-width="1"/>
 
-              <line x1="170" y1="58" x2="76" y2="226" stroke="var(--line)" stroke-width="1.2"/>
-              <line x1="170" y1="58" x2="264" y2="226" stroke="var(--line)" stroke-width="1.2"/>
-              <line x1="76" y1="226" x2="264" y2="226" stroke="var(--line)" stroke-width="1.2"/>
+              <circle cx="170" cy="170" r="54" fill="#1a1917"/>
+              <text x="170" y="165" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#dcd5c5">World of</text>
+              <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="16" fill="#f3efe6">Humans</text>
 
-              <text x="170" y="165" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12" fill="var(--yellow)">World of</text>
-              <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="500" font-size="16" fill="var(--on-purple)">Humans</text>
+              <circle cx="170" cy="58" r="42" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
+              <text x="170" y="62" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#1a1917">Conversations</text>
 
-              <circle cx="170" cy="58" r="42" fill="var(--yellow)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="170" y="62" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="11.5" fill="var(--on-yellow)">Conversations</text>
+              <circle cx="76" cy="226" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
+              <text x="76" y="230" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="13" fill="#1a1917">Science</text>
 
-              <circle cx="76" cy="226" r="36" fill="var(--tile)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="76" y="230" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--text)">Science</text>
-
-              <circle cx="264" cy="226" r="36" fill="var(--tile)" stroke="var(--text)" stroke-width="1.2"/>
-              <text x="264" y="230" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="13" fill="var(--text)">Art</text>
+              <circle cx="264" cy="226" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
+              <text x="264" y="230" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="13" fill="#1a1917">Art</text>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 1 &middot; The Lens</strong> Experiencing and understanding the human world through three lifelong doors.
@@ -192,32 +210,37 @@
             We are remarkably quick to treat laughter as an intermission—something pleasant you indulge in once the serious business of building, climbing, and proving yourself is finally out of the way. Yet look back over any honest decade of your own memory, and notice what actually survives in full color. Rarely is it the exact title on a business card or the applause after a milestone; almost always, it is an unguarded evening where nobody was keeping score.
           </p>
 
-          <!-- Floated left: Fig. 2 Editorial Chart — Two Scoreboards -->
+          <!-- Floated left: Fig. 2 NYT Graphics Desk Hatched Monochrome Chart -->
           <figure class="mg-fig mg-float-chart-left">
             <svg viewBox="0 0 330 190" role="img" aria-label="Editorial chart contrasting what society measures versus what memory actually keeps">
-              <text x="0" y="14" font-family="var(--font-display)" font-size="10" letter-spacing="1.6" font-weight="600" fill="var(--purple)">WHAT WE CHASE VS. WHAT STAYS</text>
-              <line x1="0" y1="22" x2="330" y2="22" stroke="var(--text)" stroke-width="1"/>
+              <defs>
+                <pattern id="nytHatchScore" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="5" stroke="#5a5650" stroke-width="1.3"/>
+                </pattern>
+              </defs>
+              <text x="0" y="14" font-family="var(--font-kicker)" font-size="12" letter-spacing="1.6" font-weight="700" fill="#161513">WHAT WE CHASE VS. WHAT STAYS</text>
+              <line x1="0" y1="22" x2="330" y2="22" stroke="#161513" stroke-width="1"/>
 
-              <rect x="0" y="32" width="10" height="7" fill="var(--line)"/>
-              <text x="15" y="39" font-family="var(--font-display)" font-size="9.5" fill="var(--muted)">External scoreboard</text>
-              <rect x="132" y="32" width="10" height="7" fill="var(--purple)"/>
-              <text x="147" y="39" font-family="var(--font-display)" font-size="9.5" fill="var(--text)">Lived fulfillment</text>
+              <rect x="0" y="32" width="11" height="7" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
+              <text x="16" y="39" font-family="var(--font-text)" font-size="9.5" fill="#5a5650">External scoreboard</text>
+              <rect x="136" y="32" width="11" height="7" fill="#1a1917"/>
+              <text x="152" y="39" font-family="var(--font-text)" font-size="9.5" fill="#161513">Lived fulfillment</text>
 
-              <text x="0" y="66" font-family="var(--font-display)" font-size="11" fill="var(--text)">Grand milestones</text>
-              <rect x="122" y="56" width="176" height="8" fill="var(--line)"/>
-              <rect x="122" y="67" width="68" height="8" fill="var(--purple)"/>
+              <text x="0" y="66" font-family="var(--font-text)" font-size="11" fill="#161513">Grand milestones</text>
+              <rect x="122" y="56" width="176" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
+              <rect x="122" y="67" width="68" height="8" fill="#1a1917"/>
 
-              <text x="0" y="102" font-family="var(--font-display)" font-size="11" fill="var(--text)">Shared laughter</text>
-              <rect x="122" y="92" width="38" height="8" fill="var(--line)"/>
-              <rect x="122" y="103" width="194" height="8" fill="var(--purple)"/>
+              <text x="0" y="102" font-family="var(--font-text)" font-size="11" fill="#161513">Shared laughter</text>
+              <rect x="122" y="92" width="38" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
+              <rect x="122" y="103" width="194" height="8" fill="#1a1917"/>
 
-              <text x="0" y="138" font-family="var(--font-display)" font-size="11" fill="var(--text)">Presence at table</text>
-              <rect x="122" y="128" width="46" height="8" fill="var(--line)"/>
-              <rect x="122" y="139" width="180" height="8" fill="var(--yellow)" stroke="var(--yellow-ink)" stroke-width="0.6"/>
+              <text x="0" y="138" font-family="var(--font-text)" font-size="11" fill="#161513">Presence at table</text>
+              <rect x="122" y="128" width="46" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
+              <rect x="122" y="139" width="180" height="8" fill="#1a1917"/>
 
-              <text x="0" y="174" font-family="var(--font-display)" font-size="11" fill="var(--text)">Borrowed status</text>
-              <rect x="122" y="164" width="160" height="8" fill="var(--line)"/>
-              <rect x="122" y="175" width="28" height="8" fill="var(--purple)"/>
+              <text x="0" y="174" font-family="var(--font-text)" font-size="11" fill="#161513">Borrowed status</text>
+              <rect x="122" y="164" width="160" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
+              <rect x="122" y="175" width="28" height="8" fill="#1a1917"/>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 2 &middot; Two Scoreboards</strong> The quiet gap between what looks impressive on paper and what feels unmistakably alive.
@@ -228,7 +251,7 @@
             Achievement has its place—building things that work, learning hard crafts, stretching what you thought you could do. None of that requires grimness. The trouble begins only when we start believing that joy must be deferred until we become sufficiently important, as though lightness were a luxury reserved for the finish line.
           </p>
 
-          <!-- Floated right: Ruled editorial pull quote -->
+          <!-- Floated right: Double-ruled NYT pull quote -->
           <figure class="mg-pullquote">
             <blockquote>
               &ldquo;Life and laughter are an indistinguishable part of a life well lived.&rdquo;
@@ -255,7 +278,6 @@
 
       <!-- ============================================================
            A4 PAGE 03 — SOFTWARE ENGINEER, THINKER, ASPIRING WRITER
-           (Target of #software-engineer-thinker-aspiring-writer)
       ============================================================ -->
       <article class="mg-a4" id="software-engineer-thinker-aspiring-writer" aria-label="Magazine page 3 — Software engineer, thinker, aspiring writer">
         <header class="mg-head">
@@ -272,30 +294,26 @@
         </div>
 
         <div class="mg-flow">
-          <!-- Floated right with circular shape-outside: Fig. 3 Three Hats Venn Diagram -->
+          <!-- Floated right with circular shape-outside: NYT Monochrome Venn Diagram -->
           <figure class="mg-fig mg-float-orbit">
-            <svg viewBox="0 0 340 340" role="img" aria-label="Three overlapping circles showing Software Engineer, Thinker, and Aspiring Writer meeting at Craft and Curiosity">
-              <circle cx="170" cy="170" r="152" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+            <svg viewBox="0 0 340 340" role="img" aria-label="Three overlapping circles showing Software Engineer, Thinker, and Aspiring Writer meeting at One Voice">
+              <circle cx="170" cy="170" r="152" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"/>
+              <circle cx="170" cy="116" r="76" fill="#1a1917" fill-opacity="0.06" stroke="#1a1917" stroke-width="1.2"/>
+              <circle cx="122" cy="204" r="76" fill="#1a1917" fill-opacity="0.04" stroke="#1a1917" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <circle cx="218" cy="204" r="76" fill="#f3efe6" fill-opacity="0.65" stroke="#1a1917" stroke-width="1.2"/>
 
-              <!-- Three overlapping editorial circles -->
-              <circle cx="170" cy="116" r="76" fill="var(--purple-soft)" fill-opacity="0.72" stroke="var(--purple)" stroke-width="1.3"/>
-              <circle cx="122" cy="204" r="76" fill="var(--yellow)" fill-opacity="0.28" stroke="var(--yellow-ink)" stroke-width="1.2"/>
-              <circle cx="218" cy="204" r="76" fill="var(--tile)" fill-opacity="0.72" stroke="var(--text)" stroke-width="1.2"/>
+              <circle cx="170" cy="174" r="30" fill="#1a1917"/>
+              <text x="170" y="171" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="10.5" fill="#dcd5c5">One</text>
+              <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="11.5" fill="#f3efe6">Voice</text>
 
-              <!-- Center intersection medallion -->
-              <circle cx="170" cy="174" r="30" fill="var(--purple)" stroke="var(--yellow)" stroke-width="1.8"/>
-              <text x="170" y="171" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="10.5" fill="var(--yellow)">One</text>
-              <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="500" font-size="11.5" fill="var(--on-purple)">Voice</text>
+              <text x="170" y="80" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="#161513">Software</text>
+              <text x="170" y="96" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12.5" fill="#161513">Engineer</text>
 
-              <!-- Circle labels -->
-              <text x="170" y="80" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--purple)">Software</text>
-              <text x="170" y="96" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12.5" fill="var(--purple)">Engineer</text>
+              <text x="98" y="214" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="#161513">Thinker</text>
+              <text x="98" y="229" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="10.5" fill="#5a5650">why &amp; what if</text>
 
-              <text x="98" y="214" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--text)">Thinker</text>
-              <text x="98" y="229" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="10.5" fill="var(--muted)">why &amp; what if</text>
-
-              <text x="242" y="212" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="600" fill="var(--text)">Aspiring</text>
-              <text x="242" y="228" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="12.5" fill="var(--text)">Writer</text>
+              <text x="242" y="212" text-anchor="middle" font-family="var(--font-display)" font-size="13" font-weight="700" fill="#161513">Aspiring</text>
+              <text x="242" y="228" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12.5" fill="#161513">Writer</text>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 3 &middot; Three Hats</strong> Engineering tests whether an idea holds; thinking asks whether it matters; writing sees if it is true.
@@ -380,24 +398,24 @@
             By trade I write software; by habit I ask too many questions about how people think, choose, and find joy. Those two instincts turn out to feed each other more than you might expect. Engineering teaches clarity and honesty—whether a thing actually works—while philosophy, reading, and art keep reminding you that the most interesting truths rarely fit neatly into a spec.
           </p>
 
-          <!-- Floated right: Fig. 4 Rhythm Chart -->
+          <!-- Floated right: Fig. 4 Monochrome Rhythm Chart -->
           <figure class="mg-fig mg-float-chart-right">
             <svg viewBox="0 0 320 155" role="img" aria-label="Visual rhythm of current personal pursuits: Book writing, AI filmmaking, and exploring generative AI">
-              <text x="0" y="14" font-family="var(--font-display)" font-size="10" letter-spacing="1.6" font-weight="600" fill="var(--purple)">CURRENT CURIOSITIES</text>
-              <line x1="0" y1="22" x2="320" y2="22" stroke="var(--text)" stroke-width="1"/>
+              <text x="0" y="14" font-family="var(--font-kicker)" font-size="12" letter-spacing="1.6" font-weight="700" fill="#161513">CURRENT CURIOSITIES</text>
+              <line x1="0" y1="22" x2="320" y2="22" stroke="#161513" stroke-width="1"/>
 
-              <path d="M0 64 Q 40 42 80 64 T 160 64 T 240 64 T 320 64" fill="none" stroke="var(--purple)" stroke-width="1.8"/>
-              <path d="M0 98 Q 50 82 100 98 T 200 98 T 300 98 L 320 94" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <path d="M0 132 Q 45 120 90 132 T 180 132 T 270 132 T 320 132" fill="none" stroke="var(--yellow)" stroke-width="2.2"/>
+              <path d="M0 64 Q 40 42 80 64 T 160 64 T 240 64 T 320 64" fill="none" stroke="#1a1917" stroke-width="1.8"/>
+              <path d="M0 98 Q 50 82 100 98 T 200 98 T 300 98 L 320 94" fill="none" stroke="#5a5650" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <path d="M0 132 Q 45 120 90 132 T 180 132 T 270 132 T 320 132" fill="none" stroke="#2b2926" stroke-width="1.1" stroke-dasharray="1.5 2.5"/>
 
-              <circle cx="80" cy="64" r="4.5" fill="var(--purple)"/>
-              <text x="90" y="56" font-family="var(--font-display)" font-size="11.5" fill="var(--text)">Writing my first book</text>
+              <circle cx="80" cy="64" r="4.5" fill="#1a1917"/>
+              <text x="90" y="56" font-family="var(--font-text)" font-size="11.5" fill="#161513">Writing my first book</text>
 
-              <circle cx="100" cy="98" r="4.5" fill="var(--text)"/>
-              <text x="110" y="90" font-family="var(--font-display)" font-size="11.5" fill="var(--text)">AI films (story first, slop never)</text>
+              <circle cx="100" cy="98" r="4.5" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
+              <text x="110" y="90" font-family="var(--font-text)" font-size="11.5" fill="#161513">AI films (story first, slop never)</text>
 
-              <circle cx="90" cy="132" r="4.5" fill="var(--yellow)" stroke="var(--yellow-ink)" stroke-width="1"/>
-              <text x="100" y="124" font-family="var(--font-display)" font-size="11.5" fill="var(--text)">Generative AI &amp; human craft</text>
+              <circle cx="90" cy="132" r="4.5" fill="#5a5650"/>
+              <text x="100" y="124" font-family="var(--font-text)" font-size="11.5" fill="#161513">Generative AI &amp; human craft</text>
             </svg>
             <figcaption class="mg-fig-cap">
               <strong>Fig. 4 &middot; Current Seasons</strong> Three parallel creative tracks running alongside everyday family life.
@@ -416,7 +434,7 @@
             <span class="mg-companion-head">Continue Exploring</span>
             <a href="../projects/why-am-i-writing-a-book.html">
               <span>Why am I writing a book?</span>
-              <small>Project Magazine</small>
+              <small>Books Supplement</small>
             </a>
             <a href="../writing/snippets/purpose-of-life.html">
               <span>Purpose of life</span>
@@ -436,7 +454,7 @@
         <footer class="mg-foot">
           <a class="mg-foot-link" href="#software-engineer-thinker-aspiring-writer">&larr; Page 03 &middot; Three Hats</a>
           <span class="mg-foot-folio">04</span>
-          <a class="mg-foot-link" href="../">Back to Home &rarr;</a>
+          <a class="mg-foot-link" href="../">Back to Front Page &rarr;</a>
         </footer>
       </article>
 
@@ -448,12 +466,15 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const now = new Date();
+    document.getElementById('year').textContent = now.getFullYear();
+    const d = document.getElementById('npDate');
+    if (d) d.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
 
     // Auto-scroll smoothly to hash target section (e.g. #life-and-laughter, #software-engineer-thinker-aspiring-writer) + highlight arrival
     (() => {
       const pages = [...document.querySelectorAll('.mg-a4[id]')];
-      const links = [...document.querySelectorAll('#mgRail a[href^="#"]')];
+      const links = [...document.querySelectorAll('#mgRail a[href^="#"], .mg-jump-bar a[href^="#"]')];
 
       function setActive(id) {
         links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));

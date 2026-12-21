@@ -35,8 +35,15 @@
   let pendingSlug = null;
 
   // ---------------------------------------------------------------- view switch
+  const personalShell = $('personalShell');
+
   function updateHash() {
-    if (document.body.dataset.view !== 'write') {
+    const view = document.body.dataset.view;
+    if (view === 'personal') {
+      if (!location.hash.startsWith('#personal')) history.replaceState(null, '', '#personal');
+      return;
+    }
+    if (view !== 'write') {
       history.replaceState(null, '', location.pathname + location.search);
       return;
     }
@@ -49,10 +56,24 @@
     el.seg.querySelectorAll('button').forEach(b => b.classList.toggle('is-on', b.dataset.view === v));
     document.querySelectorAll('.a-top-actions').forEach(a => a.hidden = a.dataset.for !== v);
     el.shell.hidden = v !== 'write';
-    el.brandTitle.textContent = v === 'write' ? 'Writing' : 'Theme Lab';
-    el.brandSub.textContent = v === 'write' ? 'content/ · markdown → static pages' : 'index.html · live preview';
-    if (slugToOpen) pendingSlug = slugToOpen;
-    updateHash();
+    if (personalShell) personalShell.hidden = v !== 'personal';
+    if (v === 'write') {
+      el.brandTitle.textContent = 'Writing';
+      el.brandSub.textContent = 'content/ · markdown → static pages';
+    } else if (v === 'personal') {
+      el.brandTitle.textContent = 'Personal Magazine';
+      el.brandSub.textContent = 'personal/index.html · linked A4 pages';
+    } else {
+      el.brandTitle.textContent = 'Theme Lab';
+      el.brandSub.textContent = 'index.html · live preview';
+    }
+    if (v === 'write' && slugToOpen) pendingSlug = slugToOpen;
+    if (v === 'personal' && slugToOpen) {
+      history.replaceState(null, '', '#personal/' + encodeURIComponent(slugToOpen));
+    } else {
+      updateHash();
+    }
+    window.dispatchEvent(new CustomEvent('admin:view', { detail: { view: v, sub: slugToOpen || null } }));
     if (v === 'write') {
       if (!posts.length) loadList();
       else if (pendingSlug) { const s = pendingSlug; pendingSlug = null; openPost(s); }
@@ -628,6 +649,9 @@
   if (h === '#write' || h.startsWith('#write/')) {
     const slug = h.startsWith('#write/') ? decodeURIComponent(h.slice('#write/'.length)) : null;
     setView('write', slug);
+  } else if (h === '#personal' || h.startsWith('#personal/')) {
+    const pageId = h.startsWith('#personal/') ? decodeURIComponent(h.slice('#personal/'.length)) : null;
+    setView('personal', pageId);
   } else {
     setView('theme');
   }

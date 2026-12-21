@@ -19,6 +19,7 @@ Every create/update/delete rebuilds the site via site_build.py, so the
 public pages on disk are always in sync. Publish with `git push`.
 Local-only: never deploy this file's behaviour; GitHub Pages ignores it.
 """
+import base64
 import json
 import os
 import re
@@ -31,7 +32,30 @@ from urllib.parse import urlparse
 import site_build as sb
 
 ROOT = sb.ROOT
+PERSONAL_HTML = os.path.join(ROOT, "personal", "index.html")
+ASSETS_DIR = os.path.join(ROOT, "assets")
+ALLOWED_ASSET_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
+MAX_ASSET_BYTES = 12 * 1024 * 1024
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def list_assets():
+    if not os.path.isdir(ASSETS_DIR):
+        return []
+    out = []
+    for name in sorted(os.listdir(ASSETS_DIR)):
+        ext = os.path.splitext(name)[1].lower()
+        if ext in ALLOWED_ASSET_EXTS and os.path.isfile(os.path.join(ASSETS_DIR, name)):
+            out.append(name)
+    return out
+
+
+def clean_asset_filename(raw_name, fallback_ext=".jpg"):
+    base = os.path.basename(str(raw_name or "").strip())
+    stem, ext = os.path.splitext(base)
+    ext = ext.lower() if ext.lower() in ALLOWED_ASSET_EXTS else fallback_ext
+    stem = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-") or "image"
+    return f"{stem}{ext}"
 CHAPTER_FIELDS = ("chapter", "chapter_num", "section", "subsection", "topic", "book_title")
 FIELDS = ("title", "title_html", "status", "date", "pinned", "featured", "lede", "tags", "external_url", "external_label") + CHAPTER_FIELDS
 
@@ -187,6 +211,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     # ---- endpoints ----------------------------------------------------------
     def api_get(self, parts):
+        if parts == ["personal"]:
+            if not os.path.isfile(PERSONAL_HTML):
+                raise ApiError(404, "personal/index.html not found")
+            with open(PERSONAL_HTML, encoding="utf-8") as f:
+                html_text = f.read()
+            return self.send_json({"html": html_text, "assets": list_assets(), "href": "personal/"})
+        if parts == ["assets"]:
+            return self.send_json({"assets": list_assets()})
         m = sb.load_manifest()
         if parts == ["posts"]:
             return self.send_json(m)
@@ -236,6 +268,32 @@ class Handler(SimpleHTTPRequestHandler):
             next_p = siblings[idx + 1] if idx + 1 < len(siblings) else None
             return self.send_html(sb.render_post(post, idx + 1, prev_p, next_p, data.get("body", ""), root="/"))
 
+        if parts == ["assets"]:
+            data = self.read_json()
+            data_url = str(data.get("data_url") or "")
+            m = re.match(r"^data:image/([a-zA-Z0-9.+-]+);base64,(.+)$", data_url, flags=re.S)
+            if not m:
+                raise ApiError(400, "invalid image data URL")
+            mime_sub = m.group(1).lower()
+            ext_map = {"jpeg": ".jpg", "jpg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif", "svg+xml": ".svg"}
+            fallback_ext = ext_map.get(mime_sub, ".jpg")
+            try:
+                raw = base64.b64decode(m.group(2), validate=True)
+            except Exception:
+                raise ApiError(400, "invalid base64 image data")
+            if len(raw) > MAX_ASSET_BYTES:
+                raise ApiError(413, "image exceeds 12 MB limit")
+            fname = clean_asset_filename(data.get("filename"), fallback_ext)
+            os.makedirs(ASSETS_DIR, exist_ok=True)
+            with open(os.path.join(ASSETS_DIR, fname), "wb") as f:
+                f.write(raw)
+            return self.send_json({
+                "ok": True,
+                "filename": fname,
+                "path": f"../assets/{fname}",
+                "assets": list_assets(),
+            }, 201)
+
         if parts == ["build"]:
             written = sb.build()
             return self.send_json({"ok": True, "written": [os.path.relpath(w, ROOT) for w in written]})
@@ -243,6 +301,18 @@ class Handler(SimpleHTTPRequestHandler):
         raise ApiError(404, "unknown endpoint")
 
     def api_put(self, parts):
+        if parts == ["personal"]:
+            data = self.read_json()
+            html_text = data.get("html")
+            if not isinstance(html_text, str) or "<html" not in html_text or "mg-a4" not in html_text:
+                raise ApiError(400, "invalid personal magazine HTML payload")
+            os.makedirs(os.path.dirname(PERSONAL_HTML), exist_ok=True)
+            tmp_path = PERSONAL_HTML + ".tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                f.write(html_text.rstrip() + "\n")
+            os.replace(tmp_path, PERSONAL_HTML)
+            return self.send_json({"ok": True, "href": "personal/"})
+
         if len(parts) == 2 and parts[0] == "posts":
             data = self.read_json()
             m = sb.load_manifest()
@@ -292,8 +362,9 @@ def main():
     os.chdir(ROOT)
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"serving {ROOT}")
-    print(f"site   → http://localhost:{port}/")
-    print(f"admin  → http://localhost:{port}/admin.html#write")
+    print(f"site     → http://localhost:{port}/")
+    print(f"write    → http://localhost:{port}/admin.html#write")
+    print(f"personal → http://localhost:{port}/admin.html#personal")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

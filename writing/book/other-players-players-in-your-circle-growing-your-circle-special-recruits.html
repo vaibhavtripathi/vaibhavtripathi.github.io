@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Special recruits — Other players — Vaibhav Tripathi</title>
   <meta name="description" content="Other players · Players in your circle · Growing your circle · Special recruits — a book chapter by Vaibhav Tripathi." />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../post.css" />
   <link rel="stylesheet" href="../../book.css" />
@@ -16,17 +16,27 @@
 <body class="is-book">
   <header class="site-header">
     <nav class="nav">
+      <div class="nav-left">
+        <a href="../../">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">Books</span>
+      </div>
       <a href="../../" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
         <li><a href="../../personal/">Personal</a></li>
-        <li><a href="../../writing/">Writing</a></li>
+        <li><a href="../../writing/" aria-current="page">Writing</a></li>
         <li><a href="../../projects/">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION B &middot; BOOKS</span></span>
+      <span class="np-edition-bar"><span id="npDate">ONLINE EDITION</span></span>
+      <span class="np-edition-bar"><span>Other players</span></span>
+    </div>
   </header>
 
   <main>
-    <div class="book-stage" id="bookStage" data-slug="other-players-players-in-your-circle-growing-your-circle-special-recruits" data-chapter="Other players" data-chapter-num="" data-section="Players in your circle" data-subsection="Growing your circle" data-topic="Special recruits" data-book-title="" data-status="draft" data-date-nice="" data-prev-href="" data-prev-title="" data-next-href="" data-next-title="" data-back-href="../#book">
+    <div class="book-stage" id="bookStage" data-slug="other-players-players-in-your-circle-growing-your-circle-special-recruits" data-chapter="Other players" data-chapter-num="" data-section="Players in your circle" data-subsection="Growing your circle" data-topic="Special recruits" data-book-title="" data-status="published" data-date-nice="2 Dec 2026" data-prev-href="" data-prev-title="" data-next-href="" data-next-title="" data-back-href="../#book">
       <div class="book-cover" id="bookCover">
         <button type="button" class="book-ribbon" id="bookRibbon" aria-label="Bookmark this page" title="Bookmark this page"></button>
         <div class="book-edge book-edge-left" aria-hidden="true"></div>
@@ -85,7 +95,10 @@
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const __now = new Date();
+    document.getElementById('year').textContent = __now.getFullYear();
+    const __d = document.getElementById('npDate');
+    if (__d) __d.textContent = __now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
   </script>
   <script src="../../book.js" defer></script>
 </body>

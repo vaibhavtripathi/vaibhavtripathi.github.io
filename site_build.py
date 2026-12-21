@@ -38,7 +38,13 @@ TYPES = {
     "chapter": {"dir": "book",     "out": "writing/book",     "root": "../../", "label": "Book chapter", "index_anchor": "#book"},
 }
 
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />')
+FONTS = (
+    '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700'
+    '&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400'
+    '&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700'
+    '&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700'
+    '&display=swap" rel="stylesheet" />'
+)
 
 
 # ----------------------------------------------------------------------------
@@ -234,10 +240,12 @@ def md_to_html(src, hard_breaks=False):
 # ----------------------------------------------------------------------------
 # Templates
 # ----------------------------------------------------------------------------
-def shell(root, title, description, main_html, extra_head="", extra_scripts="", body_class=""):
+def shell(root, title, description, main_html, extra_head="", extra_scripts="", body_class="", section_label="Writing", folio_right=""):
     bcls = f' class="{body_class}"' if body_class else ""
     head_extra = f"\n  {extra_head}" if extra_head else ""
     scripts_extra = f"\n  {extra_scripts}" if extra_scripts else ""
+    sec_html = html.escape(section_label)
+    right_html = html.escape(folio_right) if folio_right else "Essays · Book Chapters · Snippets"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -245,7 +253,7 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(title)} — Vaibhav Tripathi</title>
   <meta name="description" content="{html.escape(description, quote=True)}" />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#ebe7dd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   {FONTS}
@@ -255,13 +263,23 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
 <body{bcls}>
   <header class="site-header">
     <nav class="nav">
+      <div class="nav-left">
+        <a href="{root}">&larr; Front Page</a>
+        <span>&middot;</span>
+        <span class="nav-sec">{sec_html}</span>
+      </div>
       <a href="{root}" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
         <li><a href="{root}personal/">Personal</a></li>
-        <li><a href="{root}writing/">Writing</a></li>
+        <li><a href="{root}writing/" aria-current="page">Writing</a></li>
         <li><a href="{root}projects/">Projects</a></li>
       </ul>
     </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>SECTION B &middot; {sec_html.upper()}</span></span>
+      <span class="np-edition-bar"><span id="npDate">ONLINE EDITION</span></span>
+      <span class="np-edition-bar"><span>{right_html}</span></span>
+    </div>
   </header>
 
   <main>
@@ -273,7 +291,10 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
   </footer>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const __now = new Date();
+    document.getElementById('year').textContent = __now.getFullYear();
+    const __d = document.getElementById('npDate');
+    if (__d) __d.textContent = __now.toLocaleDateString('en-US', {{ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }}).toUpperCase();
   </script>{scripts_extra}
 </body>
 </html>
@@ -431,7 +452,7 @@ def render_chapter(post, num, prev_post, next_post, body_md, root=None):
     desc = post.get("lede") or f"{chapter_full_title(post)} — a book chapter by Vaibhav Tripathi."
     extra_head = f'<link rel="stylesheet" href="{root}book.css" />'
     extra_scripts = f'<script src="{root}book.js" defer></script>'
-    return shell(root, page_title, desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-book")
+    return shell(root, page_title, desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-book", section_label="Books", folio_right=ch or "Book Manuscript")
 
 
 def render_snippet(post, num, prev_post, next_post, body_md, root=None):
@@ -519,63 +540,173 @@ def render_snippet(post, num, prev_post, next_post, body_md, root=None):
     desc = post.get("lede") or "A snippet by Vaibhav Tripathi."
     extra_head = f'<link rel="stylesheet" href="{root}snippet.css" />'
     extra_scripts = f'<script src="{root}snippet.js" defer></script>'
-    return shell(root, post["title"], desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-snippet")
+    return shell(root, post["title"], desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-snippet", section_label="Snippets", folio_right="Brief Dispatch")
 
 
-def render_post(post, num, prev_post, next_post, body_md, root=None):
+def render_nyt_rail(m, root, exclude_slug="", box_title="Section Guide", box_copy=""):
+    """Build the NYT right-hand marginalia rail matching the approved Article mock."""
+    essays = by_type(m, "essay")
+    snippets = by_type(m, "snippet")
+    chapters = by_type(m, "chapter")
+
+    items = []
+    for idx, p in enumerate(essays, 1):
+        if p["slug"] == exclude_slug:
+            continue
+        href = p.get("external_url") or (root + href_from_home(p))
+        attrs = link_attrs(p, href)
+        items.append(
+            f'            <li><a {attrs}><span class="nyt-rail-kicker">Essay &middot; {idx:02d}</span>'
+            f'<strong>{html.escape(p["title"])}</strong></a></li>'
+        )
+    for p in snippets[:2]:
+        if p["slug"] == exclude_slug:
+            continue
+        href = root + href_from_home(p)
+        items.append(
+            f'            <li class="is-italic"><a href="{html.escape(href, quote=True)}">'
+            f'<span class="nyt-rail-kicker">Snippet &middot; &sect;</span>'
+            f'<strong>{html.escape(p["title"])}</strong></a></li>'
+        )
+
+    book_html = ""
+    if chapters:
+        ch_p = chapters[0]
+        parts = [x for x in chapter_parts(ch_p) if x]
+        lead = " &rsaquo; ".join(html.escape(x) for x in parts[:-1])
+        tail = html.escape(parts[-1]) if parts else html.escape(ch_p["title"])
+        ch_href = root + href_from_home(ch_p)
+        lead_prefix = f"<em>{lead} &rsaquo;</em> " if lead else ""
+        book_html = f'''
+          <div class="nyt-rail-book">
+            <h3 class="nyt-rail-head">From the Book</h3>
+            <a href="{html.escape(ch_href, quote=True)}">{lead_prefix}<strong>{tail}</strong></a>
+          </div>'''
+
+    supplements_html = f'''
+          <div class="nyt-rail-book">
+            <h3 class="nyt-rail-head">Sunday Supplements</h3>
+            <ul class="nyt-rail-list">
+              <li><a href="{root}personal/"><span class="nyt-rail-kicker">Magazine &middot; Section 6</span><strong>Personal Notebook</strong></a></li>
+              <li><a href="{root}projects/why-am-i-writing-a-book.html"><span class="nyt-rail-kicker">Book Review &middot; Section 7</span><strong>Why am I writing a book?</strong></a></li>
+            </ul>
+          </div>'''
+
+    box_html = (
+        f'''          <div class="nyt-rail-box">
+            <div class="nyt-rail-box-title">{html.escape(box_title)}</div>
+            <p>{box_copy}</p>
+          </div>'''
+        if box_copy
+        else ""
+    )
+
+    also_html = (
+        f'''          <div>
+            <h3 class="nyt-rail-head">Also in Writing</h3>
+            <ul class="nyt-rail-list">
+{chr(10).join(items[:4])}
+            </ul>
+          </div>'''
+        if items
+        else ""
+    )
+
+    return f'''        <aside class="nyt-right-rail" aria-label="Companion dispatches">
+{box_html}
+{also_html}{book_html}{supplements_html}
+        </aside>'''
+
+
+def render_post(post, num, prev_post, next_post, body_md, root=None, manifest=None):
     if post["type"] == "chapter":
         return render_chapter(post, num, prev_post, next_post, body_md, root=root)
     if post["type"] == "snippet":
         return render_snippet(post, num, prev_post, next_post, body_md, root=root)
     t = TYPES[post["type"]]
     root = t["root"] if root is None else root
-    is_snippet = False
+    m = manifest or load_manifest()
     draft = post.get("status", "draft") != "published"
 
-    meta = []
-    if is_snippet:
-        meta.append('<span class="kind">Snippet</span>')
-    meta.append(f'<span class="num">No. {num:02d}</span>')
-    if not draft and post.get("date"):
-        meta.append(f'<span class="date">{nice_date(post["date"])}</span>')
+    meta = [f'<span class="kind">Essay</span>', f'<span class="num">No. {num:02d}</span>']
     if draft:
         meta.append('<span class="draft">Draft</span>')
 
     body = md_to_html(body_md).strip()
-    if not body:
-        kind = "snippet" if is_snippet else "essay"
-        body = f'<p class="placeholder">This {kind} is still being written. Check back soon.</p>'
+    is_empty = not body
+    if is_empty:
+        body = '<p class="placeholder">This essay is still being written. Check back soon.</p>'
 
-    lede = f'\n      <p class="lede">{md_inline(post["lede"])}</p>' if post.get("lede") else ""
+    words = len(re.findall(r"\S+", body_md or ""))
+    mins = max(1, round(words / 220)) if words else 0
+
+    lede = f'\n        <p class="lede">{md_inline(post["lede"])}</p>' if post.get("lede") else ""
     tags = post_tags(post)
     tags_html = (
-        '\n      <div class="post-tags">'
+        '\n        <div class="post-tags">'
         + "".join(f'<span class="post-tag">{html.escape(tg)}</span>' for tg in tags)
         + "</div>"
         if tags
         else ""
     )
-    back_label = "All snippets" if is_snippet else "All writing"
-    back_href = ("../" if is_snippet else "./") if root == t["root"] else f'{root}writing/'
-    back_href += t["index_anchor"]
+    back_href = "./" if root == t["root"] else f'{root}writing/'
 
-    article = f'''    <article class="post{' post-snippet' if is_snippet else ''}">
-      <p class="post-meta">{"".join(meta)}</p>
-      <h1 class="serif">{title_html(post)}</h1>{lede}{tags_html}
-      <hr />
-      <div class="post-body">
-{body}
+    byline_bits = ['<span>By <strong>Vaibhav Tripathi</strong></span>']
+    if not draft and post.get("date"):
+        byline_bits.append(f'<span>{nice_date(post["date"])}</span>')
+    if mins:
+        byline_bits.append(f'<span>{mins} min read</span>')
+    col_toggle = (
+        '<span class="nyt-col-toggle" id="colToggle" aria-label="Column layout">'
+        '<button type="button" data-cols="2" class="is-on">2-Col</button>'
+        '<button type="button" data-cols="1">1-Col</button></span>'
+        if not is_empty
+        else ""
+    )
+    byline_html = '<span>&middot;</span>'.join(byline_bits) + col_toggle
+
+    rail_copy = f'Essay No. {num:02d} from the Writing section &mdash; part of an ongoing inquiry into technology, craft, and the world of humans.'
+    rail_html = render_nyt_rail(m, root, exclude_slug=post["slug"], box_title="About This Essay", box_copy=rail_copy)
+    body_cls = "post-body" if is_empty else "post-body is-2col"
+
+    article = f'''    <article class="post">
+      <div class="post-opener">
+        <p class="post-meta">{"".join(meta)}</p>
+        <h1 class="serif">{title_html(post)}</h1>{lede}
+        <div class="post-byline">{byline_html}</div>{tags_html}
       </div>
 
-      <nav class="post-nav" aria-label="More {'snippets' if is_snippet else 'posts'}">
+      <div class="nyt-article-grid">
+        <div class="{body_cls}" id="articleBody">
+{body}
+        </div>
+{rail_html}
+      </div>
+
+      <nav class="post-nav" aria-label="More essays">
         {nav_cell(prev_post, "", "Previous")}
         {nav_cell(next_post, "next", "Next")}
       </nav>
-      <p class="post-back"><a class="btn btn-text" href="{back_href}">{back_label}</a></p>
+      <p class="post-back"><a class="btn btn-text" href="{back_href}">All writing</a></p>
     </article>'''
 
-    desc = post.get("lede") or (f"A {t['label'].lower()} by Vaibhav Tripathi.")
-    return shell(root, post["title"], desc, article)
+    col_script = '''<script>
+    (() => {
+      const box = document.getElementById('colToggle');
+      const body = document.getElementById('articleBody');
+      if (!box || !body) return;
+      box.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-cols]');
+        if (!b) return;
+        const two = b.dataset.cols === '2';
+        body.classList.toggle('is-2col', two);
+        box.querySelectorAll('button').forEach(btn => btn.classList.toggle('is-on', btn === b));
+      });
+    })();
+  </script>''' if not is_empty else ""
+
+    desc = post.get("lede") or "An essay by Vaibhav Tripathi."
+    return shell(root, post["title"], desc, article, extra_scripts=col_script, section_label="Essays", folio_right=f"Essay No. {num:02d}")
 
 
 def render_book_toc(chapters):
@@ -725,35 +856,48 @@ def render_index(m):
         else '      <p class="tab-empty">No snippets yet.</p>'
     )
 
-    main = f'''    <section class="post">
-      <p class="label">Writing</p>
-      <h1 class="serif">Essays, chapters &amp; <em>snippets</em>.</h1>
-
-      <div class="writing-tabs" role="tablist" aria-label="Writing categories">
-        <button type="button" class="writing-tab" role="tab" id="tab-essays" data-tab="essays" aria-controls="panel-essays" aria-selected="true">
-          <span>Essays</span><span class="tab-count">{len(essays):02d}</span>
-        </button>
-        <button type="button" class="writing-tab" role="tab" id="tab-book" data-tab="book" aria-controls="panel-book" aria-selected="false" tabindex="-1">
-          <span>Book chapters</span><span class="tab-count">{len(chapters):02d}</span>
-        </button>
-        <button type="button" class="writing-tab" role="tab" id="tab-snippets" data-tab="snippets" aria-controls="panel-snippets" aria-selected="false" tabindex="-1">
-          <span>Snippets</span><span class="tab-count">{len(snippets):02d}</span>
-        </button>
+    rail_html = render_nyt_rail(
+        m,
+        "../",
+        box_title="About Section B",
+        box_copy="Long-form essays, chapters from a book in progress, and brief newsprint clippings by Vaibhav Tripathi.",
+    )
+    main = f'''    <section class="post post-index-page">
+      <div class="post-opener">
+        <p class="post-meta">Writing Index</p>
+        <h1 class="serif">Essays, chapters &amp; <em>snippets</em>.</h1>
       </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-essays" aria-labelledby="tab-essays" data-panel="essays">
-        <p class="tab-desc">Long-form thoughts and essays.</p>
+      <div class="nyt-article-grid">
+        <div>
+          <div class="writing-tabs" role="tablist" aria-label="Writing categories">
+            <button type="button" class="writing-tab" role="tab" id="tab-essays" data-tab="essays" aria-controls="panel-essays" aria-selected="true">
+              <span>Essays</span><span class="tab-count">{len(essays):02d}</span>
+            </button>
+            <button type="button" class="writing-tab" role="tab" id="tab-book" data-tab="book" aria-controls="panel-book" aria-selected="false" tabindex="-1">
+              <span>Book chapters</span><span class="tab-count">{len(chapters):02d}</span>
+            </button>
+            <button type="button" class="writing-tab" role="tab" id="tab-snippets" data-tab="snippets" aria-controls="panel-snippets" aria-selected="false" tabindex="-1">
+              <span>Snippets</span><span class="tab-count">{len(snippets):02d}</span>
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-essays" aria-labelledby="tab-essays" data-panel="essays">
+            <p class="tab-desc">Long-form thoughts and essays.</p>
 {essays_body}
-      </div>
+          </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" data-panel="book" hidden>
-        <p class="tab-desc">Chapters &amp; passages, formatted like printed book pages.</p>
+          <div class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" data-panel="book" hidden>
+            <p class="tab-desc">Chapters &amp; passages, formatted like printed book pages.</p>
 {book_body}
-      </div>
+          </div>
 
-      <div class="tab-panel" role="tabpanel" id="panel-snippets" aria-labelledby="tab-snippets" data-panel="snippets" hidden>
-        <p class="tab-desc">Bite-sized pieces, one or two sentences at a time.</p>
+          <div class="tab-panel" role="tabpanel" id="panel-snippets" aria-labelledby="tab-snippets" data-panel="snippets" hidden>
+            <p class="tab-desc">Bite-sized pieces, printed as newsprint clipping cards.</p>
 {snippets_body}
+          </div>
+        </div>
+{rail_html}
       </div>
     </section>'''
 
@@ -908,7 +1052,9 @@ def render_featured(m):
     symbol = "&#10022;" if post["type"] == "chapter" else "&sect;"
     return f'''      <a class="tile proj t-p1 t-featured" {link_attrs(post, href_from_home(post))}>
         <span class="num">{symbol}</span>
-        <p class="label">Featured</p>
+        <div class="np-kicker">
+          <span class="np-flag">Featured Dispatch</span>
+        </div>
         <h3 class="serif">{title_html(post)}{ext_note_html(post)}</h3>
         <p>{html.escape(blurb)}</p>
         <div class="tags">{meta}</div>
@@ -955,7 +1101,7 @@ def build(m=None, verbose=False):
                 continue
             prev_p = posts[i - 1] if i > 0 else None
             next_p = posts[i + 1] if i + 1 < len(posts) else None
-            write(html_path(p), render_post(p, i + 1, prev_p, next_p, read_body(p)))
+            write(html_path(p), render_post(p, i + 1, prev_p, next_p, read_body(p), manifest=m))
             written.append(html_path(p))
 
     write(os.path.join(ROOT, "writing", "index.html"), render_index(m))

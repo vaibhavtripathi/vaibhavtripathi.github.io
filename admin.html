@@ -16,6 +16,7 @@
       <div class="a-seg a-view-seg" id="viewSeg">
         <button data-view="theme" class="is-on">Theme</button>
         <button data-view="write">Write</button>
+        <button data-view="personal">Personal</button>
       </div>
     </div>
     <div class="a-top-mid" id="activePreset">Editorial</div>
@@ -29,6 +30,12 @@
       <a class="a-btn" id="wOpen" href="#" target="_blank" rel="noopener" hidden>Open page ↗</a>
       <button type="button" class="a-btn" id="wDelete" hidden>Delete</button>
       <button type="button" class="a-btn a-btn-primary" id="wSave" disabled>Save</button>
+    </div>
+    <div class="a-top-actions" data-for="personal" hidden>
+      <span class="w-status" id="pStatus"></span>
+      <a class="a-btn" id="pOpen" href="/personal/" target="_blank" rel="noopener">Open page ↗</a>
+      <button type="button" class="a-btn" id="pRevert" disabled>Revert</button>
+      <button type="button" class="a-btn a-btn-primary" id="pSave" disabled>Save</button>
     </div>
   </header>
 
@@ -208,6 +215,68 @@
     </section>
   </div>
 
+  <!-- ======================= Personal Magazine ======================= -->
+  <div class="p-shell" id="personalShell" hidden>
+    <aside class="p-list">
+      <p class="a-notice" id="pNoServer" hidden>
+        Saving needs the local API. Run <code>python3 admin_server.py</code> and reload.
+      </p>
+      <div class="p-list-head">
+        <button type="button" class="a-btn a-btn-sm a-btn-primary" id="pNewPage">+ New A4 Page</button>
+        <button type="button" class="a-btn a-btn-sm" id="pSyncToc" title="Sync Page 01 table of contents with all pages">Sync TOC</button>
+      </div>
+      <div class="w-group">
+        <h4>Magazine Pages</h4>
+        <ul id="pPageList"></ul>
+      </div>
+      <div class="p-list-tip">
+        <p class="a-help">Each page has a shareable deep link like <code>/personal/#life-and-laughter</code> that auto-scrolls straight to that A4 sheet.</p>
+      </div>
+    </aside>
+
+    <section class="p-editor" id="pEditor">
+      <div class="p-editor-bar">
+        <div class="a-seg" id="pModeSeg">
+          <button type="button" data-pmode="visual" class="is-on">Visual Blocks</button>
+          <button type="button" data-pmode="html">Page HTML</button>
+        </div>
+        <div class="p-editor-bar-right">
+          <span class="a-zoom" id="pWordCount"></span>
+          <button type="button" class="a-btn a-btn-sm" id="pCopyLink" title="Copy deep link to this A4 page">Copy #link</button>
+        </div>
+      </div>
+
+      <div class="p-form" id="pVisualPane"></div>
+
+      <div class="p-html-pane" id="pHtmlPane" hidden>
+        <p class="w-snippet-hint">Editing the raw <code>&lt;article class="mg-a4"&gt;</code> HTML for the active A4 sheet. Switching back to <b>Visual Blocks</b> parses your changes cleanly.</p>
+        <textarea id="pHtmlArea" spellcheck="false"></textarea>
+      </div>
+
+      <div class="p-add-bar" id="pAddBar">
+        <span class="p-add-label">Add block:</span>
+        <button type="button" class="a-btn a-btn-sm" data-add="paragraph">+ Paragraph</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="subhead">+ Subheading</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="photo">+ Photo</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="pullquote">+ Pull Quote</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="box">+ Editorial Box</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="note">+ Margin Note</button>
+        <button type="button" class="a-btn a-btn-sm" data-add="raw">+ Custom HTML</button>
+      </div>
+    </section>
+
+    <section class="w-preview">
+      <div class="w-preview-bar">
+        <span>Live A4 Preview</span>
+        <div class="w-preview-actions">
+          <span class="a-zoom" id="pPreviewState">Click any block to jump</span>
+          <button type="button" class="a-btn a-btn-sm" id="pPreviewExpand" title="Toggle full-width A4 preview">Wide ⤢</button>
+        </div>
+      </div>
+      <iframe id="pFrame" title="Personal magazine live preview"></iframe>
+    </section>
+  </div>
+
   <!-- ======================= Export ======================= -->
   <dialog class="a-dialog" id="exportDialog">
     <form method="dialog">
@@ -237,5 +306,6 @@
 
   <script src="admin.js"></script>
   <script src="admin-write.js"></script>
+  <script src="admin-personal.js"></script>
 </body>
 </html>
