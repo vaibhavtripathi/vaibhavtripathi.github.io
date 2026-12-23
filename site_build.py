@@ -265,8 +265,6 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
     <nav class="nav">
       <div class="nav-left">
         <a href="{root}">&larr; Front Page</a>
-        <span>&middot;</span>
-        <span class="nav-sec">{sec_html}</span>
       </div>
       <a href="{root}" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
@@ -276,8 +274,8 @@ def shell(root, title, description, main_html, extra_head="", extra_scripts="", 
       </ul>
     </nav>
     <div class="np-dateline">
-      <span class="np-edition-bar"><span>SECTION B &middot; {sec_html.upper()}</span></span>
-      <span class="np-edition-bar"><span id="npDate">ONLINE EDITION</span></span>
+      <span class="np-edition-bar"><span>{sec_html}</span></span>
+      <span class="np-edition-bar"><span id="npDate"></span></span>
       <span class="np-edition-bar"><span>{right_html}</span></span>
     </div>
   </header>
@@ -540,7 +538,7 @@ def render_snippet(post, num, prev_post, next_post, body_md, root=None):
     desc = post.get("lede") or "A snippet by Vaibhav Tripathi."
     extra_head = f'<link rel="stylesheet" href="{root}snippet.css" />'
     extra_scripts = f'<script src="{root}snippet.js" defer></script>'
-    return shell(root, post["title"], desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-snippet", section_label="Snippets", folio_right="Brief Dispatch")
+    return shell(root, post["title"], desc, main_html, extra_head=extra_head, extra_scripts=extra_scripts, body_class="is-snippet", section_label="Snippets", folio_right="Snippet")
 
 
 def render_nyt_rail(m, root, exclude_slug="", box_title="Section Guide", box_copy=""):
@@ -585,10 +583,10 @@ def render_nyt_rail(m, root, exclude_slug="", box_title="Section Guide", box_cop
 
     supplements_html = f'''
           <div class="nyt-rail-book">
-            <h3 class="nyt-rail-head">Sunday Supplements</h3>
+            <h3 class="nyt-rail-head">More Pages</h3>
             <ul class="nyt-rail-list">
-              <li><a href="{root}personal/"><span class="nyt-rail-kicker">Magazine &middot; Section 6</span><strong>Personal Notebook</strong></a></li>
-              <li><a href="{root}projects/why-am-i-writing-a-book.html"><span class="nyt-rail-kicker">Book Review &middot; Section 7</span><strong>Why am I writing a book?</strong></a></li>
+              <li><a href="{root}personal/"><span class="nyt-rail-kicker">Personal</span><strong>Personal Notebook</strong></a></li>
+              <li><a href="{root}projects/why-am-i-writing-a-book.html"><span class="nyt-rail-kicker">Project</span><strong>Why am I writing a book?</strong></a></li>
             </ul>
           </div>'''
 
@@ -859,8 +857,8 @@ def render_index(m):
     rail_html = render_nyt_rail(
         m,
         "../",
-        box_title="About Section B",
-        box_copy="Long-form essays, chapters from a book in progress, and brief newsprint clippings by Vaibhav Tripathi.",
+        box_title="About Writing",
+        box_copy="Long-form essays, chapters from a book in progress, and short snippets by Vaibhav Tripathi.",
     )
     main = f'''    <section class="post post-index-page">
       <div class="post-opener">
@@ -1053,7 +1051,7 @@ def render_featured(m):
     return f'''      <a class="tile proj t-p1 t-featured" {link_attrs(post, href_from_home(post))}>
         <span class="num">{symbol}</span>
         <div class="np-kicker">
-          <span class="np-flag">Featured Dispatch</span>
+          <span class="np-flag">Featured</span>
         </div>
         <h3 class="serif">{title_html(post)}{ext_note_html(post)}</h3>
         <p>{html.escape(blurb)}</p>

@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Magazine — Vaibhav Tripathi</title>
-  <meta name="description" content="Personal magazine pages by Vaibhav Tripathi — Life and Laughter, software engineer, thinker, aspiring writer, and notes from a lived life." />
-  <meta name="theme-color" content="#ebe7dd" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../magazine.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal — Vaibhav Tripathi</title>
+  <meta name="description" content="Personal magazine pages by Vaibhav Tripathi — Life and Laughter, software engineer, thinker, aspiring writer, and notes from a lived life.">
+  <meta name="theme-color" content="#ebe7dd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../magazine.css">
 </head>
 <body class="is-magazine">
   <header class="site-header">
     <nav class="nav">
       <div class="nav-left">
         <a href="../">&larr; Front Page</a>
-        <span>&middot;</span>
-        <span class="nav-sec">Sunday Supplement</span>
       </div>
-      <a href="../" class="mg-sup-brand">
-        <span class="brand">Vaibhav Tripathi</span>
-        <span class="mg-sup-sub">Magazine</span>
-      </a>
+      <a href="../" class="brand">Vaibhav Tripathi</a>
       <ul class="nav-links">
         <li><a href="./" aria-current="page">Personal</a></li>
         <li><a href="../writing/">Writing</a></li>
@@ -31,49 +26,42 @@
       </ul>
     </nav>
     <div class="np-dateline">
-      <span class="np-edition-bar"><span>SECTION 6 &middot; PERSONAL</span></span>
-      <nav class="mg-jump-bar" aria-label="Jump to personal sheet">
-        <span class="mg-jump-lbl">Jump to sheet:</span>
-        <a href="#intro" class="is-active">01 Intro</a>
+      <span class="np-edition-bar"><span>Personal</span></span>
+      <nav class="mg-jump-bar" aria-label="Jump to section">
+        <a href="#intro" class="is-active">01 Early Chapters</a>
         <a href="#life-and-laughter">02 Life &amp; Laughter</a>
         <a href="#software-engineer-thinker-aspiring-writer">03 Three Hats</a>
         <a href="#field-notes">04 Field Notes</a>
       </nav>
-      <span class="np-edition-bar"><span id="npDate">SUNDAY EDITION</span></span>
+      <span class="np-edition-bar"><span id="npDate"></span></span>
     </div>
   </header>
 
   <main>
     <!-- Floating A4 Folio Navigator -->
     <nav class="mg-rail" id="mgRail" aria-label="Personal magazine pages">
-      <a href="#intro" class="is-active" title="Page 01 — Notes from a lived life">01</a>
+      <a href="#intro" class="is-active" title="Page 01 — My beautifully ordinary life">01</a>
       <a href="#life-and-laughter" title="Page 02 — Life and Laughter">02</a>
       <a href="#software-engineer-thinker-aspiring-writer" title="Page 03 — Software engineer, thinker, aspiring writer">03</a>
-      <a href="#field-notes" title="Page 04 — Field Notes & Open Pages">04</a>
+      <a href="#field-notes" title="Page 04 — Small Joys &amp; Open Pages">04</a>
       <button type="button" onclick="window.print()" title="Print A4 magazine pages" aria-label="Print A4 pages">&#x2399;</button>
     </nav>
 
     <div class="mg-stack">
 
-      <!-- ============================================================
-           A4 PAGE 01 — PERSONAL ISSUE OPENER & CONTENTS
-      ============================================================ -->
-      <article class="mg-a4" id="intro" aria-label="Personal magazine page 1">
+      <article class="mg-a4" id="intro" aria-label="Magazine page 1 — My beautifully ordinary life">
         <header class="mg-head">
-          <span><strong>Vaibhav Tripathi Magazine</strong> &middot; Living Issue</span>
+          <span><strong>Personal</strong></span>
           <em>Personal Notebook</em>
         </header>
-
         <div class="mg-opener">
-          <p class="label">Page 01 &middot; Personal Notebook</p>
-          <h1 class="serif">Notes from a <em>lived</em> life.</h1>
+          <h1 class="serif">My beautifully ordinary life</h1>
           <p class="mg-standfirst">
-            Away from systems diagrams and work calendars—family tables, quiet convictions, small joys, and the ordinary moments that give days their real <span class="hl">weight</span>.
+            And the big deal that I make of it
           </p>
         </div>
 
         <div class="mg-flow">
-          <!-- Floated left: Issue Contents jumping straight to each A4 section -->
           <aside class="mg-float-box is-soft" aria-label="In this personal issue">
             <h2 class="mg-box-head">In This Issue</h2>
             <ol class="mg-toc-list">
@@ -81,8 +69,8 @@
                 <a href="#intro">
                   <span class="mg-toc-num">01</span>
                   <span>
-                    <span class="mg-toc-name">Why Keep a Personal Corner</span>
-                    <span class="mg-toc-sub">The lens behind the work</span>
+                    <span class="mg-toc-name">Early Chapters</span>
+                    <span class="mg-toc-sub">And the lesson on confidence</span>
                   </span>
                 </a>
               </li>
@@ -91,7 +79,7 @@
                   <span class="mg-toc-num">02</span>
                   <span>
                     <span class="mg-toc-name">Life and Laughter</span>
-                    <span class="mg-toc-sub">Beyond achievement &amp; greatness</span>
+                    <span class="mg-toc-sub">Things that matter</span>
                   </span>
                 </a>
               </li>
@@ -117,146 +105,71 @@
           </aside>
 
           <p class="mg-dropcap">
-            Most personal websites quietly turn into polite resumes—neat rows of titles, credentials, and finished output. That tells you what someone built on weekdays, yet almost nothing about what makes them pause on a Sunday evening, laugh across a crowded dinner table, or stay up talking about why humans behave the way we do.
+            I was born to young parents coming from the hills of Uttarakhand, who—fortunately for me—had shifted base to Lucknow by the time I first saw light.
           </p>
 
           <p class="mg-indent">
-            These linked pages exist to hold the warmer half of the picture. If my <a href="../writing/">essays and snippets</a> are where ideas get sharpened, and my <a href="../projects/why-am-i-writing-a-book.html">book project</a> is where they assemble into a playbook, this magazine is simply where life shows up unhurried—photographs, small reflections, and notes worth keeping.
+            Not to brag, I was quite the dream child. I was easy to manage (from what I've heard), and I was the class topper. Teachers admitted I was their favorite, even the school principal knew me on a first name basis. I was participating in knowledge &amp; writing competitions and acing them, I would memorize entire chapters word-for-word and impress anyone who would care to listen to me recite them. I was an exemplary student for good 7-8 years. Everyone believed I was destined for greatness. More importantly, I believed them too.
           </p>
-
-          <!-- Floated right with circular shape-outside: NYT Monochrome Lens Diagram -->
-          <figure class="mg-fig mg-float-orbit">
-            <svg viewBox="0 0 340 340" role="img" aria-label="Three ways of experiencing the world: Conversations, Science, and Art surrounding Humans">
-              <circle cx="170" cy="170" r="152" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"/>
-              <circle cx="170" cy="170" r="112" fill="none" stroke="#2b2926" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="170" y1="58" x2="76" y2="226" stroke="#2b2926" stroke-width="1"/>
-              <line x1="170" y1="58" x2="264" y2="226" stroke="#2b2926" stroke-width="1"/>
-              <line x1="76" y1="226" x2="264" y2="226" stroke="#2b2926" stroke-width="1"/>
-
-              <circle cx="170" cy="170" r="54" fill="#1a1917"/>
-              <text x="170" y="165" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#dcd5c5">World of</text>
-              <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="16" fill="#f3efe6">Humans</text>
-
-              <circle cx="170" cy="58" r="42" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
-              <text x="170" y="62" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12" fill="#1a1917">Conversations</text>
-
-              <circle cx="76" cy="226" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
-              <text x="76" y="230" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="13" fill="#1a1917">Science</text>
-
-              <circle cx="264" cy="226" r="36" fill="#f3efe6" stroke="#1a1917" stroke-width="1.2"/>
-              <text x="264" y="230" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="13" fill="#1a1917">Art</text>
-            </svg>
-            <figcaption class="mg-fig-cap">
-              <strong>Fig. 1 &middot; The Lens</strong> Experiencing and understanding the human world through three lifelong doors.
-            </figcaption>
-          </figure>
-
-          <h2 class="mg-subhead"><span>01</span>Ordinary days carry the whole <em>story</em></h2>
 
           <p>
-            Once you stop treating life as an audition for greatness, your attention shifts dramatically. The big milestones are loud and rare; the actual texture of a life is woven out of hundreds of unremarkable evenings—shared meals, genuine curiosity, good books, and the people who make a room feel lighter the moment they walk in.
+            As I grew up, I started coming across topics that were harder to grasp. I wasn't used to not excel, and the failures didn't motivate, rather confused me. My one-punch-man fame started to wane, and I became just a regular good kid. It was never enough for me, and I beat myself hard to it, spiralled myself into self-doubt and kept going until I landed myself in a regular state university college—or in my eyes at the time—the ultimate Lazarus pit of mediocrity.
           </p>
 
           <p class="mg-indent">
-            Turn the page for the anchor piece of this notebook—a short reflection on why laughter belongs right at the center of any honest definition of a life well lived.
+            I later found out that the place wasn't half as bad. There were genuinely smart people there—and more importantly—people who had the kind of smarts I didn't have. From them I learnt about friendship, about having fun, and not taking myself too seriously. As I navigated that phase of life with those boys, I started to grow confidence back. I had learnt that I didn't need to stick my self worth onto my academic brilliance.
+          </p>
+
+          <p class="mg-indent">
+            I haven't thought too much of myself ever since. And it has been quite the liberation.
           </p>
         </div>
 
         <footer class="mg-foot">
           <span>Vaibhav Tripathi &middot; Personal</span>
           <span class="mg-foot-folio">01</span>
-          <a class="mg-foot-link" href="#life-and-laughter">Next page: Life and Laughter &rarr;</a>
+          <a class="mg-foot-link" href="#life-and-laughter">Continued on p. 02 &rarr;</a>
         </footer>
       </article>
 
-      <!-- Linked Page Bridge 01 -> 02 -->
       <div class="mg-connector" aria-hidden="true">
         <a href="#life-and-laughter">Turn to page 02 &middot; Life and Laughter &darr;</a>
       </div>
 
-      <!-- ============================================================
-           A4 PAGE 02 — LIFE AND LAUGHTER (Target of #life-and-laughter)
-      ============================================================ -->
       <article class="mg-a4" id="life-and-laughter" aria-label="Magazine page 2 — Life and Laughter">
         <header class="mg-head">
-          <span><strong>Personal</strong> &middot; Feature</span>
+          <span><strong>Personal</strong> · Feature</span>
           <em>Life and Laughter</em>
         </header>
-
         <div class="mg-opener">
-          <p class="label">Page 02 &middot; Featured Reflection</p>
-          <h2 class="serif">Life and <em>Laughter</em>.</h2>
-          <p class="mg-standfirst">
-            Why joy around a noisy dinner table belongs at the very center of what we call a successful life.
-          </p>
+          <p class="label">Page 02 · Featured Reflection</p>
+          <h2 class="serif">Life and <em>Laughter</em></h2>
         </div>
 
         <div class="mg-flow">
-          <!-- Floated right: Full candid family dinner photo wrapped tightly by prose -->
           <figure class="mg-fig mg-float-photo">
             <div class="mg-photo-frame">
               <img src="../assets/personal.jpg" alt="My wife and daughter laughing at a restaurant table, pizza in front of them" />
             </div>
-            <figcaption class="mg-fig-cap">
-              <strong>Plate I</strong> A restaurant table, a half-burrata pizza, and the kind of unscripted laughter no achievement metric knows how to measure.
-            </figcaption>
           </figure>
 
           <p class="mg-dropcap">
-            Humans have a tendency to associate success and fulfilment to greatness and achievement. I argue that life and laughter are an indistinguishable part of a life well lived.
+            My wife often complains—and rightfully so—that I'm too busy in my own mind. Honestly, I feel it myself too. I like thinking. It is the best part of my day job and the best part of writing, both things that I equally love. Thinking is a big part of me. But the other half of me—the better half—is something that I call life and laughter.
           </p>
 
           <p class="mg-indent">
-            We are remarkably quick to treat laughter as an intermission—something pleasant you indulge in once the serious business of building, climbing, and proving yourself is finally out of the way. Yet look back over any honest decade of your own memory, and notice what actually survives in full color. Rarely is it the exact title on a business card or the applause after a milestone; almost always, it is an unguarded evening where nobody was keeping score.
+            <span class="hl">This is the part that doesn't consider my credentials, achievements and intellect.</span>
           </p>
-
-          <!-- Floated left: Fig. 2 NYT Graphics Desk Hatched Monochrome Chart -->
-          <figure class="mg-fig mg-float-chart-left">
-            <svg viewBox="0 0 330 190" role="img" aria-label="Editorial chart contrasting what society measures versus what memory actually keeps">
-              <defs>
-                <pattern id="nytHatchScore" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <line x1="0" y1="0" x2="0" y2="5" stroke="#5a5650" stroke-width="1.3"/>
-                </pattern>
-              </defs>
-              <text x="0" y="14" font-family="var(--font-kicker)" font-size="12" letter-spacing="1.6" font-weight="700" fill="#161513">WHAT WE CHASE VS. WHAT STAYS</text>
-              <line x1="0" y1="22" x2="330" y2="22" stroke="#161513" stroke-width="1"/>
-
-              <rect x="0" y="32" width="11" height="7" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
-              <text x="16" y="39" font-family="var(--font-text)" font-size="9.5" fill="#5a5650">External scoreboard</text>
-              <rect x="136" y="32" width="11" height="7" fill="#1a1917"/>
-              <text x="152" y="39" font-family="var(--font-text)" font-size="9.5" fill="#161513">Lived fulfillment</text>
-
-              <text x="0" y="66" font-family="var(--font-text)" font-size="11" fill="#161513">Grand milestones</text>
-              <rect x="122" y="56" width="176" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
-              <rect x="122" y="67" width="68" height="8" fill="#1a1917"/>
-
-              <text x="0" y="102" font-family="var(--font-text)" font-size="11" fill="#161513">Shared laughter</text>
-              <rect x="122" y="92" width="38" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
-              <rect x="122" y="103" width="194" height="8" fill="#1a1917"/>
-
-              <text x="0" y="138" font-family="var(--font-text)" font-size="11" fill="#161513">Presence at table</text>
-              <rect x="122" y="128" width="46" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
-              <rect x="122" y="139" width="180" height="8" fill="#1a1917"/>
-
-              <text x="0" y="174" font-family="var(--font-text)" font-size="11" fill="#161513">Borrowed status</text>
-              <rect x="122" y="164" width="160" height="8" fill="url(#nytHatchScore)" stroke="#5a5650" stroke-width="0.7"/>
-              <rect x="122" y="175" width="28" height="8" fill="#1a1917"/>
-            </svg>
-            <figcaption class="mg-fig-cap">
-              <strong>Fig. 2 &middot; Two Scoreboards</strong> The quiet gap between what looks impressive on paper and what feels unmistakably alive.
-            </figcaption>
-          </figure>
 
           <p class="mg-indent">
             Achievement has its place—building things that work, learning hard crafts, stretching what you thought you could do. None of that requires grimness. The trouble begins only when we start believing that joy must be deferred until we become sufficiently important, as though lightness were a luxury reserved for the finish line.
           </p>
 
-          <!-- Floated right: Double-ruled NYT pull quote -->
           <figure class="mg-pullquote">
             <blockquote>
               &ldquo;Life and laughter are an indistinguishable part of a life well lived.&rdquo;
             </blockquote>
-            <figcaption>Vaibhav Tripathi &middot; Personal Notes</figcaption>
+            <figcaption>Vaibhav Tripathi · Personal Notes</figcaption>
           </figure>
 
           <p class="mg-indent">
@@ -265,28 +178,23 @@
         </div>
 
         <footer class="mg-foot">
-          <a class="mg-foot-link" href="#intro">&larr; Page 01</a>
+          <a class="mg-foot-link" href="#intro">&larr; Page 01 &middot; My beautifully ordinary life</a>
           <span class="mg-foot-folio">02</span>
           <a class="mg-foot-link" href="#software-engineer-thinker-aspiring-writer">Continued on p. 03 &rarr;</a>
         </footer>
       </article>
 
-      <!-- Linked Page Bridge 02 -> 03 -->
       <div class="mg-connector" aria-hidden="true">
         <a href="#software-engineer-thinker-aspiring-writer">Turn to page 03 &middot; Software engineer, thinker, aspiring writer &darr;</a>
       </div>
 
-      <!-- ============================================================
-           A4 PAGE 03 — SOFTWARE ENGINEER, THINKER, ASPIRING WRITER
-      ============================================================ -->
       <article class="mg-a4" id="software-engineer-thinker-aspiring-writer" aria-label="Magazine page 3 — Software engineer, thinker, aspiring writer">
         <header class="mg-head">
-          <span><strong>Personal</strong> &middot; Portrait</span>
+          <span><strong>Personal</strong> · Portrait</span>
           <em>Software Engineer, Thinker, Aspiring Writer</em>
         </header>
-
         <div class="mg-opener">
-          <p class="label">Page 03 &middot; Three Hats</p>
+          <p class="label">Page 03 · Three Hats</p>
           <h2 class="serif">Software engineer, thinker, <em>aspiring writer</em>.</h2>
           <p class="mg-standfirst">
             Three phrases that sit side by side in the masthead—not separate careers, but three angles on the same instinct to build carefully, question deeply, and put lived experience into <span class="hl">words</span>.
@@ -294,15 +202,14 @@
         </div>
 
         <div class="mg-flow">
-          <!-- Floated right with circular shape-outside: NYT Monochrome Venn Diagram -->
           <figure class="mg-fig mg-float-orbit">
             <svg viewBox="0 0 340 340" role="img" aria-label="Three overlapping circles showing Software Engineer, Thinker, and Aspiring Writer meeting at One Voice">
-              <circle cx="170" cy="170" r="152" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"/>
-              <circle cx="170" cy="116" r="76" fill="#1a1917" fill-opacity="0.06" stroke="#1a1917" stroke-width="1.2"/>
-              <circle cx="122" cy="204" r="76" fill="#1a1917" fill-opacity="0.04" stroke="#1a1917" stroke-width="1.2" stroke-dasharray="4 3"/>
-              <circle cx="218" cy="204" r="76" fill="#f3efe6" fill-opacity="0.65" stroke="#1a1917" stroke-width="1.2"/>
+              <circle cx="170" cy="170" r="152" fill="#f7f4ec" stroke="#2b2926" stroke-width="1"></circle>
+              <circle cx="170" cy="116" r="76" fill="#1a1917" fill-opacity="0.06" stroke="#1a1917" stroke-width="1.2"></circle>
+              <circle cx="122" cy="204" r="76" fill="#1a1917" fill-opacity="0.04" stroke="#1a1917" stroke-width="1.2" stroke-dasharray="4 3"></circle>
+              <circle cx="218" cy="204" r="76" fill="#f3efe6" fill-opacity="0.65" stroke="#1a1917" stroke-width="1.2"></circle>
 
-              <circle cx="170" cy="174" r="30" fill="#1a1917"/>
+              <circle cx="170" cy="174" r="30" fill="#1a1917"></circle>
               <text x="170" y="171" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="10.5" fill="#dcd5c5">One</text>
               <text x="170" y="185" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="11.5" fill="#f3efe6">Voice</text>
 
@@ -316,7 +223,7 @@
               <text x="242" y="228" text-anchor="middle" font-family="var(--font-text)" font-style="italic" font-size="12.5" fill="#161513">Writer</text>
             </svg>
             <figcaption class="mg-fig-cap">
-              <strong>Fig. 3 &middot; Three Hats</strong> Engineering tests whether an idea holds; thinking asks whether it matters; writing sees if it is true.
+              <strong>Fig. 3 · Three Hats</strong> Engineering tests whether an idea holds; thinking asks whether it matters; writing sees if it is true.
             </figcaption>
           </figure>
 
@@ -325,11 +232,11 @@
           </p>
 
           <h3 class="mg-subhead"><span>01</span>As a <em>software engineer</em></h3>
+
           <p>
             Engineering is an unforgivingly honest craft. Code does not care how eloquent your slides sounded—either the system works under real load or it breaks. Years of building software train a deep respect for clarity, first principles, and the quiet elegance of removing unnecessary complexity until only what matters remains.
           </p>
 
-          <!-- Floated left: Compact Editorial Dossier of the three hats -->
           <aside class="mg-float-box is-soft" aria-label="Three hats at a glance">
             <h3 class="mg-box-head">Three Lenses</h3>
             <dl class="mg-dl">
@@ -349,11 +256,13 @@
           </aside>
 
           <h3 class="mg-subhead"><span>02</span>As a <em>thinker</em></h3>
+
           <p>
             Outside of engineering specs, most of what fascinates me refuses to stay neatly quantified: why humans chase status, what makes a friendship durable, how technology reshapes our sense of self, and how we invent purpose in an unscripted world. Thinking out loud—especially over unhurried conversations—is how those questions stay alive instead of hardening into slogans.
           </p>
 
           <h3 class="mg-subhead"><span>03</span>As an <em>aspiring writer</em></h3>
+
           <p>
             Calling myself an <em>aspiring</em> writer is intentional. Writing is where vague thoughts get caught bluffing. Putting a sentence down on paper forces you to discover what you actually believe—whether it becomes a two-line snippet, an essay on Substack, or a chapter in my <a href="../projects/why-am-i-writing-a-book.html">first book</a>.<span class="mg-end-mark" aria-hidden="true"></span>
           </p>
@@ -366,22 +275,16 @@
         </footer>
       </article>
 
-      <!-- Linked Page Bridge 03 -> 04 -->
       <div class="mg-connector" aria-hidden="true">
-        <a href="#field-notes">Turn to page 04 &middot; Field Notes &darr;</a>
+        <a href="#field-notes">Turn to page 04 &middot; Small Joys &amp; Open Pages &darr;</a>
       </div>
 
-      <!-- ============================================================
-           A4 PAGE 04 — SMALL JOYS, RHYTHM & OPEN PAGES
-      ============================================================ -->
-      <article class="mg-a4" id="field-notes" aria-label="Magazine page 4 — Field Notes">
+      <article class="mg-a4" id="field-notes" aria-label="Magazine page 4 — Small Joys &amp; Open Pages">
         <header class="mg-head">
-          <span><strong>Personal</strong> &middot; Field Notes</span>
+          <span><strong>Personal</strong> · Field Notes</span>
           <em>Small Joys &amp; Open Pages</em>
         </header>
-
         <div class="mg-flow">
-          <!-- Floated left: Living Personal Index -->
           <aside class="mg-float-box" aria-label="Personal magazine sections">
             <h2 class="mg-box-head">Pages in This Issue</h2>
             <ul class="mg-notes-list">
@@ -398,27 +301,26 @@
             By trade I write software; by habit I ask too many questions about how people think, choose, and find joy. Those two instincts turn out to feed each other more than you might expect. Engineering teaches clarity and honesty—whether a thing actually works—while philosophy, reading, and art keep reminding you that the most interesting truths rarely fit neatly into a spec.
           </p>
 
-          <!-- Floated right: Fig. 4 Monochrome Rhythm Chart -->
           <figure class="mg-fig mg-float-chart-right">
             <svg viewBox="0 0 320 155" role="img" aria-label="Visual rhythm of current personal pursuits: Book writing, AI filmmaking, and exploring generative AI">
               <text x="0" y="14" font-family="var(--font-kicker)" font-size="12" letter-spacing="1.6" font-weight="700" fill="#161513">CURRENT CURIOSITIES</text>
-              <line x1="0" y1="22" x2="320" y2="22" stroke="#161513" stroke-width="1"/>
+              <line x1="0" y1="22" x2="320" y2="22" stroke="#161513" stroke-width="1"></line>
 
-              <path d="M0 64 Q 40 42 80 64 T 160 64 T 240 64 T 320 64" fill="none" stroke="#1a1917" stroke-width="1.8"/>
-              <path d="M0 98 Q 50 82 100 98 T 200 98 T 300 98 L 320 94" fill="none" stroke="#5a5650" stroke-width="1.4" stroke-dasharray="4 3"/>
-              <path d="M0 132 Q 45 120 90 132 T 180 132 T 270 132 T 320 132" fill="none" stroke="#2b2926" stroke-width="1.1" stroke-dasharray="1.5 2.5"/>
+              <path d="M0 64 Q 40 42 80 64 T 160 64 T 240 64 T 320 64" fill="none" stroke="#1a1917" stroke-width="1.8"></path>
+              <path d="M0 98 Q 50 82 100 98 T 200 98 T 300 98 L 320 94" fill="none" stroke="#5a5650" stroke-width="1.4" stroke-dasharray="4 3"></path>
+              <path d="M0 132 Q 45 120 90 132 T 180 132 T 270 132 T 320 132" fill="none" stroke="#2b2926" stroke-width="1.1" stroke-dasharray="1.5 2.5"></path>
 
-              <circle cx="80" cy="64" r="4.5" fill="#1a1917"/>
+              <circle cx="80" cy="64" r="4.5" fill="#1a1917"></circle>
               <text x="90" y="56" font-family="var(--font-text)" font-size="11.5" fill="#161513">Writing my first book</text>
 
-              <circle cx="100" cy="98" r="4.5" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"/>
+              <circle cx="100" cy="98" r="4.5" fill="#f3efe6" stroke="#1a1917" stroke-width="1.4"></circle>
               <text x="110" y="90" font-family="var(--font-text)" font-size="11.5" fill="#161513">AI films (story first, slop never)</text>
 
-              <circle cx="90" cy="132" r="4.5" fill="#5a5650"/>
+              <circle cx="90" cy="132" r="4.5" fill="#5a5650"></circle>
               <text x="100" y="124" font-family="var(--font-text)" font-size="11.5" fill="#161513">Generative AI &amp; human craft</text>
             </svg>
             <figcaption class="mg-fig-cap">
-              <strong>Fig. 4 &middot; Current Seasons</strong> Three parallel creative tracks running alongside everyday family life.
+              <strong>Fig. 4 · Current Seasons</strong> Three parallel creative tracks running alongside everyday family life.
             </figcaption>
           </figure>
 
@@ -434,14 +336,14 @@
             <span class="mg-companion-head">Continue Exploring</span>
             <a href="../projects/why-am-i-writing-a-book.html">
               <span>Why am I writing a book?</span>
-              <small>Books Supplement</small>
+              <small>Project</small>
             </a>
             <a href="../writing/snippets/purpose-of-life.html">
               <span>Purpose of life</span>
               <small>Snippet</small>
             </a>
             <a href="../writing/book/other-players-players-in-your-circle-growing-your-circle-special-recruits.html">
-              <span>Other players &rsaquo; Special recruits</span>
+              <span>Other players › Special recruits</span>
               <small>Book Chapter</small>
             </a>
             <a href="../writing/">
@@ -452,9 +354,9 @@
         </div>
 
         <footer class="mg-foot">
-          <a class="mg-foot-link" href="#software-engineer-thinker-aspiring-writer">&larr; Page 03 &middot; Three Hats</a>
+          <a class="mg-foot-link" href="#software-engineer-thinker-aspiring-writer">&larr; Page 03 &middot; Software engineer, thinker, </a>
           <span class="mg-foot-folio">04</span>
-          <a class="mg-foot-link" href="../">Back to Front Page &rarr;</a>
+          <a class="mg-foot-link" href="../">Back to Home &rarr;</a>
         </footer>
       </article>
 
@@ -462,7 +364,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Vaibhav Tripathi.</p>
+    <p>© <span id="year"></span> Vaibhav Tripathi.</p>
   </footer>
 
   <script>

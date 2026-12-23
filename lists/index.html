@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lists &amp; Recommendations — Vaibhav Tripathi</title>
+  <meta name="description" content="Lists and recommendations by Vaibhav Tripathi — books, films, essays, and ideas." />
+  <meta name="theme-color" content="#ebe7dd" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Bodoni:ital,wght@0,600..700;1,600..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../post.css" />
+  <style>
+    main.lists-wip-wrap {
+      flex: 1 1 auto;
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 5vh, 56px) var(--pad) clamp(36px, 7vh, 68px);
+    }
+
+    .lists-wip {
+      width: min(560px, 100%);
+      background: #f3efe6;
+      border: 1px solid #2b2926;
+      border-top: 3px double #1a1917;
+      padding: clamp(26px, 4.5vw, 44px) clamp(22px, 5vw, 48px) clamp(28px, 4.5vw, 40px);
+      text-align: center;
+      box-shadow: 0 1px 0 #2b2926, 0 14px 32px -16px rgba(22, 21, 19, 0.28);
+    }
+
+    .wip-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: var(--font-kicker);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0;
+    }
+    .wip-kicker::before,
+    .wip-kicker::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: #46433e;
+    }
+
+    .wip-mascot {
+      margin: clamp(16px, 2.8vh, 24px) auto clamp(18px, 3vh, 24px);
+      width: min(300px, 82%);
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid #2b2926;
+    }
+    .wip-mascot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: contrast(0.98) saturate(0.84) sepia(0.08);
+    }
+
+    .lists-wip h1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.08;
+      color: #161513;
+      margin: 0;
+    }
+
+    .lists-wip p.wip-sub {
+      margin: 12px auto 0;
+      max-width: 40ch;
+      font-family: var(--font-text);
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .wip-back {
+      margin-top: clamp(20px, 3vh, 26px);
+      padding-top: 16px;
+      border-top: 1px solid rgba(26, 25, 23, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="nav-left">
+        <a href="../">&larr; Front Page</a>
+      </div>
+      <a href="../" class="brand">Vaibhav Tripathi</a>
+      <ul class="nav-links">
+        <li><a href="../personal/">Personal</a></li>
+        <li><a href="../writing/">Writing</a></li>
+        <li><a href="../projects/">Projects</a></li>
+      </ul>
+    </nav>
+    <div class="np-dateline">
+      <span class="np-edition-bar"><span>Lists &amp; Recommendations</span></span>
+      <span class="np-edition-bar"><span id="npDate"></span></span>
+    </div>
+  </header>
+
+  <main class="lists-wip-wrap">
+    <section class="lists-wip" aria-labelledby="wip-title">
+      <p class="wip-kicker">Lists &amp; Recommendations</p>
+      <figure class="wip-mascot">
+        <img
+          src="../assets/lego-mascot.jpg"
+          alt="A half-completed Lego minifigure holding a brick while its remaining arm, leg, and spare bricks rest nearby"
+          width="740"
+          height="680"
+        />
+      </figure>
+      <h1 id="wip-title">This page is being built.</h1>
+      <p class="wip-sub">Books, films, essays, and ideas worth returning to—coming soon.</p>
+      <div class="wip-back">
+        <a class="btn btn-text" href="../">&larr; Return to Front Page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Vaibhav Tripathi.</p>
+  </footer>
+
+  <script>
+    const now = new Date();
+    document.getElementById('year').textContent = now.getFullYear();
+    const d = document.getElementById('npDate');
+    if (d) d.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase();
+  </script>
+</body>
+</html>
