@@ -138,6 +138,10 @@ a { color: var(--a-accent); }
 /* ---------- Stage ---------- */
 .a-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .a-toolbar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--a-line); background: var(--a-panel); flex-wrap: wrap; }
+.a-page-select {
+  background: var(--a-raised); color: var(--a-text); border: 1px solid var(--a-line); border-radius: 6px;
+  padding: 5px 9px; font-size: 12px; cursor: pointer; max-width: 200px;
+}
 .a-toolbar-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .a-zoom { font-family: var(--a-mono); font-size: 11px; color: var(--a-dim); }
 .a-seg { display: inline-flex; border: 1px solid var(--a-line); border-radius: 6px; overflow: hidden; }

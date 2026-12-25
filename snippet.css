@@ -9,21 +9,25 @@ body.is-snippet {
   background: var(--bg);
   color: var(--text);
   min-height: 100dvh;
-  overflow: auto;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 body.is-snippet main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(18px, 3.2vh, 36px) var(--pad) clamp(24px, 4.5vh, 44px);
+  display: block;
+  padding: 0 var(--pad);
 }
 
-/* ---------- Clipping Deck Stage ---------- */
+/* ---------- Clipping Deck Stage (Flat Flush Broadsheet Sheet) ---------- */
 .sn-stage {
   width: 100%;
-  max-width: 560px;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(24px, 4.2vh, 44px) clamp(16px, 3.2vw, 38px) clamp(32px, 5.5vh, 56px);
+  background: #f2eee5;
+  border-left: 1px solid rgba(26, 25, 23, 0.24);
+  border-right: 1px solid rgba(26, 25, 23, 0.24);
+  border-bottom: 2px solid var(--line);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -58,7 +62,7 @@ body.is-snippet main {
 .sn-seg.is-seen { background: rgba(26, 25, 23, 0.52); }
 .sn-seg.is-active { background: #1a1917; }
 
-/* Stacked printed newsprint clipping frame */
+/* Stacked printed newsprint clipping frame (flat, zero drop shadow) */
 .sn-viewport {
   position: relative;
   width: 100%;
@@ -68,10 +72,9 @@ body.is-snippet main {
   background: #f5f1e8;
   box-shadow:
     6px 6px 0 -1px #ebe7dd,
-    6px 6px 0 0 #3a3733,
+    6px 6px 0 0 rgba(26, 25, 23, 0.34),
     12px 12px 0 -1px #e2ddd1,
-    12px 12px 0 0 #5b574f,
-    0 20px 44px -18px rgba(0, 0, 0, 0.30);
+    12px 12px 0 0 rgba(26, 25, 23, 0.22);
 }
 
 .sn-track {
@@ -117,7 +120,7 @@ body.is-snippet main {
   border: 1px solid #23211e;
   background: #f5f1e8;
   color: #1a1917;
-  box-shadow: 0 4px 12px rgba(22, 21, 19, 0.16);
+  box-shadow: none;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -602,8 +605,17 @@ body.is-snippet.sn-read-all .sn-source { display: block; }
 body.is-snippet.sn-read-all .sn-meta-bar { width: 100%; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 560px) {
-  body.is-snippet main { padding: 14px 12px 24px; }
+@media (max-width: 600px) {
+  body.is-snippet main { padding: 0; }
+  .sn-stage { padding: 20px 14px 32px; border-left: 0; border-right: 0; }
+  .sn-deck-wrap { width: calc(100% - 8px); margin-right: 8px; }
+  .sn-viewport {
+    box-shadow:
+      4px 4px 0 -1px #ebe7dd,
+      4px 4px 0 0 rgba(26, 25, 23, 0.34),
+      8px 8px 0 -1px #e2ddd1,
+      8px 8px 0 0 rgba(26, 25, 23, 0.22);
+  }
   .sn-arrow-prev { left: 8px; }
   .sn-arrow-next { right: 8px; }
   .sn-arrow { width: 32px; height: 32px; font-size: 1.05rem; }

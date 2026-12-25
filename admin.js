@@ -39,6 +39,7 @@
     { name: 'DM Serif Display',    cat: 'serif', api: 'DM Serif Display:ital@0;1' },
     { name: 'Cormorant Garamond',  cat: 'serif', api: 'Cormorant Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700' },
     { name: 'EB Garamond',         cat: 'serif', api: 'EB Garamond:ital,wght@0,400..800;1,400..800' },
+    { name: 'Libre Bodoni',        cat: 'serif', api: 'Libre Bodoni:ital,wght@0,600..700;1,600..700' },
     { name: 'Libre Baskerville',   cat: 'serif', api: 'Libre Baskerville:ital,wght@0,400;0,700;1,400' },
     { name: 'Lora',                cat: 'serif', api: 'Lora:ital,wght@0,400..700;1,400..700' },
     { name: 'Young Serif',         cat: 'serif', api: 'Young Serif' },
@@ -82,19 +83,24 @@
 
   const DEFAULT = {
     colors: {
-      bg: '#f6f2ea', tile: '#fbf9f4', tileHover: '#ffffff', line: '#d8d0c2',
-      text: '#1d1726', muted: '#6b6373', purple: '#4b1f82', purpleSoft: '#ebe2f6',
-      onPurple: '#f6f2ea', yellow: '#f2c53d', yellowInk: '#5c4a05', onYellow: '#1d1726',
+      bg: '#ebe7dd', tile: '#f0ece3', tileHover: '#f7f4ec', line: '#2b2926',
+      text: '#1a1917', muted: '#5a5650', purple: '#1a1917', purpleSoft: '#e6e1d5',
+      onPurple: '#f3efe6', yellow: '#e5e0d4', yellowInk: '#383530', onYellow: '#1a1917',
     },
-    displayFont: 'Newsreader', textFont: 'Newsreader',
-    displayWeight: 300, displayTracking: -0.01, displayScale: 1, textScale: 1,
+    displayFont: 'Libre Bodoni', textFont: 'Newsreader',
+    displayWeight: 700, displayTracking: -0.015, displayScale: 1, textScale: 1,
     gap: 1, radius: 0,
     customFonts: [],
   };
 
   const preset = (name, over) => ({ name, ...structuredClone(DEFAULT), ...over, colors: { ...DEFAULT.colors, ...(over.colors || {}) } });
   const PRESETS = [
-    preset('Editorial', {}),
+    preset('NYT (Live)', {}),
+    preset('Editorial', {
+      colors: { bg: '#f6f2ea', tile: '#fbf9f4', tileHover: '#ffffff', line: '#d8d0c2', text: '#1d1726', muted: '#6b6373',
+        purple: '#4b1f82', purpleSoft: '#ebe2f6', onPurple: '#f6f2ea', yellow: '#f2c53d', yellowInk: '#5c4a05', onYellow: '#1d1726' },
+      displayFont: 'Newsreader', textFont: 'Newsreader', displayWeight: 300, displayTracking: -0.01,
+    }),
     preset('Midnight', {
       colors: { bg: '#0f0e13', tile: '#17151e', tileHover: '#1d1a26', line: '#2a2633', text: '#f1ecf7', muted: '#9b93a8',
         purple: '#c5a3ff', purpleSoft: '#241b36', onPurple: '#15102a', yellow: '#f2c53d', yellowInk: '#3a2f06', onYellow: '#1a1407' },
@@ -142,9 +148,16 @@
   /* ------------------------------------------------------------------
      State
   ------------------------------------------------------------------ */
-  const LS_KEY = 'theme-lab:v1';
+  const LS_KEY = 'theme-lab:v2';
   let state = loadState();
-  let view = { mode: new URLSearchParams(location.search).get('mode') === 'compare' ? 'compare' : 'single', device: 'desktop', w: 1440, h: 900 };
+  const qp = new URLSearchParams(location.search);
+  let view = {
+    mode: qp.get('mode') === 'compare' ? 'compare' : 'single',
+    device: 'desktop',
+    w: 1440,
+    h: 900,
+    page: qp.get('page') || 'index.html',
+  };
 
   function loadState() {
     const fromHash = decodeHash();
@@ -208,9 +221,17 @@
     return out;
   }
 
-  function applyTo(doc) {
+  function isLiveDefault() {
+    return sig(state) === sig(DEFAULT);
+  }
+
+  function applyTo(doc, isFrame) {
     if (!doc || !doc.documentElement) return;
     const vars = cssVars(state);
+    if (isFrame && isLiveDefault()) {
+      for (const k in vars) doc.documentElement.style.removeProperty(k);
+      return;
+    }
     for (const k in vars) doc.documentElement.style.setProperty(k, vars[k]);
     ensureFont(doc, getFont(state.displayFont));
     ensureFont(doc, getFont(state.textFont));
@@ -222,8 +243,8 @@
 
   let saveTimer;
   function update() {
-    applyTo(document);
-    document.querySelectorAll('.a-device-frame iframe').forEach(f => applyTo(frameDoc(f)));
+    applyTo(document, false);
+    document.querySelectorAll('.a-device-frame iframe').forEach(f => applyTo(frameDoc(f), true));
     renderContrast();
     renderActivePreset();
     clearTimeout(saveTimer);
@@ -365,8 +386,8 @@
   const stage = $('#stage');
 
   function makeDevice(dev) {
-    const iframe = h('iframe', { src: 'index.html', title: dev.label + ' preview', loading: 'eager' });
-    iframe.addEventListener('load', () => applyTo(frameDoc(iframe)));
+    const iframe = h('iframe', { src: view.page, title: dev.label + ' preview', loading: 'eager' });
+    iframe.addEventListener('load', () => applyTo(frameDoc(iframe), true));
     const frame = h('div', { class: 'a-device-frame' }, iframe);
     const label = h('div', { class: 'a-device-label' }, h('b', {}, dev.label), h('code', {}, `${dev.w} × ${dev.h}`));
     const node = h('div', { class: 'a-device', 'data-id': dev.id }, label, frame);
@@ -450,6 +471,14 @@
     renderChips(); renderStage();
   });
   $('#btnReload').addEventListener('click', renderStage);
+  const pageSel = $('#pageSelect');
+  if (pageSel) {
+    if ([...pageSel.options].some(o => o.value === view.page)) pageSel.value = view.page;
+    pageSel.addEventListener('change', () => {
+      view.page = pageSel.value;
+      renderStage();
+    });
+  }
 
   /* ------------------------------------------------------------------
      Export / share / reset

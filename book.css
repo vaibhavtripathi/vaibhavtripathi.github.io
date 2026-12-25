@@ -37,7 +37,8 @@ body.is-book {
 
   background: radial-gradient(ellipse at 50% 35%, var(--bk-desk) 0%, var(--bk-desk-edge) 100%);
   color: var(--bk-ink);
-  overflow: auto !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
   height: auto;
   min-height: 100dvh;
   transition: background-color 0.25s ease, color 0.25s ease;

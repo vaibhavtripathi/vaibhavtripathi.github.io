@@ -10,11 +10,12 @@
 html:has(body.is-magazine) { height: auto; }
 
 body.is-magazine {
-  --mg-page-w: min(840px, calc(100vw - 36px));
+  --mg-page-w: min(840px, 100%);
 
   height: auto;
   min-height: 100dvh;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-text);
@@ -71,7 +72,7 @@ body.is-magazine {
 
 body.is-magazine main {
   display: block;
-  padding: clamp(18px, 3vh, 32px) 16px clamp(28px, 5vh, 52px);
+  padding: 0 var(--pad) clamp(28px, 5vh, 52px);
   flex: 1 1 auto;
 }
 
@@ -91,10 +92,10 @@ body.is-magazine .site-footer {
   z-index: 20;
   display: flex;
   flex-direction: column;
-  background: var(--tile);
-  border: 1px solid var(--line);
+  background: #f2eee5;
+  border: 1px solid rgba(26, 25, 23, 0.24);
   border-radius: 0;
-  box-shadow: 0 8px 22px -12px rgba(22, 21, 19, 0.25);
+  box-shadow: none;
 }
 .mg-rail a,
 .mg-rail button {
@@ -172,8 +173,8 @@ body.is-magazine .site-footer {
   position: relative;
   z-index: 1;
   padding: 3px 12px;
-  background: #f3efe6;
-  border: 1px solid var(--line);
+  background: #f2eee5;
+  border: 1px solid rgba(26, 25, 23, 0.28);
   font-family: var(--font-text);
   font-style: italic;
   font-size: 0.82rem;
@@ -182,21 +183,22 @@ body.is-magazine .site-footer {
 }
 .mg-connector a:hover {
   background: var(--text);
-  color: #f3efe6;
+  color: #f2eee5;
 }
 
-/* ---------- Individual A4 Broadsheet Sheet (210 × 297 = 1 : 1.4142) ---------- */
+/* ---------- Individual A4 Broadsheet Sheet (Flat, Flush Broadsheet Style) ---------- */
 .mg-a4 {
   position: relative;
   width: var(--mg-page-w);
   min-height: calc(var(--mg-page-w) * 1.4142);
-  background: #f3efe6;
+  background: #f2eee5;
   color: var(--text);
-  border: 1px solid #2b2926;
+  border: 0;
+  border-left: 1px solid rgba(26, 25, 23, 0.24);
+  border-right: 1px solid rgba(26, 25, 23, 0.24);
+  border-bottom: 2px solid var(--line);
   border-radius: 0;
-  box-shadow:
-    0 1px 0 #2b2926,
-    0 14px 32px -16px rgba(22, 21, 19, 0.28);
+  box-shadow: none;
   padding: clamp(26px, 4.6%, 44px) clamp(26px, 6.2%, 56px) clamp(24px, 4.2%, 40px);
   display: flex;
   flex-direction: column;
@@ -205,14 +207,19 @@ body.is-magazine .site-footer {
   font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
   scroll-margin-top: 20px;
 }
+.mg-a4:not(:first-of-type) {
+  border-top: 1px solid rgba(26, 25, 23, 0.24);
+}
 
 .mg-a4.is-arrived { animation: mg-arrive 1.3s ease-out; }
 @keyframes mg-arrive {
   0% {
-    box-shadow: 0 0 0 2px #1a1917, 0 18px 40px -14px rgba(22, 21, 19, 0.36);
+    background: #faf7ef;
+    outline: 1.5px solid #1a1917;
   }
   100% {
-    box-shadow: 0 1px 0 #2b2926, 0 14px 32px -16px rgba(22, 21, 19, 0.28);
+    background: #f2eee5;
+    outline: 1.5px solid transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -744,7 +751,9 @@ body.is-magazine .site-footer {
 
 /* ---------- Mobile & Compact Responsive ---------- */
 @media (max-width: 680px) {
-  .mg-a4 { width: 100%; min-height: 0; padding: 20px 18px; }
+  body.is-magazine main { padding: 0 0 28px; }
+  .mg-a4 { width: 100%; min-height: 0; padding: 20px 16px; border-left: 0; border-right: 0; }
+  .mg-a4 svg { max-width: 100%; height: auto; }
   .mg-float-photo,
   .mg-float-box,
   .mg-float-cards,

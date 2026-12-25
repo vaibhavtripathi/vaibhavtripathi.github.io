@@ -6,7 +6,7 @@
 ================================================================== */
 
 html, body { height: auto; }
-body { min-height: 100dvh; overflow: visible; }
+body { min-height: 100dvh; overflow-x: clip; overflow-y: visible; }
 main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 
 .masthead-meta { display: none; }
@@ -36,6 +36,7 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
   padding-top: 1.7em;
   align-items: start;
 }
+.nyt-article-grid > * { min-width: 0; }
 
 .post-body.is-2col {
   column-count: 2;
@@ -134,7 +135,7 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 .nyt-rail-list strong {
   display: block;
   margin-top: 2px;
-  font-family: var(--font-display);
+  font-family: var(--font-flag);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.24;
@@ -390,7 +391,7 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
   vertical-align: middle;
   margin-left: 7px;
 }
-.post-nav h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.06rem; line-height: 1.25; }
+.post-nav h3 { font-family: var(--font-flag); font-weight: 700; font-size: 1.06rem; line-height: 1.25; }
 
 /* ---------- Writing Section Index & Tabs ---------- */
 .post-index-page { max-width: 62rem; }
@@ -507,7 +508,7 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 }
 .post-index .post-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.42em; }
 .post-index h2 {
-  font-family: var(--font-display);
+  font-family: var(--font-flag);
   font-weight: 700;
   font-size: clamp(1.2rem, 2.3vw, 1.65rem);
   line-height: 1.22;
@@ -581,8 +582,10 @@ main { flex: 1 1 auto; display: block; padding: 0 var(--pad); }
 }
 
 @media (max-width: 600px) {
+  main { padding: 0; }
   .post { padding: 22px 16px 36px; border-left: 0; border-right: 0; }
   .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { text-align: left; align-items: flex-start; }
   .post-index .draft, .post-index .row-date { display: none; }
+  .ext-note { white-space: normal; }
 }
